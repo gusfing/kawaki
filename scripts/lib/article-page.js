@@ -35,7 +35,8 @@ const SEO_TITLES = {
   'enterprise-ai-agents-walmart-meta': 'Enterprise AI Agents: Walmart and Meta Case Study',
   'google-project-mariner-autonomous-agents': 'Google Project Mariner & Autonomous Agents Analysis',
   'hardware-ai-agents-safety-and-architecture': 'Hardware AI Agents: Safety & Architectural Isolation',
-  'how-to-outsource-web-development-to-india': 'How to Outsource Web Development to India'
+  'how-to-outsource-web-development-to-india': 'How to Outsource Web Development to India',
+  'ai-toy-safety-compliance-architecture': 'AI Toy Safety: Guardrails, Privacy and Architecture'
 };
 
 const readTime = a => Math.max(4, Math.ceil(String(a.content || '').split(/\s+/).filter(Boolean).length / 200));
