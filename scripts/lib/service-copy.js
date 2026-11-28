@@ -108,7 +108,7 @@ const COPY = {
     ]
   }),
   local: (N, n) => ({
-    overview: `${N} helps people nearby find you when they search with a place in mind. We work on what decides it: a complete and accurate Google Business Profile, matching name, address and phone details across directories, location pages that say something real, and reviews that are asked for and answered.`,
+    overview: `${N} helps businesses establish clear local search visibility where nearby customers look first. We optimize your Google Business Profile, enforce identical name, address and phone details across verified directories, build structured location pages, and establish reliable review capture routines.`,
     cards: [C('One set of details', 'Name, address, phone and hours identical everywhere they appear.'), C('A complete profile', 'Categories, services, photos and posts kept current.'), C('Reviews handled', 'A simple way to ask for reviews, and a reply to every one.')],
     challengeTitle: `What usually holds back ${n}`,
     challenge: `Local results reward accuracy and activity. Old addresses on directories, a half-filled profile, a website with no local detail and unanswered reviews are the usual problems, and ${n} work fixes them in that order.`,
@@ -172,7 +172,7 @@ const COPY = {
     ]
   }),
   mobile: (N, n) => ({
-    overview: `${N} at Kawaki Studios means iOS and Android apps planned around how people actually use them: one-handed, often offline, in a hurry. We build in Flutter or React Native when one codebase fits, and in Swift or Kotlin when the app leans on the device.`,
+    overview: `${N} at Kawaki Studios delivers iOS and Android apps built in Flutter, React Native, Swift or Kotlin. Engineered at our studio in New Delhi, each project is planned around offline reliability, native device capabilities, and milestone delivery with working test builds on your own phone at every stage.`,
     cards: [C('Built for thumbs', 'Screens designed for small displays and one-handed use.'), C('Works offline', 'Data saved on the device and synced when the signal returns.'), C('Yours to publish', 'Released under your own App Store and Google Play accounts.')],
     challengeTitle: `What ${n} usually involves`,
     challenge: `Most apps start as a booking, ordering, learning or member experience that a website handles badly on a phone. ${N} turns that into an app people keep, with an API your website can share.`,

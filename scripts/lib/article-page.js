@@ -37,7 +37,8 @@ const SEO_TITLES = {
   'hardware-ai-agents-safety-and-architecture': 'Hardware AI Agents: Safety & Architectural Isolation',
   'how-to-outsource-web-development-to-india': 'How to Outsource Web Development to India',
   'ai-toy-safety-compliance-architecture': 'AI Toy Safety: Guardrails, Privacy and Architecture',
-  'technical-seo-checklist-for-a-business-website': 'Technical SEO Checklist for Business Websites'
+  'technical-seo-checklist-for-a-business-website': 'Technical SEO Checklist for Business Websites',
+  'shopify-development-agency-how-to-choose': 'Shopify Development Agency: How to Choose'
 };
 
 const readTime = a => Math.max(4, Math.ceil(String(a.content || '').split(/\s+/).filter(Boolean).length / 200));
