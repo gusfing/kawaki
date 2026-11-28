@@ -19,6 +19,9 @@ Too many founders treat website maintenance as an afterthought or assume their h
 
 This guide explains what routine maintenance covers, what falls outside standard plans, and how to evaluate a [website maintenance](/website-maintenance) agreement before signing.
 
+> ### Complete Website Maintenance Services List and Packages
+> Standard website maintenance packages deliver five core technical safeguards: weekly software and dependency updates, automated offsite daily backups with monthly restoration drills, continuous uptime and 60-second ping telemetry, Core Web Vitals performance tuning, and dedicated engineering hours for copy and layout adjustments. Explore our transparent [website maintenance packages and retainers](/website-maintenance) for direct engineering support.
+
 ---
 
 ## What Professional Website Maintenance Services Actually Cover
