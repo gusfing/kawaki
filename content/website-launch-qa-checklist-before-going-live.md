@@ -43,7 +43,7 @@ Search engine optimization must be verified before launch, not diagnosed after t
 9. **Image Alt Text Completeness:** Ensure all informative images carry descriptive, human-readable alt attributes, while purely decorative backgrounds use empty alt attributes (`alt=""`).
 10. **Favicon and Web App Manifest:** Verify complete favicon coverage (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `site.webmanifest`).
 
-Explore our technical optimization capabilities: [Technical SEO Services](/services/technical-seo).
+Explore our technical optimization capabilities: [Technical SEO Services](/technical-seo).
 
 ---
 

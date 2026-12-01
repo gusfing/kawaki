@@ -37,8 +37,23 @@ const WRITING_RULES_FILE = path.join(DATA_DIR, 'writing-rules.json');
 const DEFAULT_DAILY_CAP = 2;
 const FAST_INDEXER_URL = process.env.FAST_INDEXER_URL || 'http://localhost:4040/api/run-full';
 
-// Import newsjacking radar
+// Import newsjacking radar & quality gates
 const { runRadar, auditTextAgainstWritingRules } = require('./newsjacking-radar.js');
+const { parseFrontmatter, auditArticle } = require('./blog-automation/quality-gate.js');
+const { classifyHref, extractMarkdownLinks } = require('./audit-blog-links.js');
+
+const PLACEHOLDER_RE = /\bblog-plan-fallback\b|\{\{(?:title|slug|keyword|topic|body|excerpt|primaryKeyword|date)\}\}|\[insert\s+[^\]]+\]|\blorem\s+ipsum\b|\bTODO:/i;
+
+function isRedirectedBlogSlug(slug) {
+  try {
+    const vPath = path.join(ROOT, 'vercel.json');
+    if (!fs.existsSync(vPath)) return false;
+    const vj = JSON.parse(fs.readFileSync(vPath, 'utf8'));
+    return (vj.redirects || []).some(r => r.source === `/blog/${slug}`);
+  } catch (e) {
+    return false;
+  }
+}
 
 // ---------------------------------------------------------------------------
 // Helpers: State & Daily Cap Enforcement
@@ -72,11 +87,14 @@ function getDailyPublicationCount(state, targetDateStr = null) {
 
 function generateArticleBody(payload) {
   const { title, primaryKeyword, hookAngle, targetServiceUrl, rawContext } = payload;
-  const sourceName = rawContext && rawContext.source ? rawContext.source : 'industry';
+  const sourceName = rawContext && rawContext.source ? rawContext.source : '';
   const sourceTitle = rawContext && rawContext.sourceTitle ? rawContext.sourceTitle : title;
   const sourceUrl = rawContext && rawContext.sourceUrl ? rawContext.sourceUrl : null;
   const sourceSnippet = rawContext && rawContext.snippet ? rawContext.snippet : '';
-  const isNewsEvent = Boolean(sourceUrl && rawContext.source !== 'blog-plan-fallback');
+  if (!sourceUrl || !/^https?:\/\//i.test(sourceUrl) || sourceName === 'blog-plan-fallback') {
+    throw new Error(`Refusing fallback article generation for "${payload.slug || title}": verified external news sourceUrl required.`);
+  }
+  const isNewsEvent = true;
 
   const newsSourceIntro = isNewsEvent
     ? `Evaluating modern web infrastructure requires looking past vendor promises and inspecting actual engineering tradeoffs. Following recent reporting on [${sourceName}](${sourceUrl}) detailing [${sourceTitle}](${sourceUrl}), technical teams face pressing questions regarding architecture viability, operational risks, and long term maintenance overhead.
@@ -255,6 +273,9 @@ If you are planning an upcoming web build or looking to upgrade your digital pla
 // ---------------------------------------------------------------------------
 
 function updateDatabase(article) {
+  if (article.status !== 'published') {
+    throw new Error(`Refusing database ingestion for "${article.slug}": status is "${article.status}", expected "published".`);
+  }
   const dbPath = path.join(ROOT, 'data.db');
   if (!fs.existsSync(dbPath)) return;
 
@@ -425,9 +446,21 @@ async function runWorker(options = {}) {
   const radarResult = await runRadar({ minScore: 50, forceFallback: options.fallback });
   const payload = radarResult.payload;
 
+  // FAIL-CLOSED SAFEGUARD 1: Never publish fallback / non-news boilerplate
   if (!payload || !payload.slug) {
-    console.error('❌ Failed to obtain a valid publication payload from radar.');
+    console.error('❌ [FAIL-CLOSED] No valid publication payload returned from radar.');
     return { executed: false, error: 'no_payload' };
+  }
+  const srcName = payload.rawContext && payload.rawContext.source;
+  const srcUrl = payload.rawContext && payload.rawContext.sourceUrl;
+  if (
+    radarResult.status === 'fallback' ||
+    srcName === 'blog-plan-fallback' ||
+    !srcUrl ||
+    !/^https?:\/\//i.test(srcUrl)
+  ) {
+    console.error(`❌ [FAIL-CLOSED] Aborting: fallback or unverified source rejected (status=${radarResult.status}, source=${srcName}, url=${srcUrl}).`);
+    return { executed: false, error: 'fallback_rejected_fail_closed' };
   }
 
   console.log(`\n🎯 Selected Topic: "${payload.title}"`);
@@ -435,37 +468,48 @@ async function runWorker(options = {}) {
   console.log(`   Keyword: "${payload.primaryKeyword}"`);
   console.log(`   Mode: ${radarResult.status.toUpperCase()}`);
 
+  // FAIL-CLOSED SAFEGUARD 2: Never publish over a redirected URL or existing file
+  if (isRedirectedBlogSlug(payload.slug)) {
+    console.error(`❌ [FAIL-CLOSED] Slug "/blog/${payload.slug}" is a permanent redirect in vercel.json. Aborting.`);
+    return { executed: false, error: 'slug_is_redirected' };
+  }
+
   const mdFilePath = path.join(CONTENT_DIR, `${payload.slug}.md`);
+  const existingHtmlPath = path.join(BLOG_HTML_DIR, `${payload.slug}.html`);
 
-  // Check if article already exists
   if (fs.existsSync(mdFilePath)) {
-    console.log(`   ℹ️ Draft already exists at content/${payload.slug}.md. Using existing draft.`);
-  } else {
-    console.log(`\n✍️ Drafting rule-compliant technical article (1,500+ words)...`);
-    const markdownContent = generateArticleBody(payload);
-    fs.writeFileSync(mdFilePath, markdownContent, 'utf8');
-    const wordCount = markdownContent.split(/\s+/).length;
-    console.log(`   ✓ Generated content/${payload.slug}.md (${wordCount} words).`);
+    const existingRaw = fs.readFileSync(mdFilePath, 'utf8');
+    const parsedExisting = parseFrontmatter(existingRaw);
+    const existingStatus = String(parsedExisting.metadata.status || 'draft').toLowerCase();
+    console.error(`❌ [FAIL-CLOSED] content/${payload.slug}.md already exists (status=${existingStatus}). Refusing to overwrite or auto-publish.`);
+    return { executed: false, error: 'existing_article_refused' };
+  }
+  if (fs.existsSync(existingHtmlPath)) {
+    console.error(`❌ [FAIL-CLOSED] public/blog/${payload.slug}.html already exists. Refusing to overwrite live HTML.`);
+    return { executed: false, error: 'existing_html_refused' };
   }
 
-  // 3. Editorial and Writing Rules Audit Gate
-  console.log('\n🔍 [Quality Gate] Running strict editorial & writing rules audit...');
-  const checkWritingScript = path.join(ROOT, 'scripts', 'check-writing.js');
-  try {
-    execSync(`node "${checkWritingScript}" --file "content/${payload.slug}.md"`, {
-      cwd: ROOT,
-      stdio: 'pipe'
-    });
-    console.log('   ✓ Passed check-writing.js audit with zero rule violations.');
-  } catch (cwErr) {
-    console.error('❌ [Quality Gate REJECTED] Writing rules audit failed:');
-    console.error(cwErr.stdout ? cwErr.stdout.toString() : cwErr.message);
-    return { executed: false, error: 'writing_rules_violation' };
+  // Generate candidate draft in memory / disk with draft status until all gates pass
+  console.log(`\n✍️ Drafting candidate technical article...`);
+  let markdownContent = generateArticleBody(payload);
+  if (PLACEHOLDER_RE.test(markdownContent)) {
+    console.error('❌ [FAIL-CLOSED] Generated content contains fallback/placeholder text. Aborting without writing.');
+    return { executed: false, error: 'placeholder_detected' };
   }
 
-  // 3b. Generate Brand Cover Image
+  const wordCount = markdownContent.split(/\s+/).length;
+  const parsedCandidate = parseFrontmatter(markdownContent);
+  if (String(parsedCandidate.metadata.status || 'draft').toLowerCase() !== 'draft') {
+    console.error('❌ [FAIL-CLOSED] Unexpected initial draft state.');
+    return { executed: false, error: 'invalid_initial_state' };
+  }
+
+  // 3. Brand Cover Art Generation (Required — NO fallback to stock hero)
   console.log('\n🎨 [Cover Art Generation] Rendering brand template cover...');
-  let featuredImagePath = `/assets/images/blog/${payload.slug}-cover.jpg`;
+  const featuredImagePath = `/assets/images/blog/${payload.slug}-cover.jpg`;
+  const coverJpg = path.join(PUBLIC_DIR, 'assets', 'images', 'blog', `${payload.slug}-cover.jpg`);
+  const coverWebp = path.join(PUBLIC_DIR, 'assets', 'images', 'blog', `${payload.slug}-cover.webp`);
+  const cover720 = path.join(PUBLIC_DIR, 'assets', 'images', 'blog', `${payload.slug}-cover-720.webp`);
   try {
     const shortTitle = payload.primaryKeyword.split(' ').slice(0, 3).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
     execSync(`node scripts/make-blog-cover.js --slug "${payload.slug}" --title "${shortTitle}" --topic "Engineering"`, {
@@ -473,35 +517,76 @@ async function runWorker(options = {}) {
       env: { ...process.env, PLAYWRIGHT_DIR: process.env.PLAYWRIGHT_DIR || '/opt/fast-indexer' },
       stdio: 'pipe'
     });
-    console.log(`   ✓ Brand cover generated: ${featuredImagePath}`);
-    // Update markdown file frontmatter if cover was created
-    if (fs.existsSync(path.join(PUBLIC_DIR, 'assets', 'images', 'blog', `${payload.slug}-cover.jpg`))) {
-      let md = fs.readFileSync(mdFilePath, 'utf8');
-      md = md.replace('featuredImage: "/assets/images/about_hero_bg.jpg"', `featuredImage: "${featuredImagePath}"`);
-      fs.writeFileSync(mdFilePath, md, 'utf8');
+    if (!fs.existsSync(coverJpg) || !fs.existsSync(coverWebp) || !fs.existsSync(cover720)) {
+      throw new Error('Cover JPG/WebP files were not produced.');
     }
+    markdownContent = markdownContent.replace('featuredImage: "/assets/images/about_hero_bg.jpg"', `featuredImage: "${featuredImagePath}"`);
+    console.log(`   ✓ Brand cover generated: ${featuredImagePath}`);
   } catch (covErr) {
-    featuredImagePath = '/assets/images/about_hero_bg.jpg';
-    console.warn(`   ⚠️ Cover generation fallback: ${covErr.message}`);
+    console.error(`❌ [FAIL-CLOSED] Cover generation failed (no fallback allowed): ${covErr.message}`);
+    return { executed: false, error: 'cover_generation_failed' };
   }
 
-  // 4. Ingest into SQLite data.db
+  // 3b. Run Full Content Quality Gate, Writing Rules, and Link Integrity before marking published
+  console.log('\n🔍 [Quality Gate] Running editorial, writing rules, and link integrity audits...');
+  const validatedDraft = parseFrontmatter(markdownContent);
+  const qa = auditArticle({
+    title: validatedDraft.metadata.title || payload.title,
+    slug: payload.slug,
+    content: validatedDraft.content,
+    excerpt: validatedDraft.metadata.excerpt || '',
+    seoDescription: validatedDraft.metadata.seoDescription || '',
+    seoKeywords: payload.primaryKeyword,
+    featuredImage: featuredImagePath
+  });
+  if (!qa.passed) {
+    console.error('❌ [FAIL-CLOSED] Quality Gate rejected candidate:', qa.issues);
+    return { executed: false, error: 'quality_gate_failed', issues: qa.issues };
+  }
+
+  // Verify internal links cleanly
+  for (const href of extractMarkdownLinks(validatedDraft.content)) {
+    const linkCheck = classifyHref(href);
+    if (linkCheck.kind === 'broken' || linkCheck.kind === 'malformed' || linkCheck.kind === 'www' || linkCheck.kind === 'redirect') {
+      console.error(`❌ [FAIL-CLOSED] Invalid internal link in candidate: ${linkCheck.reason || href}`);
+      return { executed: false, error: 'broken_internal_link' };
+    }
+  }
+
+  // Write validated markdown as published, then verify with check-writing + audit-blog-links
+  const publishedMarkdown = markdownContent.replace(/^status:\s*"draft"\s*$/m, 'status: "published"');
+  fs.writeFileSync(mdFilePath, publishedMarkdown, 'utf8');
+  console.log(`   ✓ Wrote validated content/${payload.slug}.md (${wordCount} words, status: published).`);
+
+  const checkWritingScript = path.join(ROOT, 'scripts', 'check-writing.js');
+  try {
+    execSync(`node "${checkWritingScript}" --file "content/${payload.slug}.md"`, { cwd: ROOT, stdio: 'pipe' });
+    execSync(`node scripts/audit-blog-links.js --file "content/${payload.slug}.md"`, { cwd: ROOT, stdio: 'pipe' });
+    console.log('   ✓ Passed check-writing.js and audit-blog-links.js.');
+  } catch (cwErr) {
+    console.error('❌ [FAIL-CLOSED] CLI audit rejected candidate; reverting unpublished markdown:', cwErr.message);
+    try { fs.unlinkSync(mdFilePath); } catch (e) {}
+    return { executed: false, error: 'writing_rules_or_links_violation' };
+  }
+
+  // 4. Ingest into SQLite data.db (only after all validation passed & status === 'published')
   console.log('\n💾 [Database Ingestion] Updating SQLite data.db...');
   updateDatabase({
     title: payload.title,
     slug: payload.slug,
-    content: fs.readFileSync(mdFilePath, 'utf8'),
-    excerpt: `A practical technical analysis on ${payload.primaryKeyword}.`,
+    status: 'published',
+    content: validatedDraft.content,
+    excerpt: validatedDraft.metadata.excerpt || `A practical technical analysis on ${payload.primaryKeyword}.`,
     primaryKeyword: payload.primaryKeyword,
-    seoDescription: `Explore ${payload.primaryKeyword} with clear technical guidance from Kawaki Studios.`,
+    seoDescription: validatedDraft.metadata.seoDescription || `Explore ${payload.primaryKeyword} with clear technical guidance from Kawaki Studios.`,
     tags: ['Web Development', 'Engineering', 'Architecture'],
     featuredImage: featuredImagePath
   });
 
-  // 5. Build Blog Static Artifacts & Sitemap
-  console.log('\n⚡ [Static Site Build] Compiling blog HTML and updating sitemap...');
+  // 5. Full Build & Validation Gate before commit/push
+  console.log('\n⚡ [Full Site Build & QA] Running npm run build...');
   try {
-    execSync('node scripts/build-blog.js', { cwd: ROOT, stdio: 'pipe' });
+    execSync('npm run build', { cwd: ROOT, stdio: 'pipe' });
     const outputHtml = path.join(BLOG_HTML_DIR, `${payload.slug}.html`);
     if (fs.existsSync(outputHtml)) {
       console.log(`   ✓ Verified public/blog/${payload.slug}.html compiled (${(fs.statSync(outputHtml).size / 1024).toFixed(1)} KB)`);
@@ -509,7 +594,7 @@ async function runWorker(options = {}) {
       throw new Error(`Expected HTML file missing: ${outputHtml}`);
     }
   } catch (buildErr) {
-    console.error(`❌ Build blog failed: ${buildErr.message}`);
+    console.error(`❌ [FAIL-CLOSED] Full build failed; aborting commit/push: ${buildErr.message}`);
     return { executed: false, error: 'build_failed' };
   }
 
@@ -571,7 +656,8 @@ if (require.main === module) {
   runWorker({ force: isForce, fallback: isFallback, dailyCap })
     .then(result => {
       console.log('Execution Result:', JSON.stringify(result, null, 2));
-      process.exit(result.executed ? 0 : 0);
+      const cleanReasons = new Set(['daily_cap_reached', 'existing_article_refused', 'existing_html_refused', 'slug_is_redirected', 'fallback_rejected_fail_closed']);
+      process.exit(result.executed || cleanReasons.has(result.reason || result.error) ? (result.error && !cleanReasons.has(result.error) ? 1 : 0) : 1);
     })
     .catch(err => {
       console.error('Fatal Worker Error:', err);

@@ -6,6 +6,28 @@ const { getDb, formatBlogRow, FALLBACK_BLOGS } = require('../lib/db-api-handler.
 const { generateLlms } = require('./generate-llms.js');
 const { generateArticleHtml } = require('./render-article.js');
 
+const PLACEHOLDER_RE = /\bblog-plan-fallback\b|\{\{(?:title|slug|keyword|topic|body|excerpt|primaryKeyword|date)\}\}|\[insert\s+[^\]]+\]|\blorem\s+ipsum\b|\bTODO:/i;
+
+function stripCodeForCheck(text) {
+  return String(text || '').replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ');
+}
+
+function getRedirectedBlogSlugs() {
+  try {
+    const vPath = path.join(rootDir, 'vercel.json');
+    if (!fs.existsSync(vPath)) return new Set();
+    const vj = JSON.parse(fs.readFileSync(vPath, 'utf8'));
+    return new Set(
+      (vj.redirects || [])
+        .map(r => r.source || '')
+        .filter(s => s.startsWith('/blog/'))
+        .map(s => s.slice('/blog/'.length).replace(/\/$/, ''))
+    );
+  } catch (e) {
+    return new Set();
+  }
+}
+
 const rootDir = path.resolve(__dirname, '..');
 const publicDir = path.resolve(rootDir, 'public');
 const blogDir = path.resolve(publicDir, 'blog');
@@ -57,8 +79,10 @@ function getPublishedArticles() {
     console.warn('[Build Blog] DB load note (using fallback):', err.message);
   }
 
-  // Scan content/*.md for published or pending markdown articles
+  // Scan content/*.md first so explicit draft status or invalid content blocks DB/fallback bypass
   const contentDir = path.resolve(rootDir, 'content');
+  const blockedSlugs = new Set(getRedirectedBlogSlugs());
+  const publishedMdArticles = [];
   if (fs.existsSync(contentDir)) {
     const mdFiles = fs.readdirSync(contentDir).filter(f => f.endsWith('.md'));
     for (const f of mdFiles) {
@@ -80,7 +104,20 @@ function getPublishedArticles() {
         });
 
         const slug = meta.slug || path.basename(f, '.md');
-        if (meta.status === 'published' && slug) {
+        const status = String(meta.status || '').toLowerCase();
+        if (status === 'draft') {
+          if (slug) blockedSlugs.add(slug);
+          continue;
+        }
+        if (status !== 'published') {
+          continue;
+        }
+        if (PLACEHOLDER_RE.test(stripCodeForCheck(raw))) {
+          console.error(`❌ [Build Blog] Refusing content/${f}: contains fallback or placeholder content.`);
+          if (slug) blockedSlugs.add(slug);
+          continue;
+        }
+        if (slug && !blockedSlugs.has(slug)) {
           const stats = fs.statSync(filePath);
           const existing = articlesMap.get(slug);
           let tags = ['Web Development'];
@@ -88,7 +125,7 @@ function getPublishedArticles() {
             if (Array.isArray(meta.tags)) tags = meta.tags;
             else tags = String(meta.tags).replace(/[\[\]"]/g, '').split(',').map(t => t.trim());
           }
-          articlesMap.set(slug, {
+          publishedMdArticles.push({
             id: meta.id || (existing ? existing.id : `art_${slug.replace(/[^a-z0-9]/gi, '_')}`),
             title: meta.title || (existing ? existing.title : slug),
             slug: slug,
@@ -108,6 +145,19 @@ function getPublishedArticles() {
         console.warn(`[Build Blog] Error reading markdown ${f}:`, err.message);
       }
     }
+  }
+
+  for (const slug of blockedSlugs) {
+    articlesMap.delete(slug);
+  }
+  for (const [slug, art] of Array.from(articlesMap.entries())) {
+    if (PLACEHOLDER_RE.test(stripCodeForCheck(String(art.content || '')))) {
+      console.error(`❌ [Build Blog] Skipping DB/fallback article "${slug}": contains placeholder/fallback text.`);
+      articlesMap.delete(slug);
+    }
+  }
+  for (const art of publishedMdArticles) {
+    articlesMap.set(art.slug, art);
   }
 
   // Deterministic sort: createdAt descending, tie-break by slug

@@ -9,7 +9,7 @@ const LEGACY_SLUG_MAP = {
 };
 
 module.exports = (req, res) => {
-  const host = req.headers['x-forwarded-host'] || req.headers.host || 'www.kawaki.co.in';
+  const host = req.headers['x-forwarded-host'] || req.headers.host || 'kawaki.co.in';
   const rawUrl = req.url || '/';
   const parsedUrl = new URL(rawUrl, `https://${host}`);
 

@@ -174,7 +174,7 @@ Top-tier modern white-label studios specialize in Next.js, React, TypeScript, Ta
 A professional white-label partner provides an explicit impact assessment for any new feature request introduced after design sign-off, detailing estimated hours, investment adjustments, and timeline impact so your agency can quote the change-order transparently.
 
 ### Does the white-label studio provide post-launch support and bug fixes?
-Yes. Reputable engineering partners provide an initial warranty period (typically 30 to 60 days) to rectify any bugs that deviate from agreed specifications, and offer ongoing [Website Maintenance Retainers](/services/website-maintenance) that your agency can re-sell to clients.
+Yes. Reputable engineering partners provide an initial warranty period (typically 30 to 60 days) to rectify any bugs that deviate from agreed specifications, and offer ongoing [Website Maintenance Retainers](/website-maintenance) that your agency can re-sell to clients.
 
 ### Can white-label partners help during client pitch presentations?
 Yes. Under Model 2 (Integrated Technical Arm), a senior engineer from the partner studio can participate in technical discovery calls as your agency's technical director, explaining architecture, security, and performance advantages to help win competitive enterprise pitches.

@@ -55,15 +55,16 @@ function shellTop(pagePath) {
 }
 
 /* Full <head>. jsonLd is an object (rendered as an @graph) or null. */
-function head({ title, description, path: pagePath, ogType = 'website', ogImage, jsonLd, robots }, v) {
+function head({ title, description, path: pagePath, ogType = 'website', ogImage, jsonLd, robots, generator }, v) {
   const url = SITE + (pagePath === '/' ? '' : pagePath);
   const og = ogImage || SITE + '/assets/images/og-home.jpg';
+  const gen = generator ? `\n    <meta name="generator" content="${esc(generator)}" />` : '';
   const ld = jsonLd ? `\n    <script type="application/ld+json">\n    ${JSON.stringify(jsonLd, null, 2).replace(/\n/g, '\n    ')}\n    </script>` : '';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />${gen}
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
     <meta name="robots" content="${robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}" />

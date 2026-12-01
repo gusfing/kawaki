@@ -145,10 +145,37 @@ function auditArticle(articleData) {
     issues.push(`Writing rules could not be checked: ${e.message}`);
   }
 
-  // 5. Internal link verification
+  // 4c. Generator fallback & placeholder gate
+  const proseNoCode = content.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ');
+  const placeholderHits = [
+    /\bblog-plan-fallback\b/i,
+    /\{\{(?:title|slug|keyword|topic|body|excerpt|primaryKeyword|date)\}\}/i,
+    /\[insert\s+[^\]]+\]/i,
+    /\blorem\s+ipsum\b/i,
+    /\bTODO:/i
+  ];
+  for (const re of placeholderHits) {
+    const hit = proseNoCode.match(re) || title.match(re) || seoDescription.match(re);
+    if (hit) issues.push(`Generator placeholder or fallback artifact detected ("${hit[0]}").`);
+  }
+
+  // 5. Internal link verification (count + target route integrity)
   const linkMatches = content.match(/\[[^\]]+\]\((\/[^\)]+)\)/g) || [];
   if (linkMatches.length < 2) {
     issues.push(`Insufficient internal linking: found ${linkMatches.length} internal links, expected at least 2 money page / service links.`);
+  }
+  try {
+    const { classifyHref, extractMarkdownLinks } = require('../audit-blog-links.js');
+    for (const href of extractMarkdownLinks(content)) {
+      const check = classifyHref(href);
+      if (check.kind === 'broken' || check.kind === 'malformed' || check.kind === 'www') {
+        issues.push(`Broken or invalid internal link: ${check.reason || href}`);
+      } else if (check.kind === 'redirect') {
+        issues.push(`Internal link "${check.target}" points to a redirect -> use canonical "${check.destination}".`);
+      }
+    }
+  } catch (e) {
+    warnings.push(`Could not validate internal link targets: ${e.message}`);
   }
 
   // 6. FAQ Section check

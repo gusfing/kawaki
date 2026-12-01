@@ -208,7 +208,7 @@ function articlePage(article, allArticles, h) {
         </section>`;
 
   const v = S.versions();
-  return S.head({ title: metaTitle, description: seoDesc, path: pagePath, ogType: 'article', ogImage: absImage, jsonLd: { '@context': 'https://schema.org', '@graph': graph } }, v) +
+  return S.head({ title: metaTitle, description: seoDesc, path: pagePath, ogType: 'article', ogImage: absImage, generator: 'Kawaki Blog Engine', jsonLd: { '@context': 'https://schema.org', '@graph': graph } }, v) +
     S.body({ path: pagePath, main }, v);
 }
 

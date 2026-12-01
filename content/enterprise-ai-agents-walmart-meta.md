@@ -29,7 +29,7 @@ The collaboration between Walmart and Meta illustrates how large retail organiza
 
 When evaluating implementation velocity, organizations often confuse rapid prototyping with production readiness. A framework or third-party platform that allows launching a conversational agent demo in three days often exacts a heavy toll six months later when custom API integrations, localized routing, or compliance audits become necessary. By establishing clean contracts and minimizing reliance on opaque third-party scripts, engineering teams maintain direct control over data flows and response latencies.
 
-To see how we design production automated workflows, explore our [AI Automation Services](/ai-automation).
+To see how we design production automated workflows, explore our [AI Automation Services](/services/ai-automation).
 
 ---
 

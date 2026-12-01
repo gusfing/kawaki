@@ -70,7 +70,7 @@ A professional agreement must define three backup dimensions:
 - **Storage Isolation:** Backups must be stored offsite in secure, encrypted cloud storage geographically isolated from your primary web hosting provider.
 - **Restoration Verification:** A backup is merely a hypothesis until tested. Your agreement should mandate quarterly mock restoration drills to confirm data integrity.
 
-Review our technical recovery capabilities: [Website Security & Maintenance Services](/services/website-security-maintenance).
+Review our technical recovery capabilities: [Website Security & Maintenance Services](/website-security-maintenance).
 
 ### 3. Continuous Uptime and Telemetry Monitoring
 Your maintenance partner should know your site is experiencing issues before your customers do. Agreements should specify:
@@ -170,5 +170,5 @@ Yes. Google explicitly evaluates page speed, mobile usability, HTTPS security, a
 
 Your website is a critical commercial asset that directly drives revenue, customer trust, and brand reputation. Treating ongoing maintenance with the same engineering rigor as the initial build guarantees your platform remains fast, secure, and resilient.
 
-If your team is seeking a reliable technical partner for ongoing website support, [schedule an architectural consultation with Kawaki Studios](/contact) or explore our [Website Maintenance Services](/services/website-maintenance).
+If your team is seeking a reliable technical partner for ongoing website support, [schedule an architectural consultation with Kawaki Studios](/contact) or explore our [Website Maintenance Services](/website-maintenance).
 

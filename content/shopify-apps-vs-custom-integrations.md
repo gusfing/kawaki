@@ -120,7 +120,7 @@ In contrast, custom integrations follow an event-driven, server-to-server patter
 | **Store Stability** | Vulnerable to third-party vendor outages and breaking updates | Under your direct version control, monitored by private health checks |
 | **Implementation Speed** | Minutes to install via Shopify App Store | 2 to 4 weeks for architecture design, build, testing, and deployment |
 
-When your systems require multi-service orchestration across internal databases and external logistics providers, review our approach to [custom API integrations](/services/api-integrations) to understand modern data flow architectures.
+When your systems require multi-service orchestration across internal databases and external logistics providers, review our approach to [custom API integrations](/api-integration-services) to understand modern data flow architectures.
 
 ## The migration path: how to audit and prune your app stack
 
