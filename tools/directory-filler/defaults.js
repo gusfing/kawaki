@@ -3,7 +3,7 @@
    Edit it in the popup (Profile tab); changes are saved in this browser only. Prices and timelines follow AGENTS.md. */
 const DEFAULT_PROFILE = {
   businessName: 'Kawaki Studios',
-  legalName: 'Kawaki Studios LLP',
+  legalName: 'Kawaki Studios',
   contactName: 'Kunal Sharma',
   firstName: 'Kunal',
   lastName: 'Sharma',

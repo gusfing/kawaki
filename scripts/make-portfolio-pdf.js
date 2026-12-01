@@ -81,7 +81,7 @@ pages.push(page(2, 'about', `
   <div class="two">
     <div>
       <h2>A web engineering studio in New Delhi.</h2>
-      <p class="body">Kawaki Studios LLP designs and builds custom websites, web applications and Shopify stores, working directly with founders. The developers you speak to are the people who build your project.</p>
+      <p class="body">Kawaki Studios designs and builds custom websites, web applications and Shopify stores, working directly with founders. The developers you speak to are the people who build your project.</p>
       <p class="body">Work runs in milestone sprints, in a Git repository, with a staging link for every milestone. At the end, you get the repository.</p>
       <p class="body">Founded and led by Kunal Sharma, an AWS Certified AI Practitioner.</p>
     </div>
@@ -159,7 +159,7 @@ pages.push(page(contactPage, 'contact', `
     <div>
       <p class="mono lbl">Contact</p>
       <p class="contact">hello@kawaki.co.in<br>+91 76781 23943 (WhatsApp)<br>kawaki.co.in</p>
-      <p class="small muted">Kawaki Studios LLP, New Delhi, India. Open Monday to Sunday, 10:00 to 19:00 IST.</p>
+      <p class="small muted">Kawaki Studios, New Delhi, India. Open Monday to Sunday, 10:00 to 19:00 IST.</p>
     </div>
     <div>
       <p class="mono lbl">How it works</p>

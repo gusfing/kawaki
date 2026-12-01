@@ -6,7 +6,7 @@ Other pages still use `global.css` until they are migrated one at a time.
 
 ## Phase 0: Brief
 
-- **Subject:** Kawaki Studios LLP, a New Delhi engineering studio led by Kunal Sharma. Builds custom
+- **Subject:** Kawaki Studios, a New Delhi engineering studio led by Kunal Sharma. Builds custom
   websites, web apps, Shopify stores, mobile apps, AI automations; also cleans hacked WordPress sites.
 - **Audience:** founders and small product teams in India and abroad, choosing who builds their site or app.
 - **Job:** get a project brief (WhatsApp, email, or a 15 minute call).
