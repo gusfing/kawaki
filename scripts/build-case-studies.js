@@ -145,7 +145,7 @@ ${plain.length ? `
     S.breadcrumbLd(pagePath, [['Case studies', pagePath]])
   ];
   const v = S.versions();
-  return S.head({ title: 'Case Studies | Kawaki Studios', description: 'Websites, Shopify stores, web apps and mobile apps built by Kawaki Studios, each with the brief and what we built: Kala Design Co., BAZZARO, NextSchool ERP and more.', path: pagePath, jsonLd: { '@context': 'https://schema.org', '@graph': graph } }, v) +
+  return S.head({ title: 'Websites, Web Apps & Shopify Case Studies | Kawaki Studios', description: 'Explore Kawaki Studios projects across custom websites, Shopify stores, web apps and mobile apps, including project briefs and what we built.', path: pagePath, jsonLd: { '@context': 'https://schema.org', '@graph': graph } }, v) +
     S.body({ path: pagePath, main }, v);
 }
 
