@@ -181,4 +181,4 @@ Yes. Professional maintenance arrangements operate on month-to-month or quarterl
 
 A business website is an active communication channel, not a static monument. Regular maintenance protects your digital investment, keeps customer data safe, and ensures your visitors enjoy fast, frictionless interactions every single day.
 
-If your team needs dependable engineering oversight for a custom web platform or company website, [contact](/contact) our studio in New Delhi to discuss a structured maintenance plan.
+If your team needs dependable engineering oversight for a custom web platform such as [NextSchool ERP](/case-studies/nextschool-erp), a multi-platform system like [SPA Salon](/case-studies/spa-salon), or your company website, explore our [website maintenance services](/website-maintenance) or [contact](/contact) our studio in New Delhi to discuss a structured maintenance plan.

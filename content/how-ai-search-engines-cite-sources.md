@@ -3,7 +3,7 @@ title: "How AI Search Engines Decide Which Sources to Cite"
 slug: "how-ai-search-engines-cite-sources"
 primaryKeyword: "how ai search engines cite sources"
 excerpt: "How do AI engines decide which sources to cite? An architectural guide to RAG retrieval pipelines, query fan-out, empirical findings from the Princeton GEO study, and citable content design."
-seoDescription: "How do AI engines decide which sources to cite? An architectural breakdown of RAG retrieval, query fan-out, citation authority, and GEO ranking signals."
+seoDescription: "How ChatGPT Search, Perplexity and Google AI Overviews retrieve, ground and cite sources: RAG chunking, query fan-out and GEO signals explained."
 tags: ["AI Search","GEO","RAG Architecture","Search Engineering","Generative AI"]
 featuredImage: "/assets/images/blog/how-ai-search-engines-cite-sources-cover.jpg"
 status: "published"
@@ -214,7 +214,7 @@ To transition from theory to execution, technical teams should implement a disci
 7. **Format in Semantic Tables:** Structure multi-dimensional comparisons into clean HTML tables for rapid row extraction.
 8. **Enforce Fast TTFB:** Deliver clean, server-rendered static HTML to ensure zero crawler timeouts.
 
-For organizations building automated content and workflow pipelines, combining this editorial discipline with [AI automation architecture](/blog/ai-automation-architecture) and rigorous [AI agent reliability and evaluation](/blog/ai-agent-reliability-evaluation) ensures scalable quality without human burnout.
+For organizations building automated content and workflow pipelines, combining this editorial discipline with [AI automation architecture](/blog/ai-automation-architecture), [AI agent reliability and evaluation](/blog/ai-agent-reliability-evaluation), patterns from [autonomous web agents like Project Mariner](/blog/google-project-mariner-autonomous-agents), and [AI safety and compliance guardrails](/blog/ai-toy-safety-compliance-architecture) helps maintain quality at scale.
 
 ---
 
@@ -252,7 +252,7 @@ Generative engines map synthetic statements back to retrieved context chunks usi
 
 The transition from traditional document ranking to generative answer synthesis does not represent the death of SEO, it represents its maturation into **technical information architecture**. The manipulative tactics that plagued early web marketing, keyword stuffing, doorway pages, and fabricated claims, are rendered ineffective by embedding models and RAG grounding systems.
 
-At Kawaki Studios, we engineer web platforms that excel in this new reality. From building fast brand websites using Next.js to implementing comprehensive [AI search optimization and GEO engineering](/services/ai-search-optimization), our focus is grounded in technical rigor, verifiable architecture, and clean code.
+At Kawaki Studios, we engineer web platforms that excel in this new reality. From building fast [custom websites](/services/custom-web-development) grounded in our [technical SEO checklist](/blog/technical-seo-checklist-for-a-business-website) to implementing comprehensive [AI search optimization and GEO engineering](/services/ai-search-optimization), our focus is grounded in technical rigor, verifiable architecture, and clean code.
 
 If your enterprise is ready to audit its search visibility, optimize its technical information architecture, and ensure your digital assets are recognized and cited by modern answer engines, explore our full suite of web engineering and generative search services.
 

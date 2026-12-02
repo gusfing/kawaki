@@ -185,4 +185,4 @@ Yes. Under Model 2 (Integrated Technical Arm), a senior engineer from the partne
 
 Partnering with an experienced white-label web development studio enables your creative agency to punch above its weight, win larger accounts, and deliver publication-grade brand websites while keeping your overhead lean.
 
-If your agency is seeking a dependable, senior engineering partner for upcoming client projects, [schedule an agency discovery call with Kawaki Studios](/contact) or explore our [About Kawaki Studios](/about).
+If your agency is seeking a dependable, senior engineering partner for upcoming client projects, review our [outsourced web development](/outsource-web-development) model, read our guide on [how to outsource web development to India](/blog/how-to-outsource-web-development-to-india), [schedule an agency discovery call with Kawaki Studios](/contact) or explore [About Kawaki Studios](/about).

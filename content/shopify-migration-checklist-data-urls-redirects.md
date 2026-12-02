@@ -187,4 +187,4 @@ Historical orders can be imported via Shopify's Orders API or specialized migrat
 
 A successful Shopify migration is an engineering discipline that balances data precision with organic search continuity. By auditing catalog attributes early, mapping 1-to-1 redirect rules, and auditing checkout webhooks before launch, your store can transition smoothly without sacrificing revenue.
 
-If you are planning an upcoming store replatforming, explore our [Shopify Development Services](/services/shopify-development) or reach out directly through our [Contact Page](/contact) to review your store architecture.
+If you are planning an upcoming store replatforming, explore our [Shopify Development Services](/services/shopify-development), see how we built the [BAZZARO Shopify store](/case-studies/bazzaro), review our [website redesign SEO checklist](/blog/website-redesign-checklist-keep-your-rankings) or reach out directly through our [Contact Page](/contact) to review your store architecture.

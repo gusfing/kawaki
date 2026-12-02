@@ -148,7 +148,7 @@ The four weeks following launch require daily oversight to catch minor regressio
 - **Monitor 404 Crawl Errors in Search Console:** Check the "Pages" indexation report daily for newly reported 404 errors. When unmapped legacy URLs or external inbound links surface as 404s, add direct 301 redirect rules immediately.
 - **Track Log Files for Bot Crawl Cadence:** Inspect web server access logs to verify that Googlebot is actively crawling your 301 redirects and discovering new page paths.
 - **Inspect Indexation Velocity:** Track how quickly search engines swap out legacy URLs in search results for your new page URLs.
-- **Audit Core Web Vitals Field Data:** Watch the Search Console Page Experience dashboard to ensure real user metrics meet performance thresholds under live production traffic.
+- **Audit Core Web Vitals Field Data:** Watch the Search Console Page Experience dashboard to ensure real user metrics meet performance thresholds under live production traffic, using our [technical SEO checklist for business websites](/blog/technical-seo-checklist-for-a-business-website) to track crawl and schema health across launch week.
 
 ---
 
@@ -194,4 +194,4 @@ A 301 redirect map is an exhaustive table that pairs every historical page URL w
 Professional website redesign services typically range from ₹1,50,000 to ₹5,00,000 for Indian businesses, or $2,500 to $10,000 USD for international clients. Costs depend on page count, interactive complexity, and whether custom APIs, headless architectures, or database migrations are involved.
 
 ### Should you redesign on your existing platform or switch CMS?
-If your current CMS provides flexible templates and sufficient performance, redesigning within that platform minimizes migration friction. However, if your existing platform suffers from severe database bloat, expensive plugin dependencies, or poor Core Web Vitals, migrating to custom static HTML, Next.js, or Shopify OS 2.0 provides far greater longevity and lower maintenance overhead.
+If your current CMS provides flexible templates and sufficient performance, redesigning within that platform minimizes migration friction. However, if your existing platform suffers from severe database bloat, expensive plugin dependencies, or poor Core Web Vitals, migrating to custom static HTML, Next.js, or Shopify OS 2.0 (see our [Shopify migration checklist](/blog/shopify-migration-checklist-data-urls-redirects) and [BAZZARO Shopify case study](/case-studies/bazzaro)) provides far greater longevity and lower maintenance overhead.

@@ -145,7 +145,7 @@ Selecting the right web architecture plays a direct role in how easily a team ca
 | **Redirect Management** | Edge routing rules with 0 chain latency | Database-driven redirect tables slowing requests |
 | **Maintenance Overhead** | Stable code with static build validation | Constant plugin updates and breaking changes |
 
-Teams planning a platform upgrade can review our practical guide to [custom web development vs no-code](/blog/custom-web-development-vs-no-code) or examine our [website redesign services](/services/website-redesign).
+Teams planning a platform upgrade can review our practical guide to [custom web development vs no-code](/blog/custom-web-development-vs-no-code), follow our [website redesign SEO checklist](/blog/website-redesign-checklist-keep-your-rankings), examine our [website redesign services](/services/website-redesign), see how we structured [Urbanland Products](/case-studies/urbanland), or work directly with our [outsource web development](/outsource-web-development) engineering team.
 
 ---
 

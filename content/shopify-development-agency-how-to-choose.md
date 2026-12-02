@@ -137,7 +137,7 @@ Pricing for Shopify development varies according to architectural scope, interac
 | **Headless Shopify Build** | Decoupled Next.js frontend, Storefront API, fast edge routing, edge caching | ₹5,00,000+ ($10,000+ USD) | 8 to 12 weeks |
 | **Monthly Maintenance** | Regular code reviews, speed optimization, backup audits, developer support | ₹25,000 to ₹75,000 / month | Ongoing retainer |
 
-At Kawaki Studios, our custom development builds typically range between ₹1,50,000 and ₹5,00,000 for Indian brands, or $2,500 to $10,000 USD for international founders. Every project runs on transparent milestone billing with agreed deliverables before work begins. Review our transparent [pricing](/pricing) model for complete details.
+At Kawaki Studios, our custom development builds typically range between ₹1,50,000 and ₹5,00,000 for Indian brands, or $2,500 to $10,000 USD for international founders. Every project runs on transparent milestone billing with agreed deliverables before work begins. Review our [Shopify development services](/services/shopify-development) and transparent [pricing](/pricing) model for complete details.
 
 ---
 

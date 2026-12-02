@@ -203,4 +203,4 @@ If your team spends hours each week manually entering data, answering repetitive
 
 Start small: pick one single repetitive bottleneck that occurs daily, map out the exact steps on paper, and automate that single path first. Once your team sees the time saved, you can systematically expand automation across your operations.
 
-To explore how custom automation can streamline your specific workflows, visit our [AI automation services](/services/ai-automation) overview or [contact our studio](/contact) to discuss your project requirements.
+To explore how custom automation can streamline your specific workflows, visit our [AI automation services](/services/ai-automation) overview, see our work on [Kova](/case-studies/kova) and [Pixza](/case-studies/pixza), read how [autonomous browser agents like Project Mariner](/blog/google-project-mariner-autonomous-agents) execute web tasks and how [AI safety compliance guardrails](/blog/ai-toy-safety-compliance-architecture) keep production deployments controlled, or [contact our studio](/contact) to discuss your project requirements.

@@ -24,6 +24,66 @@ const OUT = path.join(S.PUB, 'case-studies');
 const EXT = '<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const row = (href, name, desc) => `<li><a class="row svc" href="${href}"><h3 class="row__name">${S.esc(name)}</h3><span class="svc__desc">${S.esc(desc)}</span>${S.ROW_GO}</a></li>`;
 
+const SERVICE_CATALOG = {
+    'custom-web-development': {
+        href: '/services/custom-web-development',
+        name: 'Custom web development',
+        desc: 'Semantic HTML, Next.js or static builds, custom layouts and technical SEO built in from day one.',
+    },
+    'shopify-development': {
+        href: '/services/shopify-development',
+        name: 'Shopify development',
+        desc: 'Hand-built Shopify OS 2.0 Liquid themes or headless storefronts on the Storefront API without page-builder bloat.',
+    },
+    'shopify-seo': {
+        href: '/shopify-seo',
+        name: 'Shopify SEO',
+        desc: 'Collection structure, canonical tags, Product schema and mobile performance for Shopify stores.',
+    },
+    'web-application-development': {
+        href: '/services/web-application-development',
+        name: 'Web application development',
+        desc: 'Portals, dashboards and internal tools with sign-in, user roles, relational data and API integrations.',
+    },
+    'ai-saas-mvp-development': {
+        href: '/solutions/ai-saas-mvp-development',
+        name: 'AI SaaS MVP development',
+        desc: 'First versions of AI products with sign-in, billing structure and the core workflow built to grow.',
+    },
+    'mobile-app-development': {
+        href: '/services/mobile-app-development',
+        name: 'Mobile app development',
+        desc: 'iOS and Android applications built in Flutter, React Native, Swift or Kotlin with offline support and a backend you own.',
+    },
+};
+
+const CASE_SERVICE_MAP = {
+    'kala-design': ['custom-web-development'],
+    'decor-lab': ['custom-web-development'],
+    'urbanland': ['custom-web-development'],
+    'fintech-roi-calculator': ['custom-web-development'],
+    'bazzaro': ['shopify-development', 'shopify-seo'],
+    'nextschool-erp': ['web-application-development'],
+    'nursepass': ['web-application-development'],
+    'pixza': ['web-application-development', 'ai-saas-mvp-development'],
+    'kova': ['web-application-development', 'ai-saas-mvp-development'],
+    'lms-ecosystem': ['web-application-development', 'mobile-app-development'],
+    'spa-salon': ['web-application-development', 'mobile-app-development'],
+    'iptv-mobile': ['mobile-app-development'],
+};
+
+function relatedServicesBlock(slug) {
+    const keys = CASE_SERVICE_MAP[slug] || ['custom-web-development'];
+    const items = keys.map(k => SERVICE_CATALOG[k]).filter(Boolean);
+    return `
+        <section class="sec sec--line wrap related" aria-labelledby="services-title" style="margin-top: var(--space-sec);">
+            <div class="sec-head grid"><h2 class="h2" id="services-title" data-reveal>Related services</h2><div class="sec-head__aside"><a class="draw" href="/services">All services${S.ARROW}</a></div></div>
+            <ul class="rows">
+                ${items.map(s => row(s.href, s.name, s.desc)).join('\n                ')}
+            </ul>
+        </section>`;
+}
+
 function frame(c, eager) {
   if (!c.frame) return '';
   return `<figure class="case__media browser"${c.clip ? ` data-clip="${c.clip}"` : ''}>
@@ -85,6 +145,7 @@ function casePage(c, i) {
         </section>
 ${quoteBlock(c.slug)}
 ${gallery}
+${relatedServicesBlock(c.slug)}
         <section class="sec sec--line wrap related" aria-labelledby="next-title" style="margin-top: var(--space-sec); padding-bottom: var(--space-sec);">
             <div class="sec-head grid"><h2 class="h2" id="next-title" data-reveal>More work</h2><div class="sec-head__aside"><a class="draw" href="/case-studies">All case studies${S.ARROW}</a></div></div>
             <ul class="rows">
