@@ -5,7 +5,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { FALLBACK_BLOGS, getDb, formatBlogRow } = require('../lib/db-api-handler.js');
+const { getPublishedArticles } = require('./build-blog.js');
 
 const rootDir = path.resolve(__dirname, '..');
 const publicDir = path.join(rootDir, 'public');
@@ -22,46 +22,25 @@ function escapeXml(str) {
     .replace(/'/g, '&apos;');
 }
 
-function getArticles() {
-  const articlesMap = new Map();
-
-  if (Array.isArray(FALLBACK_BLOGS)) {
-    for (const b of FALLBACK_BLOGS) {
-      if (b.status === 'published' && b.slug) {
-        articlesMap.set(b.slug, { ...b });
-      }
-    }
-  }
-
-  try {
-    const db = getDb();
-    if (db) {
-      const rows = db.prepare("SELECT * FROM blogs WHERE status = 'published'").all();
-      if (Array.isArray(rows)) {
-        for (const row of rows) {
-          const formatted = formatBlogRow(row);
-          if (formatted && formatted.slug) {
-            articlesMap.set(formatted.slug, formatted);
-          }
-        }
-      }
-    }
-  } catch (err) {
-    // fallback is already loaded
-  }
-
-  return Array.from(articlesMap.values()).sort((a, b) => {
-    return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
-  });
+function getArticles(options = {}) {
+  return getPublishedArticles(options);
 }
 
-function buildRssXml() {
-  const articles = getArticles();
-  const buildDate = new Date().toUTCString();
+function formatPubDate(createdAt, fallbackDate) {
+  if (!createdAt) return fallbackDate;
+  const d = new Date(createdAt);
+  return Number.isNaN(d.getTime()) ? fallbackDate : d.toUTCString();
+}
+
+function buildRssXml(options = {}) {
+  const articles = options.articles || getArticles(options);
+  const outRss = options.rssFile || rssFile;
+  const outFeed = options.feedFile || feedFile;
+  const buildDate = options.buildDate || new Date().toUTCString();
 
   const itemsXml = articles.map(art => {
     const url = `https://kawaki.co.in/blog/${art.slug}`;
-    const pubDate = art.createdAt ? new Date(art.createdAt).toUTCString() : buildDate;
+    const pubDate = formatPubDate(art.createdAt, buildDate);
     const author = art.author || 'Kunal Sharma';
     const description = art.excerpt || art.seoDescription || art.title;
 
@@ -90,13 +69,14 @@ ${itemsXml}
 </rss>
 `;
 
-  fs.writeFileSync(rssFile, xml, 'utf8');
-  fs.writeFileSync(feedFile, xml, 'utf8');
+  fs.writeFileSync(outRss, xml, 'utf8');
+  fs.writeFileSync(outFeed, xml, 'utf8');
   console.log(`✓ [Build RSS] Wrote public/rss.xml and public/feed.xml (${articles.length} items)`);
+  return { articles, xml };
 }
 
 if (require.main === module) {
   buildRssXml();
 }
 
-module.exports = { buildRssXml };
+module.exports = { buildRssXml, getArticles };

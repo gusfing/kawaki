@@ -198,6 +198,10 @@ function extractHeadingsAndInjectIds(html) {
 
 // Curated Executive Summary / Key Takeaways for High-Impact Reading & AI Engine Optimization
 function getArticleTakeaways(article) {
+  if (Array.isArray(article.takeaways) && article.takeaways.length > 0) {
+    return article.takeaways;
+  }
+
   const CURATED_TAKEAWAYS = {
     'what-is-editorial-engineering': [
       'Editorial engineering bridges publication typography, art direction, and high-performance software architecture.',

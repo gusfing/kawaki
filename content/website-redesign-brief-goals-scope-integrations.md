@@ -6,8 +6,9 @@ featuredImage: "/assets/images/blog/website-redesign-brief-goals-scope-integrati
 tags: ["Web Development", "Guides", "Redesign", "Technical SEO"]
 seoKeywords: "website redesign brief template, website redesign scope, redesign brief checklist, website redesign goals, how to write website redesign brief"
 seoDescription: "A comprehensive website redesign brief template: Define measurable business goals, technical boundaries, content migration matrices, and integration requirements."
-status: "pending"
+status: "published"
 author: "Kunal Sharma"
+date: "2026-11-01T10:22:06.000Z"
 scheduledDate: "2026-11-02"
 ---
 

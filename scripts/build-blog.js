@@ -12,11 +12,10 @@ function stripCodeForCheck(text) {
   return String(text || '').replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ');
 }
 
-function getRedirectedBlogSlugs() {
+function getRedirectedBlogSlugs(vercelPath = path.join(rootDir, 'vercel.json')) {
   try {
-    const vPath = path.join(rootDir, 'vercel.json');
-    if (!fs.existsSync(vPath)) return new Set();
-    const vj = JSON.parse(fs.readFileSync(vPath, 'utf8'));
+    if (!fs.existsSync(vercelPath)) return new Set();
+    const vj = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
     return new Set(
       (vj.redirects || [])
         .map(r => r.source || '')
@@ -26,6 +25,47 @@ function getRedirectedBlogSlugs() {
   } catch (e) {
     return new Set();
   }
+}
+
+function parseMarkdownFrontmatter(raw) {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!match) return null;
+  const meta = {};
+  const lines = match[1].split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+    const idx = line.indexOf(':');
+    if (idx === -1) continue;
+    const k = line.slice(0, idx).trim();
+    let v = line.slice(idx + 1).trim();
+    if (!v) {
+      const listItems = [];
+      while (i + 1 < lines.length && /^\s*-\s+(.+)$/.test(lines[i + 1])) {
+        i++;
+        let item = lines[i].replace(/^\s*-\s+/, '').trim();
+        if ((item.startsWith('"') && item.endsWith('"')) || (item.startsWith("'") && item.endsWith("'"))) {
+          item = item.slice(1, -1);
+        }
+        listItems.push(item);
+      }
+      if (listItems.length > 0) {
+        meta[k] = listItems;
+        continue;
+      }
+    }
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+      v = v.slice(1, -1);
+    } else if (v.startsWith('[') && v.endsWith(']')) {
+      try {
+        v = JSON.parse(v);
+      } catch (e) {
+        v = v.slice(1, -1).split(',').map(s => s.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
+      }
+    }
+    meta[k] = v;
+  }
+  return { meta, body: match[2] };
 }
 
 const rootDir = path.resolve(__dirname, '..');
@@ -49,12 +89,15 @@ function formatDate(isoStr) {
 }
 
 // 1. Deterministic Article Loader (DB priority -> Fallback merge)
-function getPublishedArticles() {
+function getPublishedArticles(options = {}) {
   const articlesMap = new Map();
+  const contentDirectory = options.contentDir || path.resolve(rootDir, 'content');
+  const vercelPath = options.vercelFile || path.join(rootDir, 'vercel.json');
+  const fallbackList = options.fallbackBlogs !== undefined ? options.fallbackBlogs : FALLBACK_BLOGS;
 
   // Load fallback inventory first as base
-  if (Array.isArray(FALLBACK_BLOGS)) {
-    for (const b of FALLBACK_BLOGS) {
+  if (Array.isArray(fallbackList)) {
+    for (const b of fallbackList) {
       if (b.status === 'published' && b.slug) {
         articlesMap.set(b.slug, { ...b });
       }
@@ -63,7 +106,7 @@ function getPublishedArticles() {
 
   // Override / supplement with database records when available
   try {
-    const db = getDb();
+    const db = options.db !== undefined ? options.db : getDb();
     if (db) {
       const rows = db.prepare("SELECT * FROM blogs WHERE status = 'published'").all();
       if (Array.isArray(rows)) {
@@ -79,37 +122,24 @@ function getPublishedArticles() {
     console.warn('[Build Blog] DB load note (using fallback):', err.message);
   }
 
-  // Scan content/*.md first so explicit draft status or invalid content blocks DB/fallback bypass
-  const contentDir = path.resolve(rootDir, 'content');
-  const blockedSlugs = new Set(getRedirectedBlogSlugs());
+  // Scan content/*.md: legacy files without YAML frontmatter defer to DB/fallback;
+  // files WITH YAML frontmatter must declare status: "published", otherwise they block DB/fallback too.
+  const blockedSlugs = new Set(getRedirectedBlogSlugs(vercelPath));
   const publishedMdArticles = [];
-  if (fs.existsSync(contentDir)) {
-    const mdFiles = fs.readdirSync(contentDir).filter(f => f.endsWith('.md'));
+  if (fs.existsSync(contentDirectory)) {
+    const mdFiles = fs.readdirSync(contentDirectory).filter(f => f.endsWith('.md'));
     for (const f of mdFiles) {
       try {
-        const filePath = path.join(contentDir, f);
+        const filePath = path.join(contentDirectory, f);
         const raw = fs.readFileSync(filePath, 'utf8');
-        const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-        if (!match) continue;
-        const meta = {};
-        match[1].split(/\r?\n/).forEach(line => {
-          const idx = line.indexOf(':');
-          if (idx === -1) return;
-          const k = line.slice(0, idx).trim();
-          let v = line.slice(idx + 1).trim();
-          if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
-            v = v.slice(1, -1);
-          }
-          meta[k] = v;
-        });
+        const parsed = parseMarkdownFrontmatter(raw);
+        if (!parsed) continue;
+        const { meta, body } = parsed;
 
         const slug = meta.slug || path.basename(f, '.md');
-        const status = String(meta.status || '').toLowerCase();
-        if (status === 'draft') {
-          if (slug) blockedSlugs.add(slug);
-          continue;
-        }
+        const status = String(meta.status || '').trim().toLowerCase();
         if (status !== 'published') {
+          if (slug) blockedSlugs.add(slug);
           continue;
         }
         if (PLACEHOLDER_RE.test(stripCodeForCheck(raw))) {
@@ -123,18 +153,23 @@ function getPublishedArticles() {
           let tags = ['Web Development'];
           if (meta.tags) {
             if (Array.isArray(meta.tags)) tags = meta.tags;
-            else tags = String(meta.tags).replace(/[\[\]"]/g, '').split(',').map(t => t.trim());
+            else tags = String(meta.tags).replace(/[\[\]"]/g, '').split(',').map(t => t.trim()).filter(Boolean);
           }
+          const takeaways = Array.isArray(meta.takeaways) && meta.takeaways.length > 0
+            ? meta.takeaways
+            : (existing ? existing.takeaways : undefined);
           publishedMdArticles.push({
             id: meta.id || (existing ? existing.id : `art_${slug.replace(/[^a-z0-9]/gi, '_')}`),
             title: meta.title || (existing ? existing.title : slug),
             slug: slug,
-            content: match[2].trim(),
+            content: body.trim(),
             excerpt: meta.excerpt || (existing ? existing.excerpt : ''),
             status: 'published',
             author: meta.author || (existing ? existing.author : 'Kunal Sharma'),
             featuredImage: meta.featuredImage || meta.featured_image || (existing ? existing.featuredImage : '/assets/images/about_hero_bg.jpg'),
             tags: tags,
+            seoTitle: meta.seoTitle || meta.seo_title || (existing ? existing.seoTitle : undefined),
+            takeaways: takeaways,
             seoKeywords: meta.primaryKeyword || meta.seoKeywords || (existing ? existing.seoKeywords : ''),
             seoDescription: meta.seoDescription || (existing ? existing.seoDescription : ''),
             createdAt: meta.date || meta.createdAt || meta.scheduledDate || (existing ? existing.createdAt : stats.mtime.toISOString()),

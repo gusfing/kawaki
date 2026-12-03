@@ -111,8 +111,9 @@ function articlePage(article, allArticles, h) {
   const { html: contentHtml, tocItems } = h.extractHeadingsAndInjectIds(h.renderMarkdown(article.content));
   const svc = h.getContextualService(article);
   const related = (allArticles || []).filter(a => a.slug !== slug).slice(0, 4);
-  const metaTitle = `${SEO_TITLES[slug] || (title.length > 52 ? title.split(':')[0] : title)} | Kawaki Studios`;
-  const crumbName = SEO_TITLES[slug] || title;
+  const customSeoTitle = article.seoTitle || SEO_TITLES[slug];
+  const metaTitle = `${customSeoTitle || (title.length > 52 ? title.split(':')[0] : title)} | Kawaki Studios`;
+  const crumbName = customSeoTitle || title;
 
   const toc = (tocItems || []).filter(i => Number(i.level) <= 3)
     .map(i => `<li class="art__toc-l${i.level}"><a href="#${i.id}">${i.title}</a></li>`).join('');

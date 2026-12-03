@@ -180,10 +180,11 @@ function main() {
       for (const f of mdFiles) {
         const full = path.join(CONTENT, f);
         const raw = fs.readFileSync(full, 'utf8');
+        const hasFrontmatter = /^---\r?\n[\s\S]*?\r?\n---/.test(raw);
         const { meta, body } = parseFrontmatter(raw);
         const slug = meta.slug || path.basename(f, '.md');
         const status = meta.status ? meta.status.toLowerCase() : null;
-        if (status) mdStatusBySlug.set(slug, status);
+        if (hasFrontmatter) mdStatusBySlug.set(slug, status || 'missing-status');
 
         if (status !== 'published') continue;
         checkedMd++;
@@ -204,8 +205,8 @@ function main() {
         totalLinks += auditLinks(`public/blog/${f}`, extractHtmlLinks(html), errors);
 
         const mdStatus = mdStatusBySlug.get(slug);
-        if (mdStatus === 'draft') {
-          warnings.push(`public/blog/${f}: live HTML exists while content/${slug}.md has status "draft"`);
+        if (mdStatus && mdStatus !== 'published') {
+          warnings.push(`public/blog/${f}: live HTML exists while content/${slug}.md has non-published status "${mdStatus}"`);
         }
         if (redirects.has(`/blog/${slug}`)) {
           warnings.push(`public/blog/${f}: file on disk collides with vercel.json redirect -> ${redirects.get(`/blog/${slug}`)}`);

@@ -111,9 +111,57 @@ function updateQueueStatus(slug) {
   }
 }
 
-async function publishMarkdownFile(filePath) {
+async function distributeArticle(article, canonicalUrl, options = {}) {
+  const results = { indexNow: false, googleIndexing: false, gbp: false };
+
+  console.log(`\n🌐 [Opt-In Distribution] Dispatching external notifications for ${canonicalUrl}`);
+
+  // IndexNow
+  if (options.indexNow !== false) {
+    try {
+      const indexNowOut = execSync(`node scripts/submit-indexnow.js ${canonicalUrl}`, { cwd: rootDir, encoding: 'utf8', timeout: 30000 });
+      const match = indexNowOut.match(/HTTP \d+ \w+/);
+      console.log(`   ✓ [IndexNow / Bing] Response: ${match ? match[0] : 'Submitted'}`);
+      results.indexNow = true;
+    } catch (e) {
+      console.warn(`   ⚠️ [IndexNow] Ping note: ${e.message}`);
+    }
+  }
+
+  // Google Rapid Indexing API
+  if (options.googleIndexing !== false) {
+    const keyFile = process.env.GOOGLE_APPLICATION_CREDENTIALS || path.join(rootDir, 'service-account.json');
+    if (fs.existsSync(keyFile)) {
+      try {
+        const gIndexOut = execSync(`node scripts/speed-index.js ${canonicalUrl}`, { cwd: rootDir, encoding: 'utf8' });
+        const okLine = gIndexOut.split('\n').find(l => l.includes('URL_UPDATED') || l.includes('✓'));
+        console.log(`   ✓ [Google Indexing API] ${okLine ? okLine.trim() : 'Submitted event to Googlebot'}`);
+        results.googleIndexing = true;
+      } catch (e) {
+        console.warn(`   ℹ️ [Google Indexing API] Ping note: ${e.message}`);
+      }
+    } else {
+      console.log(`   ℹ️ [Google Indexing API] service-account.json not active; Googlebot will discover via updated sitemap.xml.`);
+    }
+  }
+
+  // Google Business Profile (Local Post via Windsor)
+  if (options.gbp !== false) {
+    try {
+      await publishToGoogleBusinessProfile(article, canonicalUrl);
+      results.gbp = true;
+    } catch (gbpErr) {
+      console.warn(`   ⚠️ [GBP Automation] Error posting update:`, gbpErr.message);
+    }
+  }
+
+  return results;
+}
+
+async function publishMarkdownFile(filePath, options = {}) {
+  const allowDistribute = options.distribute === true;
   console.log(`\n======================================================`);
-  console.log(`🚀 [Blog Publisher] Processing: ${path.basename(filePath)}`);
+  console.log(`🚀 [Blog Publisher] Processing: ${path.basename(filePath)} (${allowDistribute ? 'local + distribute' : 'local-only'})`);
   console.log(`======================================================`);
 
   if (!fs.existsSync(filePath)) {
@@ -122,6 +170,12 @@ async function publishMarkdownFile(filePath) {
 
   const raw = fs.readFileSync(filePath, 'utf8');
   const { metadata, content } = parseFrontmatter(raw);
+  const mdStatus = String(metadata.status || '').trim().toLowerCase();
+  if (mdStatus !== 'published') {
+    const reason = `Refusing publishMarkdownFile: ${path.basename(filePath)} has status "${metadata.status || 'missing'}" (must be "published").`;
+    console.error(`\n❌ [Blog Publisher] ${reason}`);
+    return { success: false, error: reason };
+  }
 
   const slug = metadata.slug || path.basename(filePath, '.md');
   const article = {
@@ -165,13 +219,13 @@ async function publishMarkdownFile(filePath) {
   console.log(`\n💾 [Step 2/5] Ingesting into SQLite Database...`);
   updateDatabases(article);
 
-  // 3. Compile Static HTML & Sitemap via build-blog.js
-  console.log(`\n⚡ [Step 3/5] Building Blog Static Artifacts & Sitemap...`);
+  // 3. Compile Static HTML, RSS/Atom Feeds & Sitemap
+  console.log(`\n⚡ [Step 3/5] Building Blog Static Artifacts, RSS Feeds & Sitemap...`);
   try {
-    const buildOutput = execSync('node scripts/build-blog.js', { cwd: rootDir, encoding: 'utf8' });
+    const buildOutput = execSync('node scripts/build-blog.js && node scripts/build-rss.js', { cwd: rootDir, encoding: 'utf8' });
     console.log(buildOutput.split('\n').filter(l => l.startsWith('✓') || l.startsWith('  ->') || l.startsWith('🚀')).join('\n'));
   } catch (err) {
-    console.error(`❌ [Build Error] scripts/build-blog.js failed:`, err.message);
+    console.error(`❌ [Build Error] blog/rss build failed:`, err.message);
     return { success: false, error: err.message };
   }
 
@@ -187,39 +241,14 @@ async function publishMarkdownFile(filePath) {
   console.log(`\n📋 [Step 4/5] Updating Topic Queue & Schedule History...`);
   updateQueueStatus(slug);
 
-  // 5. Rapid Search Engine Indexing
+  // 5. External Search Engine Indexing & Distribution (Opt-In Only)
   const canonicalUrl = `https://kawaki.co.in/blog/${slug}`;
-  console.log(`\n🌐 [Step 5/5] Triggering Rapid Search Engine Indexing...`);
-  console.log(`   Target: ${canonicalUrl}`);
-
-  // IndexNow
-  try {
-    const indexNowOut = execSync(`node scripts/submit-indexnow.js ${canonicalUrl}`, { cwd: rootDir, encoding: 'utf8', timeout: 30000 });
-    const match = indexNowOut.match(/HTTP \d+ \w+/);
-    console.log(`   ✓ [IndexNow / Bing] Response: ${match ? match[0] : 'Submitted'}`);
-  } catch (e) {
-    console.warn(`   ⚠️ [IndexNow] Ping note: ${e.message}`);
-  }
-
-  // Google Rapid Indexing API
-  const keyFile = process.env.GOOGLE_APPLICATION_CREDENTIALS || path.join(rootDir, 'service-account.json');
-  if (fs.existsSync(keyFile)) {
-    try {
-      const gIndexOut = execSync(`node scripts/speed-index.js ${canonicalUrl}`, { cwd: rootDir, encoding: 'utf8' });
-      const okLine = gIndexOut.split('\n').find(l => l.includes('URL_UPDATED') || l.includes('✓'));
-      console.log(`   ✓ [Google Indexing API] ${okLine ? okLine.trim() : 'Submitted event to Googlebot'}`);
-    } catch (e) {
-      console.warn(`   ℹ️ [Google Indexing API] Ping note: ${e.message}`);
-    }
+  let distribution = { skipped: true, reason: 'local-only default' };
+  if (allowDistribute) {
+    distribution = await distributeArticle(article, canonicalUrl, options);
   } else {
-    console.log(`   ℹ️ [Google Indexing API] service-account.json not active; Googlebot will discover via updated sitemap.xml.`);
-  }
-
-  // Google Business Profile (Local Post via Windsor)
-  try {
-    await publishToGoogleBusinessProfile(article, canonicalUrl);
-  } catch (gbpErr) {
-    console.warn(`   ⚠️ [GBP Automation] Error posting update:`, gbpErr.message);
+    console.log(`\n⏸️ [Step 5/5] External indexing & GBP distribution skipped (local-only default).`);
+    console.log(`   Pass --distribute or run "node scripts/blog-automation.js distribute ${slug}" when explicitly approved.`);
   }
 
   logHistory({
@@ -228,14 +257,16 @@ async function publishMarkdownFile(filePath) {
     title: article.title,
     wordCount: audit.wordCount,
     canonicalUrl,
+    distributed: allowDistribute,
     status: 'published'
   });
 
-  console.log(`\n🎉 [Blog Publisher] Successfully published and indexed "${article.title}"!\n`);
-  return { success: true, slug, canonicalUrl };
+  console.log(`\n🎉 [Blog Publisher] Local build complete for "${article.title}" (${allowDistribute ? 'external pings sent' : 'local-only'})!\n`);
+  return { success: true, slug, canonicalUrl, distributed: allowDistribute, distribution };
 }
 
 module.exports = {
   publishMarkdownFile,
+  distributeArticle,
   updateDatabases
 };
