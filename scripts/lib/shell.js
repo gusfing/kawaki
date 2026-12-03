@@ -43,6 +43,14 @@ const CLARITY = `<script>
         })(window, document, "clarity", "script", "yyqy7vt939");
     </script>`;
 
+const GA4 = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-X0PLHXYHXD"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-X0PLHXYHXD');
+    </script>`;
+
 /* The menu marks the section this page belongs to. */
 function shellTop(pagePath) {
   let s = SHELL_TOP.replace(' aria-current="page"', '');
@@ -94,6 +102,7 @@ function head({ title, description, path: pagePath, ogType = 'website', ogImage,
     <script>document.documentElement.classList.add('js');</script>
     ${PL_HEAD}
     ${CLARITY}
+    ${GA4}
 </head>
 `;
 }
