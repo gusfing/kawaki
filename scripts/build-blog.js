@@ -220,7 +220,7 @@ function sanitizeHtml(html) {
     ],
     allowedAttributes: {
       'a': ['href', 'title', 'target', 'rel'],
-      'img': ['src', 'alt', 'title', 'width', 'height', 'loading', 'decoding'],
+      'img': ['src', 'srcset', 'sizes', 'alt', 'title', 'width', 'height', 'loading', 'decoding'],
       'figure': ['class', 'style'],
       'figcaption': ['class', 'style'],
       'code': ['class'],

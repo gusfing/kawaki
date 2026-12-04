@@ -21,11 +21,30 @@ function parseFrontmatter(markdownText) {
   const body = match[2];
   const metadata = {};
 
-  rawYaml.split(/\r?\n/).forEach(line => {
+  const lines = rawYaml.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line.trim() || line.trim().startsWith('#')) continue;
     const colonIdx = line.indexOf(':');
-    if (colonIdx === -1) return;
+    if (colonIdx === -1) continue;
     const key = line.slice(0, colonIdx).trim();
     let val = line.slice(colonIdx + 1).trim();
+
+    if (!val) {
+      const listItems = [];
+      while (i + 1 < lines.length && /^\s*-\s+(.+)$/.test(lines[i + 1])) {
+        i++;
+        let item = lines[i].replace(/^\s*-\s+/, '').trim();
+        if ((item.startsWith('"') && item.endsWith('"')) || (item.startsWith("'") && item.endsWith("'"))) {
+          item = item.slice(1, -1);
+        }
+        listItems.push(item);
+      }
+      if (listItems.length > 0) {
+        metadata[key] = listItems;
+        continue;
+      }
+    }
 
     // Strip quotes
     if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
@@ -38,7 +57,7 @@ function parseFrontmatter(markdownText) {
       }
     }
     metadata[key] = val;
-  });
+  }
 
   return { metadata, content: body };
 }
@@ -89,7 +108,7 @@ function auditArticle(articleData) {
     issues.push(`Word count (${words}) is below Kawaki editorial threshold (${EDITORIAL_STANDARDS.minWordCount} words).`);
   }
 
-  // 3. Heading Structure
+  // 3. Heading Structure & Hierarchy
   const h2Matches = content.match(/^##\s+[^\n]+/gm) || [];
   const h3Matches = content.match(/^###\s+[^\n]+/gm) || [];
   if (h2Matches.length < 3) {
@@ -97,6 +116,33 @@ function auditArticle(articleData) {
   }
   if (h3Matches.length < 2) {
     warnings.push(`Low H3 sub-heading density: found ${h3Matches.length} sub-sections.`);
+  }
+  const bodyLines = content.replace(/```[\s\S]*?```/g, '\n').split(/\r?\n/);
+  let hasOpenH3 = false;
+  let openHeading = null;
+  let openLevel = 0;
+  let openHeadingHasContent = true;
+  for (const rawLine of bodyLines) {
+    const hm = rawLine.match(/^(#{2,4})\s+(.+)$/);
+    if (hm) {
+      const level = hm[1].length;
+      if (openHeading && !openHeadingHasContent && level <= openLevel) {
+        issues.push(`Empty heading section "${openHeading}" contains no body content.`);
+      }
+      if (level === 2) hasOpenH3 = false;
+      else if (level === 3) hasOpenH3 = true;
+      else if (level === 4 && !hasOpenH3) {
+        issues.push(`Heading hierarchy skip: H4 "${hm[2].trim()}" appears without a parent H3.`);
+      }
+      openHeading = hm[2].trim();
+      openLevel = level;
+      openHeadingHasContent = false;
+    } else if (openHeading && rawLine.trim() && !rawLine.trim().startsWith('<!--')) {
+      openHeadingHasContent = true;
+    }
+  }
+  if (openHeading && !openHeadingHasContent) {
+    issues.push(`Empty heading section "${openHeading}" contains no body content.`);
   }
 
   // 4. Disallowed Claims & Facts Gate

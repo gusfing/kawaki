@@ -1,5 +1,5 @@
 {
-  "_about": "Kawaki Studios writing rules. Enforced by scripts/check-writing.js (every build, all public pages) and scripts/blog-automation/quality-gate.js (every blog post). Phrases are case-insensitive regular expressions matched against visible text. Add to this list; do not delete from it without a reason.",
+  "_about": "Canonical editorial, style, attribution, image-sourcing, and QA rules enforced across OpenRouter draft generation, image sourcing, QA, and build-time audits.",
   "bannedPhrases": [
     "sub-?second",
     "zero technical debt",
@@ -38,15 +38,67 @@
     "award[- ]winning",
     "\\bleading (web )?agency",
     "\\bnumber one\\b",
-    "24/7"
+    "24/7",
+    "\\bas an ai\\b"
   ],
   "bannedCharacters": [
     "—",
     "–"
   ],
   "imageRules": {
-    "location": "public/assets/images/blog/",
-    "naming": "{slug}-hero.jpg plus {slug}-hero.webp (1376x768) and {slug}-hero-720.webp",
-    "noHotlinks": true
+    "cover": "Always use generateCover() with templates/blog-cover/cover.html producing 1376x768 .jpg/.webp and 720x402 -720.webp. Never replace covers with downloaded stock photography.",
+    "inArticleDefault": "Use genuine licensed internet-sourced photography downloaded locally and converted to optimized .webp and -720.webp variants with machine-readable manifests in data/image-manifests/<slug>.json.",
+    "diagrams": "Use HTML/SVG technical diagrams only when explaining a concrete architecture, flow, or state model. Never generate decorative diagrams just to add images.",
+    "forbidden": "No AI-generated portraits, mascots, robots, glossy laptop renders, glass cubes, neon palettes, Google Images scraping, competitor screenshots without permission, watermarked assets, or hotlinked stock URLs."
+  },
+  "editorialStandards": {
+    "voice": "Careful practicing engineer speaking to a founder: plain, concrete, verifiable.",
+    "factualGrounding": "Only state studio facts present in data/kawaki-facts.json. Never invent client counts, quotes, benchmarks, or vendor features.",
+    "sourceSeparation": "Clearly distinguish community-reported anecdotes and self-reported numbers from Kawaki Studios engineering interpretation.",
+    "primaryCitations": "Link directly to verified primary sources (official docs, verified threads/articles). If a primary source cannot be verified, omit or explicitly qualify the claim rather than inventing a link.",
+    "usAndIndiaContext": "Address both US/global and India engineering and budget contexts cleanly without fabricating local offices outside New Delhi.",
+    "structureAndReadability": {
+      "noPadding": "Never add repetitive filler sections or arbitrary padding to hit word counts.",
+      "headingHierarchy": "Strictly valid H1 -> H2 -> H3 progression with zero skipped levels and zero empty heading sections.",
+      "tables": "Include a concise Markdown comparison table only when comparing real trade-offs helps decision making.",
+      "checklistsAndCriteria": "Prefer concrete decision criteria, migration triggers, backup/security practices, and action checklists over generic advice.",
+      "conversionBalance": "Integrate relevant internal links and CTAs to Kawaki services, pricing, and contact naturally while keeping utility first.",
+      "seoConstraints": "Place primary keyword once cleanly in title, H1, intro, and one H2/subheading naturally. Never keyword-stuff."
+    }
+  },
+  "imagePolicy": {
+    "preserveThumbnailTemplate": true,
+    "preferredProviders": [
+      "unsplash",
+      "pexels",
+      "wikimedia-commons",
+      "official-docs"
+    ],
+    "disallowedProviders": [
+      "google-images-scrape",
+      "unlicensed-editorial",
+      "competitor-assets",
+      "watermarked-stock",
+      "ai-generated-slop",
+      "search-thumbnails"
+    ],
+    "requireLocalDownload": true,
+    "disallowHotlinking": true,
+    "requireOptimizedWebp": true,
+    "requireResponsiveVariant": true,
+    "responsiveWidth": 720,
+    "fixedInlineQuota": 0,
+    "maxInlineImages": 3,
+    "requireVerifiedCreator": true,
+    "disallowGenericCreatorPlaceholder": true,
+    "attributionFormat": "Photo by <Creator> on <Provider> (<License>)",
+    "requireMachineReadableManifest": true,
+    "manifestDirectory": "data/image-manifests"
+  },
+  "failureBehavior": {
+    "onMissingPrimarySource": "qualify_or_omit_claim",
+    "onUnverifiedLicenseOrCreator": "reject_asset",
+    "onImageSearchFailure": "omit_slot_or_keep_draft_without_ai_fallback",
+    "onQaFailure": "block_auto_publish_keep_draft"
   }
 }

@@ -24,7 +24,7 @@ function sanitizeHtml(html) {
     ],
     allowedAttributes: {
       'a': ['href', 'title', 'target', 'rel'],
-      'img': ['src', 'alt', 'title', 'width', 'height', 'loading', 'decoding'],
+      'img': ['src', 'srcset', 'sizes', 'alt', 'title', 'width', 'height', 'loading', 'decoding'],
       'figure': ['class', 'style'],
       'figcaption': ['class', 'style'],
       'code': ['class'],
@@ -143,6 +143,14 @@ function getContextualService(article) {
       url: '/services/ai-automation',
       contactUrl: '/contact?service=ai-automation',
       label: 'Explore AI Automation & Workflow Architecture'
+    };
+  }
+  if (slug.includes('saas') || slug.includes('mvp')) {
+    return {
+      name: 'AI SaaS MVP Development',
+      url: '/solutions/ai-saas-mvp-development',
+      contactUrl: '/contact?service=ai-saas-mvp-development',
+      label: 'Explore AI SaaS MVP Development & Scoping'
     };
   }
   if (slug.includes('custom-web') || slug.includes('no-code') || slug.includes('web-development')) {
