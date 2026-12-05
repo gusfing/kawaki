@@ -43,7 +43,13 @@ const CLARITY = `<script>
         })(window, document, "clarity", "script", "yyqy7vt939");
     </script>`;
 
-const GA4 = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-X0PLHXYHXD"></script>
+const GA4 = `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXBT5LVH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0PLHXYHXD"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
