@@ -17,10 +17,12 @@ const { auditArticle } = require(path.join(ROOT, 'scripts', 'blog-automation', '
 const { classifyHref, extractMarkdownLinks } = require(path.join(ROOT, 'scripts', 'audit-blog-links.js'));
 
 const DEFAULT_FREE_MODELS = [
-  'baidu/ernie-5.5-flash-preview:free',
+  'nvidia/nemotron-3-ultra-550b-a55b:free',
   'nvidia/nemotron-3.5-lightning:free',
-  'google/gemma-4-26b-a4b-it:free',
   'openrouter/free',
+  'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
+  'recursive/flint-v1.1:free',
+  'google/gemma-4-26b-a4b-it:free',
   'google/gemma-4-31b-it:free'
 ];
 
@@ -29,18 +31,30 @@ function isFreeModelId(modelId) {
   return m === 'openrouter/free' || m.endsWith(':free');
 }
 
-function getModelChain() {
+async function resolveDynamicFreeModelChain() {
   const envRaw = String(process.env.OPENROUTER_FREE_MODELS || process.env.OPENROUTER_FREE_MODEL || '').trim();
-  const list = envRaw
-    ? envRaw.split(',').map(s => s.trim()).filter(Boolean)
-    : DEFAULT_FREE_MODELS.slice();
-
-  // Paid fallback is permanently disallowed: strictly enforce :free / openrouter/free models only.
-  const filtered = list.filter(isFreeModelId);
-  if (filtered.length === 0) {
+  const baseList = (envRaw ? envRaw.split(',').map(s => s.trim()).filter(Boolean) : DEFAULT_FREE_MODELS.slice()).filter(isFreeModelId);
+  if (baseList.length === 0) {
     throw new Error('No free OpenRouter model IDs configured (expected ":free" suffix or "openrouter/free").');
   }
-  return filtered;
+  try {
+    const res = await fetch('https://openrouter.ai/api/v1/models', { signal: AbortSignal.timeout(6000) });
+    if (res.ok) {
+      const json = await res.json();
+      const liveIds = new Set(
+        (json.data || [])
+          .filter(m => isFreeModelId(m.id) && (m.context_length || 0) >= 32000 && !String(m.id).startsWith('~') && !/toolcall|lfm-3-1\.7b/i.test(m.id))
+          .map(m => m.id)
+      );
+      liveIds.add('openrouter/free');
+      const prioritized = baseList.filter(id => liveIds.has(id));
+      for (const id of liveIds) {
+        if (!prioritized.includes(id)) prioritized.push(id);
+      }
+      if (prioritized.length > 0) return prioritized;
+    }
+  } catch (_) {}
+  return baseList;
 }
 
 function stripDashes(text) {
@@ -348,10 +362,10 @@ function validateSpecLocally(spec, rules) {
   return { words, issues };
 }
 
-async function callOpenRouter({ apiKey, model, messages, maxTokens = 14000 }) {
+async function callOpenRouter({ apiKey, model, messages, maxTokens = 7500 }) {
   for (let attempt = 1; attempt <= 2; attempt++) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 85000);
+    const timer = setTimeout(() => controller.abort(), 180000);
     try {
       const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
@@ -367,24 +381,60 @@ async function callOpenRouter({ apiKey, model, messages, maxTokens = 14000 }) {
           messages,
           max_tokens: maxTokens,
           temperature: 0.35,
+          stream: true,
           reasoning: { effort: 'low' }
         })
       });
-      const text = await res.text();
       if (res.status === 429 && attempt === 1) {
         clearTimeout(timer);
         await new Promise(r => setTimeout(r, 4000));
         continue;
       }
       if (!res.ok) {
-        throw new Error(`HTTP ${res.status}: ${text.slice(0, 260)}`);
+        const errText = await res.text();
+        throw new Error(`HTTP ${res.status}: ${errText.slice(0, 260)}`);
       }
-      const json = JSON.parse(text);
-      const content = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
-      if (!content || !String(content).trim()) {
+      const ct = String(res.headers.get('content-type') || '').toLowerCase();
+      if (!ct.includes('text/event-stream')) {
+        const text = await res.text();
+        const json = JSON.parse(text);
+        const content = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
+        if (!content || !String(content).trim()) {
+          throw new Error(`Empty response content from model ${model}`);
+        }
+        return { modelUsed: json.model || model, content: String(content) };
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buf = '';
+      let assembled = '';
+      let modelUsed = model;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        const lines = buf.split('\n');
+        buf = lines.pop() || '';
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line.startsWith('data:')) continue;
+          const payload = line.slice(5).trim();
+          if (!payload || payload === '[DONE]') continue;
+          try {
+            const evt = JSON.parse(payload);
+            if (evt.model) modelUsed = evt.model;
+            const delta = evt.choices && evt.choices[0] && evt.choices[0].delta;
+            if (delta && typeof delta.content === 'string') {
+              assembled += delta.content;
+            }
+          } catch (_) {}
+        }
+      }
+      if (!assembled.trim()) {
         throw new Error(`Empty response content from model ${model}`);
       }
-      return { modelUsed: json.model || model, content: String(content) };
+      return { modelUsed, content: assembled };
     } finally {
       clearTimeout(timer);
     }
@@ -424,30 +474,7 @@ function extractJsonObject(raw) {
   }
 }
 
-async function main() {
-  const briefPath = process.env.KAWAKI_BRIEF_JSON;
-  const discoveryPath = process.env.KAWAKI_DISCOVERY_JSON;
-  const outSpecPath = process.env.KAWAKI_OUT_SPEC;
-  const apiKey = String(process.env.OPENROUTER_API_KEY || '').trim();
-
-  if (!briefPath || !outSpecPath || !fs.existsSync(briefPath)) {
-    console.error('❌ [openrouter-draft-adapter] Missing KAWAKI_BRIEF_JSON or KAWAKI_OUT_SPEC.');
-    process.exit(1);
-  }
-  if (!apiKey) {
-    console.error('❌ [openrouter-draft-adapter] Missing OPENROUTER_API_KEY in environment.');
-    process.exit(1);
-  }
-
-  const modelChain = getModelChain();
-  const brief = JSON.parse(fs.readFileSync(briefPath, 'utf8'));
-  const discovery = discoveryPath && fs.existsSync(discoveryPath)
-    ? JSON.parse(fs.readFileSync(discoveryPath, 'utf8'))
-    : {};
-  const rules = JSON.parse(fs.readFileSync(WRITING_RULES_PATH, 'utf8'));
-  const facts = JSON.parse(fs.readFileSync(FACTS_PATH, 'utf8'));
-  const validLinks = buildCanonicalServiceCandidates(brief.selectedTopic && brief.selectedTopic.targetService);
-
+function buildDraftPrompts(brief, discovery, rules, facts, validLinks) {
   const sampleUrls = Array.isArray(brief.selectedTopic && brief.selectedTopic.sampleUrls)
     ? brief.selectedTopic.sampleUrls.filter(u => /^https?:\/\//i.test(String(u || '')))
     : [];
@@ -514,6 +541,46 @@ async function main() {
     JSON.stringify({ availableSources: discovery.availableSources || [] })
   ].join('\n');
 
+  return { systemPrompt, baseUserPrompt };
+}
+
+function buildRepairPrompt(spec, check, validLinks) {
+  return [
+    'Fix and expand your JSON spec so it passes all checks strictly.',
+    `Current word count: ${check.words} (MUST be at least 1,650 words without repetitive filler).`,
+    `Issues to resolve: ${JSON.stringify(check.issues)}`,
+    `Allowed internal link paths ONLY: ${JSON.stringify(validLinks)}`,
+    'Preserve all valid fields, expand the technical sections substantially with real architectural details and operational tradeoffs so wordCount exceeds 1,650 words, remove any banned phrases or em/en dashes, and return ONLY valid JSON.',
+    'Previous JSON:',
+    JSON.stringify(spec)
+  ].join('\n');
+}
+
+async function main() {
+  const briefPath = process.env.KAWAKI_BRIEF_JSON;
+  const discoveryPath = process.env.KAWAKI_DISCOVERY_JSON;
+  const outSpecPath = process.env.KAWAKI_OUT_SPEC;
+  const apiKey = String(process.env.OPENROUTER_API_KEY || '').trim();
+
+  if (!briefPath || !outSpecPath || !fs.existsSync(briefPath)) {
+    console.error('❌ [openrouter-draft-adapter] Missing KAWAKI_BRIEF_JSON or KAWAKI_OUT_SPEC.');
+    process.exit(1);
+  }
+  if (!apiKey) {
+    console.error('❌ [openrouter-draft-adapter] Missing OPENROUTER_API_KEY in environment.');
+    process.exit(1);
+  }
+
+  const modelChain = await resolveDynamicFreeModelChain();
+  const brief = JSON.parse(fs.readFileSync(briefPath, 'utf8'));
+  const discovery = discoveryPath && fs.existsSync(discoveryPath)
+    ? JSON.parse(fs.readFileSync(discoveryPath, 'utf8'))
+    : {};
+  const rules = JSON.parse(fs.readFileSync(WRITING_RULES_PATH, 'utf8'));
+  const facts = JSON.parse(fs.readFileSync(FACTS_PATH, 'utf8'));
+  const validLinks = buildCanonicalServiceCandidates(brief.selectedTopic && brief.selectedTopic.targetService);
+  const { systemPrompt, baseUserPrompt } = buildDraftPrompts(brief, discovery, rules, facts, validLinks);
+
   let lastErr = null;
   for (const model of modelChain) {
     try {
@@ -532,15 +599,7 @@ async function main() {
       // Single repair/expansion turn if too short or any writing/link gate triggered
       if (check.issues.length > 0) {
         console.error(`ℹ️ [openrouter-draft-adapter] Refining draft from ${first.modelUsed} (${check.words} words, ${check.issues.length} issue(s))...`);
-        const repairPrompt = [
-          'Fix and expand your JSON spec so it passes all checks strictly.',
-          `Current word count: ${check.words} (MUST be at least 1,800 words).`,
-          `Issues to resolve: ${JSON.stringify(check.issues)}`,
-          `Allowed internal link paths ONLY: ${JSON.stringify(validLinks)}`,
-          'Preserve all valid fields, expand the technical sections substantially with real architectural details and operational tradeoffs so wordCount exceeds 1,800 words, remove any banned phrases or em/en dashes, and return ONLY valid JSON.',
-          'Previous JSON:',
-          JSON.stringify(spec)
-        ].join('\n');
+        const repairPrompt = buildRepairPrompt(spec, check, validLinks);
 
         const second = await callOpenRouter({
           apiKey,
@@ -571,4 +630,15 @@ async function main() {
   process.exit(1);
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = {
+  buildDraftPrompts,
+  buildRepairPrompt,
+  buildCanonicalServiceCandidates,
+  sanitizeSpec,
+  validateSpecLocally,
+  extractJsonObject
+};

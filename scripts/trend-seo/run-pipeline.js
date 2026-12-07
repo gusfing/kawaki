@@ -449,7 +449,7 @@ async function runPipeline(options = {}) {
         execSync(draftCmd, {
           cwd: ROOT,
           stdio: 'inherit',
-          timeout: 420000,
+          timeout: 900000,
           env: {
             ...process.env,
             KAWAKI_BRIEF_JSON: path.join(runDir, 'content-brief.json'),
