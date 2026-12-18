@@ -48,25 +48,38 @@ function updateDatabases(article) {
   `;
 
   let updatedCount = 0;
-  const createdAtUnix = Math.floor(new Date().getTime() / 1000);
-  const updatedAtUnix = createdAtUnix;
+  const nowUnix = Math.floor(Date.now() / 1000);
+  const toUnix = val => {
+    if (!val) return null;
+    const ms = new Date(val).getTime();
+    return Number.isNaN(ms) ? null : Math.floor(ms / 1000);
+  };
 
   for (const dbPath of dbCandidates) {
     if (fs.existsSync(dbPath)) {
       try {
         const db = new DatabaseSync(dbPath);
-        // Find existing ID by slug if already present
+        // Find existing ID and created_at by slug if already present
         let targetId = article.id;
+        let existingCreatedAt = null;
         try {
-          const existing = db.prepare('SELECT id FROM blogs WHERE slug = ?').get(article.slug);
+          const existing = db.prepare('SELECT id, created_at FROM blogs WHERE slug = ?').get(article.slug);
           if (existing && existing.id) {
             targetId = existing.id;
+          }
+          if (existing && existing.created_at) {
+            existingCreatedAt = typeof existing.created_at === 'number'
+              ? (existing.created_at < 10000000000 ? existing.created_at : Math.floor(existing.created_at / 1000))
+              : toUnix(existing.created_at);
           }
         } catch (e) {}
 
         if (!targetId) {
           targetId = `art_${article.slug.replace(/[^a-z0-9]/gi, '_')}`;
         }
+
+        const createdAtUnix = toUnix(article.createdAt) || existingCreatedAt || nowUnix;
+        const updatedAtUnix = toUnix(article.updatedAt) || nowUnix;
 
         const stmt = db.prepare(insertSql);
         stmt.run(
@@ -189,6 +202,8 @@ async function publishMarkdownFile(filePath, options = {}) {
     seoKeywords: metadata.seoKeywords || metadata.seo_keywords || '',
     seoDescription: metadata.seoDescription || metadata.seo_description || '',
     views: metadata.views || 0,
+    createdAt: metadata.date || metadata.publishedAt || metadata.createdAt || metadata.scheduledDate || null,
+    updatedAt: metadata.updated || metadata.updatedAt || metadata.modified || metadata.lastModified || null,
     content: content
   };
 

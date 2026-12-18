@@ -10,6 +10,7 @@ status: "published"
 author: "Kunal Sharma"
 date: "2026-11-01T10:22:06.000Z"
 scheduledDate: "2026-11-02"
+updated: "2026-12-03T17:45:44.000Z"
 ---
 
 # Website Redesign Brief: Goals, Scope, Content and Integrations (2026 Template)

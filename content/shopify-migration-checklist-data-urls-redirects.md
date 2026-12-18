@@ -9,6 +9,8 @@ tags: ["Shopify", "Ecommerce", "Web Development", "Guides"]
 status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-05"
+date: "2026-11-26T11:08:51.000Z"
+updated: "2026-12-02T11:58:42.000Z"
 ---
 
 # Shopify Migration Checklist: Data, URLs, Redirects and Testing

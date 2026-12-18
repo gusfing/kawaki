@@ -44,14 +44,10 @@ const SEO_TITLES = {
 
 const readTime = a => Math.max(4, Math.ceil(String(a.content || '').split(/\s+/).filter(Boolean).length / 200));
 const iso = d => String(d || '2026-09-01T09:00:00.000Z').slice(0, 10);
+const wasEdited = (published, modified) => Boolean(modified && iso(modified) > iso(published));
 const fs = require('fs');
 const path = require('path');
 const FALLBACK_IMG = '/assets/images/blog/website-redesign-brief-hero.jpg';
-
-/* Real change dates from the sitemap builder (data/sitemap-lastmod.json): a post rewritten later shows it. */
-let LASTMOD = {};
-try { LASTMOD = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'sitemap-lastmod.json'), 'utf8')); } catch (e) { /* first build */ }
-const latestDate = (a, b) => (b && String(b) > String(a).slice(0, 10) ? b + 'T09:00:00.000Z' : a);
 
 /* FAQPage data from a post's "Frequently Asked Questions" section (## heading, ### questions).
    Answer engines read question and answer pairs directly; the visible FAQ stays as it is. */
@@ -86,10 +82,13 @@ function pic(src, sizes, { eager = false, alt = '' } = {}) {
 /* An article card with its image, used on the blog index and under each article. */
 function bcard(a, h, sizes) {
   const cat = (a.tags && a.tags[0]) || 'Engineering';
+  const published = a.createdAt || '2026-09-01T09:00:00.000Z';
+  const modified = a.updatedAt && iso(a.updatedAt) >= iso(published) ? a.updatedAt : published;
+  const edited = wasEdited(published, modified);
   return `<li class="bcard">
                     <a class="bcard__link" href="/blog/${a.slug}">
                         <span class="bimg">${pic(imageOf(a), sizes)}</span>
-                        <span class="bcard__meta"><span>${S.esc(cat)}</span><span>${readTime(a)} min read</span></span>
+                        <span class="bcard__meta"><span>${S.esc(cat)}</span><span>${readTime(a)} min read</span><span>Published <time datetime="${iso(published)}">${h.formatDate(published)}</time></span>${edited ? `<span>Edited <time datetime="${iso(modified)}">${h.formatDate(modified)}</time></span>` : ''}</span>
                         <h3 class="bcard__title">${a.title}</h3>
                     </a>
                 </li>`;
@@ -103,7 +102,8 @@ function articlePage(article, allArticles, h) {
   const seoDesc = article.seoDescription || article.excerpt || `${title}, from the Kawaki Studios blog.`;
   const author = article.author || 'Kunal Sharma';
   const published = article.createdAt || '2026-09-01T09:00:00.000Z';
-  const modified = latestDate(article.updatedAt || published, LASTMOD['/blog/' + slug] && LASTMOD['/blog/' + slug].lastmod);
+  const modified = article.updatedAt && iso(article.updatedAt) >= iso(published) ? article.updatedAt : published;
+  const edited = wasEdited(published, modified);
   const faqLd = faqFromMarkdown(article.content || '');
   const image = article.featuredImage || '/assets/images/blog/custom-code-vs-nocode-decision-matrix-chart.webp';
   const absImage = image.startsWith('http') ? image : S.SITE + image;
@@ -172,7 +172,7 @@ function articlePage(article, allArticles, h) {
   const main = `<article class="art" aria-labelledby="page-title">
             <header class="art__head wrap">
                 ${S.crumbsHtml([['Blog', '/blog'], [crumbName, pagePath]])}
-                <p class="art__meta"><span class="art__cat">${S.esc(category)}</span><span>${readTime(article)} min read</span><time datetime="${iso(published)}">${h.formatDate(published)}</time></p>
+                <p class="art__meta"><span class="art__cat">${S.esc(category)}</span><span>${readTime(article)} min read</span><span>Published <time datetime="${iso(published)}">${h.formatDate(published)}</time></span>${edited ? `<span>Edited <time datetime="${iso(modified)}">${h.formatDate(modified)}</time></span>` : ''}</p>
                 <h1 class="art__title" id="page-title">${title}</h1>
                 <p class="art__lede">${seoDesc}</p>
                 <p class="art__by">By ${S.esc(author)}</p>
@@ -220,9 +220,12 @@ function blogIndexPage(articles, h) {
   const [first, ...rest] = articles;
   const graph = [
     { '@type': 'Blog', '@id': S.SITE + '/blog#blog', name: 'Kawaki Studios blog', url: S.SITE + '/blog', publisher: { '@id': S.SITE + '/#organization' },
-      blogPost: articles.map(a => ({ '@type': 'BlogPosting', headline: a.title, url: S.SITE + '/blog/' + a.slug, datePublished: a.createdAt })) },
+      blogPost: articles.map(a => ({ '@type': 'BlogPosting', headline: a.title, url: S.SITE + '/blog/' + a.slug, datePublished: a.createdAt, dateModified: a.updatedAt || a.createdAt })) },
     S.breadcrumbLd(pagePath, [['Blog', '/blog']])
   ];
+  const firstPublished = first ? (first.createdAt || '2026-09-01T09:00:00.000Z') : null;
+  const firstModified = first ? (first.updatedAt && iso(first.updatedAt) >= iso(firstPublished) ? first.updatedAt : firstPublished) : null;
+  const firstEdited = first ? wasEdited(firstPublished, firstModified) : false;
   const main = `<section class="phero" aria-labelledby="page-title">
             <div class="wrap">
                 ${S.crumbsHtml([['Blog', '/blog']])}
@@ -238,7 +241,7 @@ function blogIndexPage(articles, h) {
             ${first ? `<a class="bfeature" href="/blog/${first.slug}">
                 <span class="bimg bfeature__img">${pic(imageOf(first), '(max-width: 900px) 100vw, 58vw', { eager: true })}</span>
                 <span class="bfeature__body">
-                    <span class="bcard__meta"><span>Latest</span><span>${S.esc((first.tags && first.tags[0]) || 'Engineering')}</span><span>${readTime(first)} min read</span></span>
+                    <span class="bcard__meta"><span>Latest</span><span>${S.esc((first.tags && first.tags[0]) || 'Engineering')}</span><span>${readTime(first)} min read</span><span>Published <time datetime="${iso(firstPublished)}">${h.formatDate(firstPublished)}</time></span>${firstEdited ? `<span>Edited <time datetime="${iso(firstModified)}">${h.formatDate(firstModified)}</time></span>` : ''}</span>
                     <span class="bfeature__title">${first.title}</span>
                     <span class="bfeature__excerpt">${S.esc(first.excerpt || first.seoDescription || '')}</span>
                     <span class="bfeature__cta">Read the article${S.ARROW}</span>

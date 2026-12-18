@@ -7,6 +7,7 @@ seoDescription: "Explore hardware AI agents. Technical analysis of device sandbo
 tags: ["AI Agents", "Engineering", "Architecture", "Guides"]
 featuredImage: "/assets/images/blog/hardware-ai-agents-safety-and-architecture-cover.jpg"
 status: "published"
+date: "2026-11-26T21:21:52.000Z"
 ---
 
 # Hardware AI agents: Safety boundaries and architectural isolation

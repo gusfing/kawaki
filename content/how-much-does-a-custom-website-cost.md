@@ -9,6 +9,8 @@ seoDescription: "How much does a custom website cost in 2026? Explore transparen
 status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-01"
+date: "2026-10-31T21:15:02.000Z"
+updated: "2026-11-16T11:40:39.000Z"
 ---
 
 # How Much Does a Custom Website Cost in 2026? The Complete Pricing & Architecture Guide

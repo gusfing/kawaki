@@ -9,6 +9,8 @@ tags: ["Ecommerce", "Shopify", "Engineering", "Guides"]
 status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-29"
+date: "2026-11-28T20:13:07.000Z"
+updated: "2026-12-02T11:58:42.000Z"
 ---
 
 # Shopify Development Agency: How to Choose One

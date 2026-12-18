@@ -7,6 +7,7 @@ seoDescription: "Compare native, middleware, and decoupled commerce architecture
 tags: ["Ecommerce", "Headless Shopify", "Web Architecture", "Engineering"]
 featuredImage: "/assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover.jpg"
 status: "published"
+date: "2026-11-26T15:32:50.000Z"
 ---
 
 # Decoupled Commerce Architecture: A Plain Guide

@@ -7,6 +7,7 @@ seoDescription: "Examine Google Project Mariner and autonomous web agents. Archi
 tags: ["AI Agents", "Engineering", "Architecture", "Guides"]
 featuredImage: "/assets/images/blog/google-project-mariner-autonomous-agents-cover.jpg"
 status: "published"
+date: "2026-11-26T21:21:52.000Z"
 ---
 
 # Google Project Mariner: Autonomous web agents and MCP architecture

@@ -7,6 +7,7 @@ seoDescription: "Examine conversational AI safety architecture following New Yor
 tags: ["Engineering", "Architecture", "Guides"]
 featuredImage: "/assets/images/blog/ai-toy-safety-compliance-architecture-cover.jpg"
 status: "published"
+date: "2026-11-28T18:51:31.000Z"
 ---
 
 # AI Toy Safety: Guardrails, Privacy and Architecture

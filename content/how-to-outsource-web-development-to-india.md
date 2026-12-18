@@ -7,6 +7,7 @@ seoDescription: "Learn how to outsource web development to India successfully. C
 tags: ["Engineering", "Web Development", "Guides"]
 featuredImage: "/assets/images/blog/how-to-outsource-web-development-to-india-cover.jpg"
 status: "published"
+date: "2026-11-27T11:43:42.000Z"
 ---
 
 # How to Outsource Web Development to India

@@ -9,6 +9,8 @@ seoDescription: "The definitive 50-point website launch QA checklist: Verify tec
 status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-05"
+date: "2026-11-16T20:13:45.000Z"
+updated: "2026-12-01T13:15:02.000Z"
 ---
 
 # Website Launch QA Checklist: What to Test Before Going Live (50-Point Engineering Audit)

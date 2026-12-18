@@ -7,6 +7,8 @@ seoDescription: "How ChatGPT Search, Perplexity and Google AI Overviews retrieve
 tags: ["AI Search","GEO","RAG Architecture","Search Engineering","Generative AI"]
 featuredImage: "/assets/images/blog/how-ai-search-engines-cite-sources-cover.jpg"
 status: "published"
+date: "2026-11-26T15:33:22.000Z"
+updated: "2026-12-02T11:58:42.000Z"
 ---
 
 # How AI Search Engines Decide Which Sources to Cite

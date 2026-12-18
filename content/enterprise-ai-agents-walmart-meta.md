@@ -7,6 +7,8 @@ seoDescription: "Explore enterprise AI agents in retail. Architectural analysis 
 tags: ["AI Agents", "Engineering", "Architecture", "Guides"]
 featuredImage: "/assets/images/blog/enterprise-ai-agents-walmart-meta-cover.jpg"
 status: "published"
+date: "2026-11-26T21:21:52.000Z"
+updated: "2026-12-01T13:15:02.000Z"
 ---
 
 # Enterprise AI agents: Walmart and Meta catalog integration

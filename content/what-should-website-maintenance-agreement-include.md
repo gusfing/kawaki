@@ -9,6 +9,8 @@ seoDescription: "What should a website maintenance agreement include? Learn esse
 status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-03"
+date: "2026-11-11T11:39:40.612Z"
+updated: "2026-12-01T13:15:02.000Z"
 ---
 
 # What Should a Website Maintenance Agreement Include? The SLA, Security, and Scope Guide

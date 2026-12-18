@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const { marked } = require('marked');
 const sanitizeHtmlLib = require('sanitize-html');
 const { getDb, formatBlogRow, FALLBACK_BLOGS } = require('../lib/db-api-handler.js');
@@ -88,6 +89,48 @@ function formatDate(isoStr) {
   return `${d.getUTCDate()} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
+let _gitContentDates = null;
+function getGitContentDates() {
+  if (_gitContentDates !== null) return _gitContentDates;
+  _gitContentDates = {};
+  try {
+    const out = execFileSync('git', ['log', '--format=@%aI', '--name-only', '--', 'content/'], {
+      cwd: rootDir,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024
+    });
+    let currentDate = null;
+    for (const rawLine of out.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      if (line.startsWith('@')) {
+        currentDate = line.slice(1).trim();
+      } else if (line.endsWith('.md') && currentDate) {
+        if (!_gitContentDates[line]) {
+          _gitContentDates[line] = { first: currentDate, last: currentDate };
+        } else {
+          _gitContentDates[line].first = currentDate;
+        }
+      }
+    }
+  } catch (e) {
+    /* Git history unavailable (e.g. shallow/non-git build); frontmatter and DB provide dates. */
+  }
+  return _gitContentDates;
+}
+
+function toIsoDate(val, fallback) {
+  if (val === undefined || val === null || val === '') return fallback;
+  let d;
+  if (typeof val === 'number' || /^\d+$/.test(String(val).trim())) {
+    const n = Number(val);
+    d = new Date(n < 1e10 ? n * 1000 : n);
+  } else {
+    d = new Date(val);
+  }
+  return Number.isNaN(d.getTime()) ? fallback : d.toISOString();
+}
+
 // 1. Deterministic Article Loader (DB priority -> Fallback merge)
 function getPublishedArticles(options = {}) {
   const articlesMap = new Map();
@@ -148,8 +191,8 @@ function getPublishedArticles(options = {}) {
           continue;
         }
         if (slug && !blockedSlugs.has(slug)) {
-          const stats = fs.statSync(filePath);
           const existing = articlesMap.get(slug);
+          const gitDates = getGitContentDates()[`content/${f}`] || {};
           let tags = ['Web Development'];
           if (meta.tags) {
             if (Array.isArray(meta.tags)) tags = meta.tags;
@@ -158,6 +201,19 @@ function getPublishedArticles(options = {}) {
           const takeaways = Array.isArray(meta.takeaways) && meta.takeaways.length > 0
             ? meta.takeaways
             : (existing ? existing.takeaways : undefined);
+          const createdAt = toIsoDate(
+            meta.date || meta.publishedAt || meta.createdAt || (existing && existing.createdAt) || meta.scheduledDate || gitDates.first,
+            '2026-09-01T09:00:00.000Z'
+          );
+          const existingUpdated = existing && existing.updatedAt ? toIsoDate(existing.updatedAt, null) : null;
+          const gitLast = gitDates.last ? toIsoDate(gitDates.last, null) : null;
+          const rawModified = meta.updated || meta.updatedAt || meta.modified || meta.lastModified ||
+            [existingUpdated, gitLast].filter(Boolean).sort().pop() ||
+            createdAt;
+          let updatedAt = toIsoDate(rawModified, createdAt);
+          if (new Date(updatedAt).getTime() < new Date(createdAt).getTime()) {
+            updatedAt = createdAt;
+          }
           publishedMdArticles.push({
             id: meta.id || (existing ? existing.id : `art_${slug.replace(/[^a-z0-9]/gi, '_')}`),
             title: meta.title || (existing ? existing.title : slug),
@@ -172,8 +228,8 @@ function getPublishedArticles(options = {}) {
             takeaways: takeaways,
             seoKeywords: meta.primaryKeyword || meta.seoKeywords || (existing ? existing.seoKeywords : ''),
             seoDescription: meta.seoDescription || (existing ? existing.seoDescription : ''),
-            createdAt: meta.date || meta.createdAt || meta.scheduledDate || (existing ? existing.createdAt : stats.mtime.toISOString()),
-            updatedAt: stats.mtime.toISOString()
+            createdAt,
+            updatedAt
           });
         }
       } catch (err) {

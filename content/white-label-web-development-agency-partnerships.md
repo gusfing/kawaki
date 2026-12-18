@@ -9,6 +9,8 @@ seoDescription: "White-label web development partnerships: How marketing and des
 status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-04"
+date: "2026-11-12T12:05:28.192Z"
+updated: "2026-12-02T11:58:42.000Z"
 ---
 
 # White-Label Web Development: How Agency Partnerships Work Without Friction

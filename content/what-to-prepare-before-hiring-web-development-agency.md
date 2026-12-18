@@ -9,6 +9,8 @@ seoDescription: "What to prepare before hiring a web development agency: A pract
 status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-01"
+date: "2026-10-31T21:37:38.000Z"
+updated: "2026-11-16T11:40:39.000Z"
 ---
 
 # What to Prepare Before Hiring a Web Development Agency: The Complete Client Scoping & Evaluation Guide
