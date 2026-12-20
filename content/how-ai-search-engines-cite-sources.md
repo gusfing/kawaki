@@ -8,7 +8,7 @@ tags: ["AI Search","GEO","RAG Architecture","Search Engineering","Generative AI"
 featuredImage: "/assets/images/blog/how-ai-search-engines-cite-sources-cover.jpg"
 status: "published"
 date: "2026-11-26T15:33:22.000Z"
-updated: "2026-12-02T11:58:42.000Z"
+updated: "2026-12-19T00:55:00.000Z"
 ---
 
 # How AI Search Engines Decide Which Sources to Cite
@@ -247,6 +247,12 @@ When AI answers resolve user questions directly in the search interface, traditi
 
 ### How does AI cite extracted data back to source documents?
 Generative engines map synthetic statements back to retrieved context chunks using token overlap, semantic cosine similarity, and factual entailment checks. When an assertion matches a specific passage without contradiction, the engine appends a linked footnote or source card pointing to the document URL.
+
+### Which AI citation metrics matter most?
+Track three signals across fixed prompt sets rather than single-run checks: citation share (how often your domain is linked when buyer questions are asked), source attribution accuracy (whether the model quotes your real prices, services, and location without mixing in competitor claims), and referral traffic or enquiries coming from AI search referrers in analytics.
+
+### How do you test answer variability and cited sources across prompts?
+Because generative answers vary between runs, test each buyer prompt multiple times across ChatGPT, Perplexity, and Google AI Overviews, log every cited URL per run, and compare your inclusion rate before and after structural, schema, and factual edits. For local or service pages, verify that off-site directory profiles and on-page Schema.org markup match word for word so models do not fall back to directories or competitors instead of your own page.
 
 ---
 

@@ -38,7 +38,7 @@
           "image": "https://kawaki.co.in/assets/images/blog/nextjs-patching-maintenance-workflow-cover.jpg",
           "inLanguage": "en-US",
           "datePublished": "2026-12-07T14:28:47.498Z",
-          "dateModified": "2026-12-07T14:32:41.000Z",
+          "dateModified": "2026-12-19T00:55:00.000Z",
           "speakable": {
             "@type": "SpeakableSpecification",
             "cssSelector": [
@@ -126,6 +126,14 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Test the main public routes, one form submission, one authentication redirect, one data read, and one data write if the app has them. Run against a production build, check the browser console, and verify rollback. If the release touches middleware or caching, add a check for those paths."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does ongoing Next.js maintenance usually include?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Routine Next.js maintenance covers weekly or biweekly dependency batching across next, react, and react-dom, immediate triage of security advisories that affect reachable routes or middleware, lockfile and production build verification, smoke checks across forms and auth flows, and planned major-version migrations on staging. See our website maintenance services page if you want a steady engineering retainer to run that cadence."
               }
             }
           ]
@@ -287,7 +295,7 @@
         <article class="art" aria-labelledby="page-title">
             <header class="art__head wrap">
                 <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Next.js Patching: A Practical Maintenance Workflow</span></li></ol>
-                <p class="art__meta"><span class="art__cat">Next.js</span><span>11 min read</span><span>Published <time datetime="2026-12-07">7 Dec 2026</time></span></p>
+                <p class="art__meta"><span class="art__cat">Next.js</span><span>11 min read</span><span>Published <time datetime="2026-12-07">7 Dec 2026</time></span><span>Edited <time datetime="2026-12-19">19 Dec 2026</time></span></p>
                 <h1 class="art__title" id="page-title">Next.js Patching Is Now a Maintenance Job</h1>
                 <p class="art__lede">Learn a practical Next.js patching workflow: batch routine upgrades, triage security advisories, test critical routes, and cut maintenance noise.</p>
                 <p class="art__by">By Kunal Sharma</p>
@@ -298,7 +306,7 @@
             <div class="art__layout wrap grid">
                 <aside class="art__aside" aria-label="On this page">
                     <p class="art__label">On this page</p>
-                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-why-next-js-patching-feels-like-a-second-job">Why Next.js patching feels like a second job</a></li><li class="art__toc-l2"><a href="#h-a-next-js-patching-policy-for-small-teams">A Next.js patching policy for small teams</a></li><li class="art__toc-l3"><a href="#h-weekly-maintenance-checklist">Weekly maintenance checklist</a></li><li class="art__toc-l2"><a href="#h-test-the-paths-that-pay-the-bills">Test the paths that pay the bills</a></li><li class="art__toc-l2"><a href="#h-handle-security-advisories-without-panic">Handle security advisories without panic</a></li><li class="art__toc-l2"><a href="#h-decide-when-to-upgrade-defer-or-replace">Decide when to upgrade, defer, or replace</a></li><li class="art__toc-l2"><a href="#h-frequently-asked-questions">Frequently Asked Questions</a></li><li class="art__toc-l3"><a href="#h-how-often-should-we-upgrade-next-js">How often should we upgrade Next.js?</a></li><li class="art__toc-l3"><a href="#h-is-dependabot-or-renovate-enough">Is Dependabot or Renovate enough?</a></li><li class="art__toc-l3"><a href="#h-what-should-we-test-after-a-next-js-upgrade">What should we test after a Next.js upgrade?</a></li></ol>
+                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-why-next-js-patching-feels-like-a-second-job">Why Next.js patching feels like a second job</a></li><li class="art__toc-l2"><a href="#h-a-next-js-patching-policy-for-small-teams">A Next.js patching policy for small teams</a></li><li class="art__toc-l3"><a href="#h-weekly-maintenance-checklist">Weekly maintenance checklist</a></li><li class="art__toc-l2"><a href="#h-test-the-paths-that-pay-the-bills">Test the paths that pay the bills</a></li><li class="art__toc-l2"><a href="#h-handle-security-advisories-without-panic">Handle security advisories without panic</a></li><li class="art__toc-l2"><a href="#h-decide-when-to-upgrade-defer-or-replace">Decide when to upgrade, defer, or replace</a></li><li class="art__toc-l2"><a href="#h-frequently-asked-questions">Frequently Asked Questions</a></li><li class="art__toc-l3"><a href="#h-how-often-should-we-upgrade-next-js">How often should we upgrade Next.js?</a></li><li class="art__toc-l3"><a href="#h-is-dependabot-or-renovate-enough">Is Dependabot or Renovate enough?</a></li><li class="art__toc-l3"><a href="#h-what-should-we-test-after-a-next-js-upgrade">What should we test after a Next.js upgrade?</a></li><li class="art__toc-l3"><a href="#h-what-does-ongoing-next-js-maintenance-usually-include">What does ongoing Next.js maintenance usually include?</a></li></ol>
                     <p class="art__label">Share</p>
                     <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Next.js%20Patching%20Is%20Now%20a%20Maintenance%20Job&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fnextjs-patching-maintenance-workflow" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fnextjs-patching-maintenance-workflow" target="_blank" rel="noopener">Share on LinkedIn</a></p>
                 </aside>
@@ -397,6 +405,8 @@
 <p>No. They open and group pull requests, which reduces noise. They do not know which routes matter, whether a migration is safe, or who owns the rollback. Pair automation with a named reviewer, a staging deployment, and a short smoke test suite.</p>
 <h3 id="h-what-should-we-test-after-a-next-js-upgrade">What should we test after a Next.js upgrade?</h3>
 <p>Test the main public routes, one form submission, one authentication redirect, one data read, and one data write if the app has them. Run against a production build, check the browser console, and verify rollback. If the release touches middleware or caching, add a check for those paths.</p>
+<h3 id="h-what-does-ongoing-next-js-maintenance-usually-include">What does ongoing Next.js maintenance usually include?</h3>
+<p>Routine Next.js maintenance covers weekly or biweekly dependency batching across <code>next</code>, <code>react</code>, and <code>react-dom</code>, immediate triage of security advisories that affect reachable routes or middleware, lockfile and production build verification, smoke checks across forms and auth flows, and planned major-version migrations on staging. See our <a href="/website-maintenance">website maintenance services</a> page if you want a steady engineering retainer to run that cadence.</p>
 
                     <ul class="art__tags" aria-label="Topics"><li>Next.js</li><li>Maintenance</li><li>Dependency Management</li></ul>
                     <div class="art__author"><p class="art__label">Written by</p><p><strong>Kunal Sharma</strong> founded Kawaki Studios in New Delhi and leads its engineering. He writes about the systems the studio designs and builds for clients.</p></div>

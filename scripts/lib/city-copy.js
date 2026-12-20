@@ -76,6 +76,36 @@ function cityServiceCopy(entry) {
       q: 'Do you build Android and iOS apps for companies in Cyber City and Udyog Vihar?',
       a: 'Yes. We engineer cross-platform mobile apps using Flutter and React Native, as well as native Swift and Kotlin applications, deployed directly under your company developer accounts.'
     });
+  } else if (city === 'Jaipur' && entry.service === 'Mobile App Development Company') {
+    faqs.push({
+      q: 'Do you build iOS and Android mobile apps for businesses in Jaipur?',
+      a: 'Yes. Working remotely from New Delhi, we build iOS and Android mobile applications for Jaipur brands in Flutter, React Native, Swift or Kotlin, with test builds on your device at each milestone and release under your own App Store and Google Play accounts.'
+    });
+  } else if (city === 'Mumbai' && entry.service === 'Real Estate Marketing Agency') {
+    faqs.push({
+      q: 'What does real estate marketing for Mumbai developers and brokers include?',
+      a: 'For Mumbai real estate firms, we focus on what the studio controls directly: fast project and micro-market landing pages, structured inquiry capture routed into your CRM or WhatsApp, search-ready location architecture across Western Suburbs, South Mumbai and Thane, and clear tracking of qualified buyer enquiries.'
+    });
+  } else if (city === 'Bangalore' && entry.service === 'Google Business Profile Agency') {
+    faqs.push({
+      q: 'What does ongoing Google Business Profile management in Bangalore cover?',
+      a: 'Ongoing Google Business Profile management for Bangalore businesses covers category and service audits, accurate NAP citations across key Indian directories, location page structured data on your website, regular updates and a simple review request and reply workflow.'
+    });
+  } else if (city === 'Chennai' && entry.service === 'SEO Company') {
+    faqs.push({
+      q: 'Do you handle WordPress SEO services for businesses in Chennai?',
+      a: 'Yes. For Chennai companies running WordPress, we fix crawl and indexation issues, remove bloated plugin scripts slowing Core Web Vitals, clean up duplicate category URLs, add JSON-LD structured data and improve internal linking from our New Delhi studio.'
+    });
+  } else if ((city === 'Delhi' || city === 'Mumbai') && entry.service === 'AI Automation Agency') {
+    faqs.push({
+      q: `What AI automation workflows do you build for ${city} businesses?`,
+      a: `For ${city} businesses, we map repetitive lead routing, WhatsApp enquiry follow-ups, CRM syncs and document parsing, then build documented n8n, Make.com and custom API workflows with failure alerts and human approval steps.`
+    });
+  } else if (city === 'Vadodara' && entry.service === 'Ecommerce SEO Agency') {
+    faqs.push({
+      q: 'How do you handle ecommerce SEO for Vadodara brands and exporters?',
+      a: 'Working remotely from New Delhi, we audit Shopify and WooCommerce product and collection templates, fix faceted navigation and canonical duplicates, add Product and Offer JSON-LD schema and align category pages with buyer search intent.'
+    });
   }
   return {
     section1Title: `${cap(noun)} in ${city}`,

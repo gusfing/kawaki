@@ -139,8 +139,8 @@ const main = `<section class="phero" aria-labelledby="page-title">
 
 const v = S.versions();
 const html = S.head({
-  title: 'Site Directory | Kawaki Studios',
-  description: 'Every page on the Kawaki Studios website in one index: services, cities, industries, guides, case studies and articles.',
+  title: 'All Services, Cities and Guides | Kawaki Studios',
+  description: 'Full index of Kawaki Studios pages: custom web development, Shopify, AI automation, technical SEO services, city pages, case studies and articles.',
   path: pagePath,
   jsonLd: { '@context': 'https://schema.org', '@graph': [S.breadcrumbLd(pagePath, [['Directory', pagePath]])] }
 }, v) + S.body({ path: pagePath, main }, v);

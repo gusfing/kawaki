@@ -10,6 +10,7 @@ tags: ["Next.js","Maintenance","Dependency Management"]
 featuredImage: "/assets/images/blog/nextjs-patching-maintenance-workflow-cover.jpg"
 author: "Kunal Sharma"
 date: "2026-12-07T14:28:47.498Z"
+updated: "2026-12-19T00:55:00.000Z"
 status: "published"
 ---
 
@@ -113,3 +114,7 @@ No. They open and group pull requests, which reduces noise. They do not know whi
 ### What should we test after a Next.js upgrade?
 
 Test the main public routes, one form submission, one authentication redirect, one data read, and one data write if the app has them. Run against a production build, check the browser console, and verify rollback. If the release touches middleware or caching, add a check for those paths.
+
+### What does ongoing Next.js maintenance usually include?
+
+Routine Next.js maintenance covers weekly or biweekly dependency batching across `next`, `react`, and `react-dom`, immediate triage of security advisories that affect reachable routes or middleware, lockfile and production build verification, smoke checks across forms and auth flows, and planned major-version migrations on staging. See our [website maintenance services](/website-maintenance) page if you want a steady engineering retainer to run that cadence.

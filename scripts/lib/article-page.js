@@ -7,7 +7,7 @@ const SEO_TITLES = {
   'what-to-prepare-before-hiring-web-development-agency': 'What to Prepare Before Hiring a Web Agency',
   'ai-automation-architecture': 'AI Automation Architecture and Workflows',
   'ai-agent-reliability-evaluation': 'AI Agent Reliability and Evaluation',
-  'ai-automation-vs-ai-agents': 'AI Automation vs AI Agents',
+  'ai-automation-vs-ai-agents': 'AI Automation vs AI Agents: When to Use Each',
   'custom-web-development-vs-no-code': 'Custom Web Development vs No-Code',
   'what-is-editorial-engineering': 'What Is Editorial Engineering?',
   'headless-shopify-development-guide': 'Headless Shopify Development Guide',
@@ -15,16 +15,16 @@ const SEO_TITLES = {
   'japanese-keyword-hack-wordpress': 'Japanese Keyword Hack Cleanup Guide',
   'nextjs-performance-architecture': 'Next.js Performance Architecture Guide',
   'nextjs-server-vs-client-components': 'Next.js Server vs Client Components',
-  'nextjs-state-management-api-boundaries': 'Next.js State Management and API Flow',
-  'shopify-liquid-vs-headless': 'Shopify Liquid vs Headless Shopify',
+  'nextjs-state-management-api-boundaries': 'Next.js State Management and API Boundaries',
+  'shopify-liquid-vs-headless': 'Shopify Liquid vs Headless: Cost and Speed',
   'webflow-vs-custom-development': 'Webflow vs Custom Web Development',
   'wordpress-backdoors-stealth-web-shells': 'WordPress Backdoor and Web Shell Removal',
   'wordpress-malicious-redirects-cleanup': 'WordPress Malicious Redirect Cleanup',
   'how-to-evaluate-a-web-development-proposal-beyond-price': 'How to Evaluate a Web Development Proposal',
   'how-much-does-a-custom-website-cost': 'Custom Website Cost in India and Abroad',
-  'shopify-apps-vs-custom-integrations': 'Shopify Apps vs Custom Integrations',
+  'shopify-apps-vs-custom-integrations': 'Shopify Apps vs Custom API Integrations',
   'website-redesign-brief-goals-scope-integrations': 'How to Write a Website Redesign Brief',
-  'decoupled-commerce-architecture-native-middleware-headless': 'Decoupled Commerce Architecture Guide',
+  'decoupled-commerce-architecture-native-middleware-headless': 'Decoupled vs Native & Middleware Commerce',
   'generative-engine-optimization-guide-for-business-websites': 'Generative Engine Optimization (GEO) Guide',
   'shopify-migration-checklist-data-urls-redirects': 'Shopify Migration Checklist and Redirects',
   'website-launch-qa-checklist-before-going-live': 'Website Launch QA Checklist Before Going Live',
@@ -39,7 +39,8 @@ const SEO_TITLES = {
   'ai-toy-safety-compliance-architecture': 'AI Toy Safety: Guardrails, Privacy and Architecture',
   'technical-seo-checklist-for-a-business-website': 'Technical SEO Checklist for Business Websites',
   'shopify-development-agency-how-to-choose': 'Shopify Development Agency: How to Choose',
-  'website-redesign-checklist-keep-your-rankings': 'Website Redesign Checklist: Keep Rankings'
+  'website-redesign-checklist-keep-your-rankings': 'Website Redesign Checklist: Keep Rankings',
+  'nextjs-patching-maintenance-workflow': 'Next.js Maintenance & Patching Workflow'
 };
 
 const readTime = a => Math.max(4, Math.ceil(String(a.content || '').split(/\s+/).filter(Boolean).length / 200));

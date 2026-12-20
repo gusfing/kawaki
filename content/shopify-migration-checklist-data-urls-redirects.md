@@ -10,7 +10,7 @@ status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-05"
 date: "2026-11-26T11:08:51.000Z"
-updated: "2026-12-02T11:58:42.000Z"
+updated: "2026-12-19T00:55:00.000Z"
 ---
 
 # Shopify Migration Checklist: Data, URLs, Redirects and Testing
@@ -182,6 +182,9 @@ Custom product attributes are modeled using Shopify Metafields. Metafields suppo
 
 ### What happens to legacy customer order history?
 Historical orders can be imported via Shopify's Orders API or specialized migration tools. They will be archived in the customer's account dashboard for order lookup and record-keeping without generating fresh payment charges.
+
+### How should you automate redirects when importing legacy blogs to Shopify?
+Legacy blogs often live under paths such as `/articles/post-slug`, `/2024/05/post-slug`, or query-string URLs, whereas Shopify stores posts under `/blogs/<blog-handle>/<post-handle>`. Export every old post URL from your legacy sitemap and analytics, generate a CSV mapping each old path to its exact `/blogs/...` destination, upload it to Shopify URL Redirects via the Admin API or bulk CSV import, and run a crawl check after DNS cutover so every imported post resolves in one hop without chains or 404s.
 
 ---
 
