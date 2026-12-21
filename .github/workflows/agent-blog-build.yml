@@ -1,0 +1,95 @@
+name: Build & Publish Agent Blog Posts
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'content/*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: agent-blog-build
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-agent-posts:
+    if: github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate missing covers for published markdown posts
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+          const { execFileSync } = require("child_process");
+          const { parseFrontmatter } = require("./scripts/blog-automation/quality-gate.js");
+
+          const missing = [];
+          for (const f of fs.readdirSync("content").filter(x => x.endsWith(".md"))) {
+            const raw = fs.readFileSync(path.join("content", f), "utf8");
+            const { metadata } = parseFrontmatter(raw);
+            if (String(metadata.status || "").trim().toLowerCase() !== "published") continue;
+            const slug = metadata.slug || f.replace(/\.md$/, "");
+            const img = metadata.featuredImage || `/assets/images/blog/${slug}-cover.jpg`;
+            if (img === `/assets/images/blog/${slug}-cover.jpg` && !fs.existsSync(path.join("public", img))) {
+              missing.push({
+                slug,
+                title: metadata.seoTitle || metadata.title || slug,
+                topic: (Array.isArray(metadata.tags) && metadata.tags[0]) || "Engineering"
+              });
+            }
+          }
+          if (missing.length === 0) {
+            console.log("All published posts already have cover images.");
+            process.exit(0);
+          }
+          fs.mkdirSync("/tmp/pw", { recursive: true });
+          execFileSync("npm", ["install", "--prefix", "/tmp/pw", "--no-save", "playwright@1.64.1"], { stdio: "inherit" });
+          execFileSync("/tmp/pw/node_modules/.bin/playwright", ["install", "chromium"], { stdio: "inherit" });
+          if (execFileSync("sh", ["-c", "command -v ffmpeg || true"], { encoding: "utf8" }).trim() === "") {
+            execFileSync("sudo", ["apt-get", "update"], { stdio: "inherit" });
+            execFileSync("sudo", ["apt-get", "install", "-y", "ffmpeg"], { stdio: "inherit" });
+          }
+          for (const item of missing) {
+            console.log("Generating cover for", item.slug);
+            execFileSync("node", [
+              "scripts/make-blog-cover.js",
+              "--slug", item.slug,
+              "--title", item.title,
+              "--topic", item.topic
+            ], { stdio: "inherit", env: { ...process.env, PLAYWRIGHT_DIR: "/tmp/pw" } });
+          }
+          '
+
+      - name: Run Full Build & SEO Quality Gates
+        run: npm run build
+
+      - name: Commit Built Pages, Covers & Sitemaps
+        run: |
+          git config --global user.name "Kawaki Automation Bot"
+          git config --global user.email "bot@kawaki.co.in"
+          git add public/ data/sitemap-lastmod.json
+          if git diff --staged --quiet; then
+            echo "No built changes to commit."
+          else
+            git commit -m "chore(blog): build agent blog post [skip ci]"
+            git push origin main
+          fi

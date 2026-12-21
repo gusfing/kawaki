@@ -8,6 +8,7 @@ const BACKEND_PORT = process.env.BACKEND_PORT || 3000;
 const ROOT = path.resolve(__dirname, 'public');
 const ADMIN_ROOT = path.resolve(__dirname, 'admin-dashboard', 'frontend', 'dist');
 const { handleApiRequest } = require('./lib/db-api-handler.js');
+const { handleAgentBlogRequest } = require('./lib/agent-blog-bridge.js');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -44,6 +45,9 @@ const PROXY_DOMAINS = [
 ];
 
 function handleApiProxyOrDirect(req, res, parsedUrl) {
+  if (parsedUrl && parsedUrl.pathname === '/api/agent-blog') {
+    return handleAgentBlogRequest(req, res);
+  }
   let bodyChunks = [];
   req.on('data', chunk => bodyChunks.push(chunk));
   req.on('end', () => {
