@@ -17,7 +17,7 @@ Authenticated bridge allowing your AI agents (ChatGPT Actions, Claude, OpenCode,
    ```bash
    node tools/agent-blog-bridge/cli.js keygen
    ```
-2. Create a **Fine-Grained GitHub Personal Access Token** restricted to ONLY the `kunalbuildAi/kawaki-website` repository with permissions:
+2. Create a **Fine-Grained GitHub Personal Access Token** restricted to ONLY the `gusfing/kawaki` repository with permissions:
    - `Contents`: Read and write
    - `Pull requests`: Read and write (if using `mode: "pr"`)
 3. Add these environment variables in **Vercel -> Project Settings -> Environment Variables** (Production & Preview):
@@ -27,7 +27,7 @@ Authenticated bridge allowing your AI agents (ChatGPT Actions, Claude, OpenCode,
    - `AGENT_ALLOWED_IDS=kunal-claude,openclaw,n8n-bot` (optional)
    - `AGENT_BLOG_DEFAULT_MODE=direct` (or `pr` for manual merge approval)
    - `GITHUB_BLOG_TOKEN=<fine-grained PAT>`
-   - `GITHUB_BLOG_REPO=kunalbuildAi/kawaki-website`
+   - `GITHUB_BLOG_REPO=gusfing/kawaki`
    - `GITHUB_BLOG_BRANCH=main`
 
 ## Posting from an agent or CLI

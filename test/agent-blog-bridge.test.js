@@ -90,7 +90,7 @@ async function runTests() {
     AGENT_HMAC_REQUIRED: '1',
     AGENT_ALLOWED_IDS: 'openclaw,local-cli',
     GITHUB_BLOG_TOKEN: 'ghp_test_token',
-    GITHUB_BLOG_REPO: 'kunalbuildAi/kawaki-website',
+    GITHUB_BLOG_REPO: 'gusfing/kawaki',
     GITHUB_BLOG_BRANCH: 'main'
   };
 
@@ -255,7 +255,7 @@ async function runTests() {
         return { ok: true, status: 201, text: async () => JSON.stringify({ commit: { sha: 'pr-commit' } }) };
       }
       if (url.endsWith('/pulls')) {
-        return { ok: true, status: 201, text: async () => JSON.stringify({ html_url: 'https://github.com/kunalbuildAi/kawaki-website/pull/99' }) };
+        return { ok: true, status: 201, text: async () => JSON.stringify({ html_url: 'https://github.com/gusfing/kawaki/pull/99' }) };
       }
       throw new Error(`Unexpected fetch: ${opts.method} ${url}`);
     };
@@ -267,7 +267,7 @@ async function runTests() {
       { env: baseEnv, fetchFn: mockFetch, nowSec }
     );
     assert.equal(res.statusCode, 201);
-    assert.equal(res.json().prUrl, 'https://github.com/kunalbuildAi/kawaki-website/pull/99');
+    assert.equal(res.json().prUrl, 'https://github.com/gusfing/kawaki/pull/99');
   }
 
   // 11. buildMarkdownDocument preserves existing date and adds updated on updates

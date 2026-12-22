@@ -11,6 +11,7 @@ featuredImage: "/assets/images/blog/nextjs-security-updates-and-upgrade-workflow
 author: "Kunal Sharma"
 date: "2026-12-04T12:00:00.000Z"
 status: "draft"
+autoPublish: false
 ---
 
 Keeping **nextjs security updates** applied across production apps does not require rebuilding your calendar around every minor point release. The engineering fix for upgrade fatigue is separating emergency CVE triage from routine weekly dependency batching, enforcing authentication inside a centralized Data Access Layer rather than Edge middleware alone, and gating every dependency bump behind a fast production build and Playwright smoke suite.

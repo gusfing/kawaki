@@ -6,6 +6,10 @@ on:
     - cron: '0 4 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: daily-blog-automation
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -24,16 +28,32 @@ jobs:
           node-version: 22
           cache: 'npm'
 
+      - name: Setup Python (for trend discovery when generating new drafts)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Install dependencies
         run: npm ci
 
-      - name: Run Daily Blog Automation Pipeline
-        run: node scripts/blog-automation.js run
+      - name: Ensure ffmpeg is available for cover generation
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+
+      - name: Run Daily Blog Auto-Runner
+        id: auto
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node scripts/blog-automation/daily-auto-runner.js
 
       - name: Run Full Build & Validation Gate
-        run: npm run build
+        if: steps.auto.outputs.published == 'true'
+        run: npm run build && node scripts/validate-llms.js
 
       - name: Commit and Push Generated Articles & Sitemaps
+        if: steps.auto.outputs.published == 'true'
         run: |
           git config --global user.name "Kawaki Automation Bot"
           git config --global user.email "bot@kawaki.co.in"
@@ -41,7 +61,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No new changes to commit."
           else
-            git commit -m "chore(blog): daily automated blog publication & sitemap sync"
+            git commit -m "chore(blog): publish ${{ steps.auto.outputs.slug }} [skip ci]"
             git push origin main
           fi
-
