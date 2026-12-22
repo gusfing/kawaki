@@ -105,7 +105,7 @@ async function runTests() {
     assert.equal(res.statusCode, 503);
   }
 
-  // 2. Reject browser Origin requests
+  // 2. Reject browser Origin / Sec-Fetch-Site requests, but allow server fetch() sec-fetch-mode: cors
   {
     const res = makeRes();
     await handleAgentBlogRequest(
@@ -114,6 +114,22 @@ async function runTests() {
       { env: baseEnv, nowSec }
     );
     assert.equal(res.statusCode, 403);
+
+    const resSite = makeRes();
+    await handleAgentBlogRequest(
+      makeSignedReq({ method: 'GET', headers: { 'sec-fetch-site': 'cross-site' } }),
+      resSite,
+      { env: baseEnv, nowSec }
+    );
+    assert.equal(resSite.statusCode, 403);
+
+    const resNodeFetch = makeRes();
+    await handleAgentBlogRequest(
+      makeSignedReq({ method: 'GET', headers: { 'sec-fetch-mode': 'cors', 'x-agent-id': 'local-cli' } }),
+      resNodeFetch,
+      { env: baseEnv, nowSec }
+    );
+    assert.equal(resNodeFetch.statusCode, 200);
   }
 
   // 3. Reject missing/wrong Bearer token
