@@ -192,14 +192,18 @@ function writeSubSitemap(filename, filterFn) {
 }
 
 console.log('⚡ Generating granular topic sub-sitemaps:');
-writeSubSitemap('sitemap-core.xml', e => ['/', '/about', '/services', '/case-studies', '/blog', '/contact', '/directory', '/pricing', '/privacy-policy', '/terms-of-service'].includes(e.route));
-writeSubSitemap('sitemap-services.xml', e => e.route.startsWith('/services/') || e.route.startsWith('/ai-') || e.route.includes('automation') || e.route.includes('optimization'));
-writeSubSitemap('sitemap-case-studies.xml', e => e.route.startsWith('/case-studies/'));
-writeSubSitemap('sitemap-blog.xml', e => e.route.startsWith('/blog/'));
-writeSubSitemap('sitemap-locations.xml', e => {
-  const cities = ['delhi', 'bangalore', 'mumbai', 'gurgaon', 'noida', 'ghaziabad', 'faridabad', 'ahmedabad', 'pune', 'hyderabad', 'chennai', 'lucknow', 'indore', 'jaipur', 'chandigarh', 'kolkata', 'ludhiana', 'vadodara', 'dubai', 'london', 'canada'];
-  return cities.some(c => e.route === `/${c}` || e.route.startsWith(`/${c}/`));
-});
+const coreRoutes = new Set(['/', '/about', '/services', '/locations', '/solutions', '/industries', '/case-studies', '/blog', '/contact', '/directory', '/pricing', '/privacy-policy', '/terms-of-service']);
+const citySlugs = ['delhi', 'bangalore', 'mumbai', 'gurgaon', 'noida', 'ghaziabad', 'faridabad', 'ahmedabad', 'pune', 'hyderabad', 'chennai', 'lucknow', 'indore', 'jaipur', 'chandigarh', 'kolkata', 'ludhiana', 'vadodara', 'dubai', 'london', 'canada'];
+const isCoreRoute = r => coreRoutes.has(r);
+const isCaseStudyRoute = r => r.startsWith('/case-studies/');
+const isBlogRoute = r => r.startsWith('/blog/');
+const isLocationRoute = r => citySlugs.some(c => r === `/${c}` || r.startsWith(`/${c}/`));
+
+writeSubSitemap('sitemap-core.xml', e => isCoreRoute(e.route));
+writeSubSitemap('sitemap-services.xml', e => !isCoreRoute(e.route) && !isCaseStudyRoute(e.route) && !isBlogRoute(e.route) && !isLocationRoute(e.route));
+writeSubSitemap('sitemap-case-studies.xml', e => isCaseStudyRoute(e.route));
+writeSubSitemap('sitemap-blog.xml', e => isBlogRoute(e.route));
+writeSubSitemap('sitemap-locations.xml', e => isLocationRoute(e.route));
 
 console.log(`✓ [Build Sitemap] Successfully generated public/sitemap.xml with ${canonicalEntries.length} canonical URLs.`);
 console.log(`  - 226 Phase 1 registry targets confirmed`);

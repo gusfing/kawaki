@@ -18,7 +18,7 @@ const ENTITY = {
   name: "Kawaki Studios",
   website: "https://kawaki.co.in/",
   founder: "Kunal Sharma",
-  role: "Founder & Creative Direction",
+  role: "Founder",
   location: "New Delhi, India",
   description: "Kawaki Studios is a founder-led digital engineering studio based in New Delhi, India, focused on custom web development, web applications, Shopify development, AI automation, AI search optimization, and WordPress security and recovery.",
   disciplines: [
@@ -37,8 +37,8 @@ const ENTITY = {
     instagram: "https://instagram.com/kawaki.agency"
   },
   contact: {
-    inquiries: "hello@kawakistudios.com",
-    partnerships: "partners@kawakistudios.com",
+    inquiries: "hello@kawaki.co.in",
+    partnerships: "hello@kawaki.co.in",
     formUrl: "https://kawaki.co.in/contact"
   }
 };
@@ -316,7 +316,7 @@ const SUPPORTING_SERVICES = [
   {
     name: "Website Performance Optimization",
     url: "https://kawaki.co.in/services/website-performance-optimization",
-    summary: "Systematic Core Web Vitals engineering targeting Largest Contentful Paint (LCP < 1.2s), zero Cumulative Layout Shift (CLS = 0), and low Interaction to Next Paint (INP < 100ms) through asset budgeting, critical font subsetting, and JavaScript reduction."
+    summary: "Systematic Core Web Vitals engineering (LCP, CLS, and INP) through asset budgeting, critical font subsetting, and JavaScript reduction."
   },
   {
     name: "WordPress Development",
@@ -363,14 +363,23 @@ const SECURITY_SUB_SERVICES = [
   }
 ];
 
-const CASE_STUDIES = [
-  {
-    title: "Fintech ROI Calculator Architecture",
-    url: "https://kawaki.co.in/case-studies/fintech-roi-calculator",
-    status: "Architectural Reference Design",
-    summary: "A conceptual reference architecture exploring client-side interactive financial modeling. Demonstrates zero-dependency SVG chart rendering, parametric sensitivity calculations, instant recalculation as inputs change, and lead qualification webhook integration."
+const CASE_STUDIES_FILE = path.resolve(__dirname, '..', 'data', 'case-studies.json');
+function loadCaseStudies() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(CASE_STUDIES_FILE, 'utf8'));
+    return raw.map(c => ({
+      title: c.name,
+      url: `https://kawaki.co.in/case-studies/${c.slug}`,
+      status: c.status || c.category || 'Case study',
+      live: c.live || '',
+      stack: c.stack || '',
+      summary: c.metaDescription || c.lede || ''
+    }));
+  } catch (e) {
+    return [];
   }
-];
+}
+const CASE_STUDIES = loadCaseStudies();
 
 const FAQS = [
   {
@@ -395,8 +404,8 @@ const FAQS = [
   },
   {
     category: "Web Development",
-    q: "Who retains ownership of the custom web application source code?",
-    a: "Clients retain 100% intellectual property ownership of the source code, architecture documentation, and design assets upon milestone settlement. Kawaki Studios delivers clean Git repositories with no proprietary runtime lock-in."
+    q: "Who receives ownership of the custom web application source code?",
+    a: "Clients receive the full Git repository, architecture documentation, and design files upon milestone settlement, with no proprietary runtime lock-in."
   },
   {
     category: "AI Automation",
@@ -526,7 +535,7 @@ function generateLlmsTxt(articles) {
   doc += `### Application Architecture\n`;
   doc += `In web application engineering, we enforce strict server/client execution boundaries. Data access, credential management, and business logic remain strictly isolated on the server; client components are reserved for tactile user events and local UI state.\n\n`;
   doc += `### Performance Engineering\n`;
-  doc += `Performance is treated as an architectural constraint, not an afterthought. We optimize for Core Web Vitals (LCP < 1.2s, CLS = 0, INP < 100ms) through critical asset budgeting, self-hosted font subsetting, and GPU-accelerated motion.\n\n`;
+  doc += `Performance is treated as an architectural constraint, not an afterthought. We optimize for Core Web Vitals through critical asset budgeting, self-hosted font subsetting, responsive media sizing and lean client-side JavaScript.\n\n`;
   doc += `### AI Automation Architecture\n`;
   doc += `We follow a six-stage orchestration model: Ingestion & Parsing → Deterministic Filtering → Bounded AI Inference → Human Authorization Gate → System Execution & Write → Telemetry & Audit Log. Deterministic rules always precede probabilistic models.\n\n`;
   doc += `### AI Agent Reliability\n`;
@@ -573,15 +582,19 @@ function generateLlmsTxt(articles) {
   // Categorize articles
   const webEngArticles = articles.filter(a => {
     const slug = a.slug || '';
-    return slug.includes('nextjs') || slug.includes('editorial') || slug.includes('webflow') || slug.includes('custom-web') || slug.includes('no-code');
+    return slug.includes('nextjs') || slug.includes('editorial') || slug.includes('webflow') || slug.includes('custom-web') || slug.includes('no-code') || slug.includes('maintenance') || slug.includes('custom-website-cost') || slug.includes('launch-qa') || slug.includes('outsource-web') || slug.includes('redesign');
+  });
+  const aiSearchArticles = articles.filter(a => {
+    const slug = a.slug || '';
+    return slug.includes('search-engines') || slug.includes('generative-engine') || slug.includes('technical-seo');
   });
   const aiArticles = articles.filter(a => {
     const slug = a.slug || '';
-    return slug.includes('ai-') || slug.includes('automation');
+    return (slug.includes('ai-') || slug.includes('automation')) && !aiSearchArticles.includes(a);
   });
   const shopifyArticles = articles.filter(a => {
     const slug = a.slug || '';
-    return slug.includes('shopify');
+    return slug.includes('shopify') || slug.includes('decoupled-commerce');
   });
   const wpSecurityArticles = articles.filter(a => {
     const slug = a.slug || '';
@@ -595,6 +608,16 @@ function generateLlmsTxt(articles) {
     doc += `- **Canonical**: https://kawaki.co.in/blog/${a.slug}\n`;
     doc += `- **Topic**: ${(a.tags && a.tags[0]) || 'Web Engineering'}\n\n`;
   });
+
+  if (aiSearchArticles.length > 0) {
+    doc += `### AI Search & Technical SEO Resources\n\n`;
+    aiSearchArticles.forEach(a => {
+      doc += `#### [${a.title}](https://kawaki.co.in/blog/${a.slug})\n`;
+      doc += `> ${a.excerpt || a.seoDescription}\n\n`;
+      doc += `- **Canonical**: https://kawaki.co.in/blog/${a.slug}\n`;
+      doc += `- **Topic**: ${(a.tags && a.tags[0]) || 'AI Search & SEO'}\n\n`;
+    });
+  }
 
   doc += `### AI Automation Resources\n\n`;
   aiArticles.forEach(a => {
@@ -622,11 +645,13 @@ function generateLlmsTxt(articles) {
     });
   }
 
-  doc += `## Case Studies & Architectural Reference Designs\n\n`;
-  doc += `*Note: The following projects represent Architectural Reference Designs and conceptual systems engineered to demonstrate technical capabilities; they are not client engagements.*\n\n`;
+  doc += `## Case Studies & Shipped Work\n\n`;
+  doc += `*Verified projects across live client websites, web applications, Shopify stores, studio products, and reference architectures.*\n\n`;
   CASE_STUDIES.forEach(cs => {
     doc += `### [${cs.title}](${cs.url})\n`;
     doc += `- **Status**: ${cs.status}\n`;
+    if (cs.stack) doc += `- **Stack**: ${cs.stack}\n`;
+    if (cs.live) doc += `- **Live URL**: <${cs.live}>\n`;
     doc += `- **Summary**: ${cs.summary}\n`;
     doc += `- **Canonical URL**: <${cs.url}>\n\n`;
   });
@@ -653,7 +678,7 @@ function generateLlmsTxt(articles) {
   doc += `- Kawaki Studios → provides → AI Search Optimization\n`;
   doc += `- Kawaki Studios → provides → WordPress Security & Recovery\n`;
   doc += `- Kawaki Studios → publishes → Technical Architecture Guides\n`;
-  doc += `- Kawaki Studios → publishes → Architectural Reference Designs\n\n`;
+  doc += `- Kawaki Studios → publishes → Client Case Studies & Studio Products\n\n`;
 
   doc += `## Geographic Presence\n\n`;
   doc += `Kawaki Studios is based in New Delhi, India. The studio delivers projects and collaborates with clients globally via remote asynchronous engineering workflows. The studio maintains no physical offices outside New Delhi, India.\n\n`;
@@ -684,7 +709,7 @@ function generateLlmsFullTxt(articles) {
   doc += `## 1. Studio Overview & Entity Information\n\n`;
   doc += `- **Entity Name**: ${ENTITY.name}\n`;
   doc += `- **Canonical Website**: ${ENTITY.website}\n`;
-  doc += `- **Founder & Creative Direction**: ${ENTITY.founder}\n`;
+  doc += `- **Founder**: ${ENTITY.founder}\n`;
   doc += `- **Base of Operations**: ${ENTITY.location}\n`;
   doc += `- **Operating Model**: Founder-led engineering studio. All projects are architected and executed directly by senior engineering leadership without account management layers.\n`;
   doc += `- **Contact**: ${ENTITY.contact.inquiries} / ${ENTITY.contact.partnerships}\n`;
@@ -743,9 +768,9 @@ function generateLlmsFullTxt(articles) {
   doc += `### Principle II: Defense-in-Depth Guardrails\n`;
   doc += `Autonomous systems are enclosed within five deterministic software guardrails enforced outside the model: (1) Input validation, (2) Decision state machines, (3) Tool schema enforcement via Zod, (4) Output boundary checking, and (5) Infrastructure timeouts and token spend budgets.\n\n`;
   doc += `### Principle III: Measurable Performance Engineering\n`;
-  doc += `We engineer for strict Core Web Vitals targets: Largest Contentful Paint under 1.2 seconds, Cumulative Layout Shift of 0.00, and Interaction to Next Paint under 100 milliseconds. Every kilobyte of client JavaScript is budgeted.\n\n`;
+  doc += `We engineer for Core Web Vitals through lean client-side JavaScript budgets, self-hosted font subsetting, and responsive image sizing measured before and after launch.\n\n`;
   doc += `### Principle IV: Full Client Code Ownership\n`;
-  doc += `Clients retain 100% intellectual property ownership of the source code, architecture documentation, and design assets upon milestone settlement. We build with open, standard web technologies without proprietary runtime lock-in.\n\n`;
+  doc += `Clients receive the full source repository, architecture documentation, and design files upon milestone settlement, built with standard web technologies without proprietary runtime lock-in.\n\n`;
 
   doc += `## 7. AI Automation & Agent Reliability Architecture\n\n`;
   doc += `### The Six-Stage Automation Pipeline\n`;
@@ -775,13 +800,15 @@ function generateLlmsFullTxt(articles) {
     doc += `- **Key Concepts**: ${concepts.join(', ')}\n\n`;
   });
 
-  doc += `## 9. Architectural Reference Designs (Case Studies)\n\n`;
-  doc += `*Clarification: The following projects are Architectural Reference Designs engineered to demonstrate full-stack technical craft; they are not client commercial engagements.*\n\n`;
+  doc += `## 9. Case Studies & Shipped Work\n\n`;
+  doc += `*Client websites, web applications, Shopify storefronts, and studio products documented in full.*\n\n`;
   CASE_STUDIES.forEach(cs => {
-    doc += `### Reference Design: ${cs.title}\n`;
+    doc += `### [${cs.title}](${cs.url})\n`;
     doc += `- **Canonical URL**: <${cs.url}>\n`;
-    doc += `- **Designation**: ${cs.status}\n`;
-    doc += `- **Detailed Blueprint**: ${cs.summary}\n\n`;
+    doc += `- **Status**: ${cs.status}\n`;
+    if (cs.stack) doc += `- **Stack**: ${cs.stack}\n`;
+    if (cs.live) doc += `- **Live URL**: <${cs.live}>\n`;
+    doc += `- **Summary**: ${cs.summary}\n\n`;
   });
 
   doc += `## 10. Comprehensive Frequently Asked Questions\n\n`;

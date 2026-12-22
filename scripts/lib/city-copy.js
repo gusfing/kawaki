@@ -107,35 +107,46 @@ function cityServiceCopy(entry) {
       a: 'Working remotely from New Delhi, we audit Shopify and WooCommerce product and collection templates, fix faceted navigation and canonical duplicates, add Product and Offer JSON-LD schema and align category pages with buyer search intent.'
     });
   }
+  const cleanChallengeTitle = `What usually holds back ${noun} in ${city}`;
+  const cleanArchTitle = `How ${noun} work runs for ${city}`;
+  const cleanArchDesc = `Four clear stages for ${noun} projects in ${city}, starting with a baseline audit and ending with a documented repository or repeatable workflow.`;
   return {
     section1Title: `${cap(noun)} in ${city}`,
     overviewParagraph: c.overview,
     valueCards: c.cards,
-    challengeTitle: c.challengeTitle,
+    challengeTitle: cleanChallengeTitle,
     challengeDesc: c.challenge,
     deliverables: c.deliverables,
-    archTitle: c.archTitle,
-    archDesc: c.arch,
+    archTitle: cleanArchTitle,
+    archDesc: cleanArchDesc,
     processSteps: c.steps,
     faqs
   };
 }
 
 /* City hubs: what we build for businesses there, and how remote work runs. */
-function cityHubCopy(entry) {
+function cityHubCopy(entry, profile) {
   const city = entry.location;
   const info = CITY[city] || { kind: 'india', who: `${city} businesses` };
+  const article = /^[aeiou]/i.test(city) ? 'an' : 'a';
   const how = info.kind === 'home' ? 'from our studio in the city' : info.kind === 'near' ? 'remotely from our New Delhi studio, close enough to meet in person' : 'remotely from our New Delhi studio';
+  const contextLine = profile && profile.ecosystem ? ` ${profile.ecosystem}` : '';
+  const challengeText = profile && profile.challenge
+    ? `${profile.challenge} Most ${city} projects start with a slow template site, disconnected internal spreadsheets, or a store that has outgrown its theme.`
+    : `Most projects from ${city} start with a website that no longer fits the business, a process still run on spreadsheets, or a store that has outgrown its theme. These are the builds we take on most often there.`;
+  const archText = profile && profile.buyerNeeds
+    ? `Four stages, run ${how}, focused on ${profile.buyerNeeds.charAt(0).toLowerCase() + profile.buyerNeeds.slice(1)} Every milestone of ${article} ${city} project lands on a staging link before launch.`
+    : `Four stages, run ${how}. Every milestone of ${article} ${city} project lands on a staging link before anything goes live.`;
   return {
     section1Title: `Websites and web apps for ${city}`,
-    overviewParagraph: `Kawaki Studios designs and builds custom websites, web applications and Shopify stores for ${info.who}. We work ${how}, and you speak directly with the developers building your project.`,
+    overviewParagraph: `Kawaki Studios designs and builds custom websites, web applications and Shopify stores for ${info.who}.${contextLine} We work ${how}, and you speak directly with the developers building your project.`,
     valueCards: [
       { title: 'Built by the people you talk to', body: 'No account managers between you and the developers.' },
       { title: 'No page builders', body: 'Designed and coded by hand, with no bought themes underneath.' },
       { title: 'Staging links throughout', body: 'Every milestone is live on a link you can open and review.' }
     ],
     challengeTitle: `What ${city} businesses ask us for`,
-    challengeDesc: `Most projects from ${city} start with a website that no longer fits the business, a process still run on spreadsheets, or a store that has outgrown its theme. These are the builds we take on most often there.`,
+    challengeDesc: challengeText,
     deliverables: [
       { title: 'Custom websites', body: 'Company, marketing and catalogue sites, designed and coded by hand.' },
       { title: 'Web applications', body: 'Portals, dashboards and internal tools with sign-in and user roles.' },
@@ -143,7 +154,7 @@ function cityHubCopy(entry) {
       { title: 'Automation and search', body: 'Workflows between your tools, technical SEO and AI search work.' }
     ],
     archTitle: `Working with us from ${city}`,
-    archDesc: `Four stages, run ${how}. Every milestone of a ${city} project lands on a staging link before anything goes live.`,
+    archDesc: archText,
     processSteps: [
       { num: 1, title: 'Discovery call', desc: 'Goals, content and integrations written down before design starts.' },
       { num: 2, title: 'Proposal', desc: 'The work split into milestones, each priced before it starts.' },
@@ -152,9 +163,9 @@ function cityHubCopy(entry) {
     ],
     faqs: [
       { q: `Do you have an office in ${city}?`, a: office(city, 'website and web app') },
-      { q: `How much does a website cost for a ${city} business?`, a: `Most of our custom builds fall between ₹1,50,000 and ₹5,00,000, or $2,500 to $10,000 for clients abroad. For ${city} projects, as everywhere, each milestone is priced before work on it starts.` },
+      { q: `How much does a website cost for ${article} ${city} business?`, a: `Most of our custom builds fall between ₹1,50,000 and ₹5,00,000, or $2,500 to $10,000 for clients abroad. For ${city} projects, as everywhere, each milestone is priced before work on it starts.` },
       { q: `Which services do you offer in ${city}?`, a: `Custom websites, web applications, Shopify stores, mobile apps, AI automation, technical SEO and hacked site recovery. The pages below cover the ones ${city} clients ask about most.` },
-      { q: `How do we start a project from ${city}?`, a: `Send a short brief through the contact page or on WhatsApp. We reply the same day with questions or a time for a call, and a ${city} project starts with a discovery call.` }
+      { q: `How do we start a project from ${city}?`, a: `Send a short brief through the contact page or on WhatsApp. We reply the same day with questions or a time for a call, and ${article} ${city} project starts with a discovery call.` }
     ]
   };
 }

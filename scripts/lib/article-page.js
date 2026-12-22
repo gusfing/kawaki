@@ -122,8 +122,11 @@ function articlePage(article, allArticles, h) {
   const tweet = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
   const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
   const bio = author === 'Kunal Sharma'
-    ? `<strong>Kunal Sharma</strong> founded Kawaki Studios in New Delhi and leads its engineering. He writes about the systems the studio designs and builds for clients.`
+    ? `<strong><a href="/about">Kunal Sharma</a></strong> founded Kawaki Studios in New Delhi and leads its engineering. He writes about the systems the studio designs and builds for clients.`
     : `<strong>${S.esc(author)}</strong> writes for Kawaki Studios, a web engineering studio in New Delhi.`;
+  const byHtml = author === 'Kunal Sharma'
+    ? `By <a href="/about">${S.esc(author)}</a>`
+    : `By ${S.esc(author)}`;
 
   const graph = [
     {
@@ -132,7 +135,7 @@ function articlePage(article, allArticles, h) {
       headline: title,
       description: seoDesc,
       image: absImage,
-      inLanguage: 'en-US',
+      inLanguage: 'en',
       datePublished: published,
       dateModified: modified,
       speakable: {
@@ -146,7 +149,7 @@ function articlePage(article, allArticles, h) {
             '@id': S.SITE + '/about#founder',
             name: author,
             url: S.SITE + '/about',
-            jobTitle: 'Founder & Lead Engineer',
+            jobTitle: 'Founder',
             worksFor: { '@type': 'Organization', '@id': S.SITE + '/#organization', name: 'Kawaki Studios' }
           }
         : { '@type': 'Person', name: author, worksFor: { '@type': 'Organization', '@id': S.SITE + '/#organization', name: 'Kawaki Studios' } },
@@ -176,7 +179,7 @@ function articlePage(article, allArticles, h) {
                 <p class="art__meta"><span class="art__cat">${S.esc(category)}</span><span>${readTime(article)} min read</span><span>Published <time datetime="${iso(published)}">${h.formatDate(published)}</time></span>${edited ? `<span>Edited <time datetime="${iso(modified)}">${h.formatDate(modified)}</time></span>` : ''}</p>
                 <h1 class="art__title" id="page-title">${title}</h1>
                 <p class="art__lede">${seoDesc}</p>
-                <p class="art__by">By ${S.esc(author)}</p>
+                <p class="art__by">${byHtml}</p>
             </header>
             <figure class="art__figure wrap">
                 <div class="art__frame">${pic(image, '(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px', { eager: true, alt: title })}</div>

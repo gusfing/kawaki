@@ -156,6 +156,7 @@ ${relatedServicesBlock(c.slug)}
   const graph = [
     { '@type': 'CreativeWork', '@id': url + '#work', name: `${c.name} case study`, headline: `${c.name}: ${c.lede}`, description: c.metaDescription, url,
       creator: { '@type': 'Organization', '@id': S.SITE + '/#organization', name: 'Kawaki Studios', url: S.SITE },
+      ...(c.live ? { about: { '@type': 'WebSite', name: c.name, url: c.live } } : {}),
       image: S.SITE + (c.frame ? c.frame.src : '/assets/images/og-home.jpg') },
     S.breadcrumbLd(pagePath, [['Case studies', '/case-studies'], [c.name, pagePath]])
   ];

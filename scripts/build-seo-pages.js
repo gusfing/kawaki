@@ -37,7 +37,7 @@ const CITY_PROFILES = {
     context: 'Bangalore is India’s premier technology and venture-funded startup ecosystem, demanding software-level engineering rigor from web platforms.',
     ecosystem: 'Home to SaaS innovators, tech founders, and venture firms across Koramangala, Indiranagar, HSR Layout, and Whitefield.',
     challenge: 'Engineering-led buyers expect modern user experiences, high uptime, structured data handling, and clean typography.',
-    buyerNeeds: 'Component-driven frontend architectures, clean TypeScript codebases, and seamless integration with developer workflows.',
+    buyerNeeds: 'Component-driven frontend architectures, clean TypeScript codebases, and direct integration with developer workflows.',
     collaboration: 'We collaborate remotely with Bangalore technology teams via structured sprint boards, Git pull requests, and live staging environments on Vercel.'
   },
   'Mumbai': {
@@ -80,7 +80,7 @@ const CITY_PROFILES = {
     ecosystem: 'Specialist medical clinics, regional healthcare institutions, educational providers, and growing IT service businesses in Mohali.',
     challenge: 'Establishing local patient and student trust, streamlining intake workflows, and achieving clear regional search discovery.',
     buyerNeeds: 'Patient-friendly information architecture, streamlined appointment intake, and verified schema markup.',
-    collaboration: 'Seamless remote engineering from New Delhi with direct video strategy sessions and full project ownership.'
+    collaboration: 'Direct remote engineering from New Delhi with regular video sessions and full repository ownership.'
   },
   'Ludhiana': {
     context: 'Ludhiana is Punjab’s industrial backbone, famous for knitwear, bicycle manufacturing, automotive components, and international export houses.',
@@ -107,7 +107,7 @@ const CITY_PROFILES = {
     context: 'Gurgaon hosts hundreds of corporate regional offices, prominent venture capital funds, and high-growth digital ventures.',
     ecosystem: 'CyberCity, Golf Course Road, and Udyog Vihar business districts with rapid business cycles and demanding digital expectations.',
     challenge: 'Speed to market, brand prestige, and technical sophistication required to compete in India’s most competitive commercial corridor.',
-    buyerNeeds: 'High conversion velocity, modern component architecture, and polished executive aesthetics.',
+    buyerNeeds: 'Clear enquiry flows, modern component architecture, and clean editorial aesthetics.',
     collaboration: 'Direct studio proximity from our New Delhi base, enabling in-person workshops when beneficial alongside rapid sprint delivery.'
   },
   'Noida': {
@@ -118,7 +118,7 @@ const CITY_PROFILES = {
     collaboration: 'Studio proximity from New Delhi, allowing responsive collaboration and continuous staging reviews on Vercel.'
   },
   'Dubai': {
-    context: 'Dubai is the premier commercial gateway to the Middle East, demanding world-class luxury design, bilingual readiness, and high transactional reliability.',
+    context: 'Dubai is a commercial gateway to the Middle East, requiring editorial design, bilingual readiness, and reliable transaction flows.',
     ecosystem: 'International trading companies, luxury real estate developers, hospitality groups, and regional fintech platforms in DIFC and Downtown.',
     challenge: 'Elevated design aesthetics, international payment gateways, and multilingual architecture for regional and global audiences.',
     buyerNeeds: 'Editorial typographic polish, fluid responsive navigation, and dependable API connectors.',
@@ -143,7 +143,7 @@ const CITY_PROFILES = {
 // Reusable Universal Header (Standardized from public/about.html)
 function generateDifferentiatedContent(entry) {
   const loc = entry.location || 'Delhi';
-  const profile = CITY_PROFILES[loc] || CITY_PROFILES['Delhi'];
+  const profile = CITY_PROFILES[loc] || null;
   const sName = entry.service;
   const pType = entry.pageType;
   const url = entry.kawakiUrl;
@@ -171,7 +171,7 @@ function generateDifferentiatedContent(entry) {
   // 1. LOCATION HUB PAGES (14 pages)
   // =========================================================================
   if (pType === 'location') {
-    const cc = cityHubCopy(entry);
+    const cc = cityHubCopy(entry, profile);
     section1Title = cc.section1Title;
     overviewParagraph = cc.overviewParagraph;
     valueCards = cc.valueCards;
