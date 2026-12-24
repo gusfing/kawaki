@@ -1,10 +1,29 @@
-name: Daily Blog Automation & Rapid Indexing
+name: Daily Scheduled Blog Publisher
+
+# Daily at 04:00 UTC (09:30 AM IST).
+# IMPORTANT: Recurring schedule stays DISABLED (commented out) until owner explicitly approves rollout.
+# Publishes 1 due scheduled post per run (content/*.md with status: "scheduled" & scheduledFor <= today IST)
+# orchestrated via data/blog-schedule.json. Requires zero external LLM API keys.
 
 on:
-  schedule:
-    # Runs daily at 04:00 UTC (09:30 AM IST)
-    - cron: '0 4 * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Validate due scheduled post without committing or writing'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      target_date:
+        description: 'Optional YYYY-MM-DD (Asia/Kolkata) override'
+        required: false
+        default: ''
+        type: string
+  # Daily at 09:30 AM IST (04:00 UTC) - DISABLED pending explicit owner approval
+  # schedule:
+  #   - cron: '0 4 * * *'
 
 concurrency:
   group: daily-blog-automation
@@ -14,7 +33,7 @@ permissions:
   contents: write
 
 jobs:
-  publish-and-index:
+  publish-scheduled-post:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -28,31 +47,67 @@ jobs:
           node-version: 22
           cache: 'npm'
 
-      - name: Setup Python (for trend discovery when generating new drafts)
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
       - name: Install dependencies
         run: npm ci
 
-      - name: Ensure ffmpeg is available for cover generation
+      - name: Install Chromium + ffmpeg only if a due scheduled post needs cover rendering
         run: |
-          if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update && sudo apt-get install -y ffmpeg
+          NEEDS_COVER=$(node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const { getDueScheduledItems } = require("./scripts/blog-automation/scheduler.js");
+            const due = getDueScheduledItems({ dateIst: process.env.TARGET_DATE_IST || undefined, max: 1 });
+            if (!due.length) { process.stdout.write("no"); process.exit(0); }
+            const s = due[0].slug;
+            const ok = [".jpg", ".webp", "-720.webp"].every(ext => fs.existsSync(path.join("public/assets/images/blog", `${s}-cover${ext}`)));
+            process.stdout.write(ok ? "no" : "yes");
+          ')
+          if [ "$NEEDS_COVER" = "yes" ]; then
+            if ! command -v ffmpeg >/dev/null 2>&1; then
+              sudo apt-get update && sudo apt-get install -y ffmpeg
+            fi
+            mkdir -p /tmp/pw
+            npm install --prefix /tmp/pw --no-save playwright@1.64.1
+            /tmp/pw/node_modules/.bin/playwright install chromium
+          else
+            echo "Cover assets already present or no scheduled post due; skipping Playwright install."
           fi
+        env:
+          TARGET_DATE_IST: ${{ inputs.target_date }}
 
-      - name: Run Daily Blog Auto-Runner
+      - name: Run Daily Scheduled Blog Runner
         id: auto
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PLAYWRIGHT_DIR: /tmp/pw
+          DRY_RUN: ${{ inputs.dry_run }}
+          TARGET_DATE_IST: ${{ inputs.target_date }}
         run: node scripts/blog-automation/daily-auto-runner.js
 
       - name: Run Full Build & Validation Gate
         if: steps.auto.outputs.published == 'true'
         run: npm run build && node scripts/validate-llms.js
 
-      - name: Commit and Push Generated Articles & Sitemaps
+      - name: Verify Published Output Artifacts
+        if: steps.auto.outputs.published == 'true'
+        env:
+          PUBLISHED_SLUG: ${{ steps.auto.outputs.slug }}
+        run: |
+          node -e '
+          const fs = require("fs");
+          const slug = process.env.PUBLISHED_SLUG;
+          if (!slug) throw new Error("Missing PUBLISHED_SLUG");
+          const htmlFile = `public/blog/${slug}.html`;
+          if (!fs.existsSync(htmlFile)) throw new Error(`Missing built HTML: ${htmlFile}`);
+          const blogMap = fs.readFileSync("public/sitemap-blog.xml", "utf8");
+          const mainMap = fs.readFileSync("public/sitemap.xml", "utf8");
+          const rss = fs.readFileSync("public/rss.xml", "utf8");
+          if (!blogMap.includes(`/blog/${slug}<`)) throw new Error(`Missing /blog/${slug} in sitemap-blog.xml`);
+          if (!mainMap.includes(`/blog/${slug}<`)) throw new Error(`Missing /blog/${slug} in sitemap.xml`);
+          if (!rss.includes(`/blog/${slug}<`)) throw new Error(`Missing /blog/${slug} in rss.xml`);
+          console.log(`✓ Verified published HTML, sitemaps, and RSS for /blog/${slug}`);
+          '
+
+      - name: Commit and Push Published Article & Built Site
         if: steps.auto.outputs.published == 'true'
         run: |
           git config --global user.name "Kawaki Automation Bot"

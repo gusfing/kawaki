@@ -81,34 +81,26 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Will AI agent development make things up?",
+              "name": "When should we use a deterministic workflow instead of an AI agent?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "It can, which is why we design against it. Agents we build for AI agent development answer from your approved sources, say when they do not know, and hand the conversation to a person instead of guessing."
+                "text": "If inputs follow predictable fields and rules, use deterministic automation (n8n, Make.com, or code): it is faster, cheaper, and repeatable. Use an AI agent only where unstructured text needs classification or synthesis."
               }
             },
             {
               "@type": "Question",
-              "name": "Which AI models do you use for AI agent development?",
+              "name": "How do you prevent infinite loops or runaway API bills?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The task decides: cost, speed, language and privacy needs. For AI agent development we keep the model swappable, so you are not tied to one provider as prices and quality change."
+                "text": "Every agent enforces strict step caps, per-request timeouts, schema checks, and token budgets outside the model prompt."
               }
             },
             {
               "@type": "Question",
-              "name": "Can AI agent development connect to our booking system or CRM?",
+              "name": "Can we swap LLM providers later?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "If the system has an API, yes. AI agent development can create bookings, update records or open tickets, with each action limited to the permissions the job needs."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Who can see the conversations?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "You can. Transcripts from AI agent development are stored in your own accounts, and what is kept, for how long and who reads it is agreed before launch."
+                "text": "Yes. Tool definitions and state logic sit in standard TypeScript, Python, or n8n layers so model providers can be changed without rebuilding workflows."
               }
             }
           ]
@@ -302,39 +294,39 @@
 
         <section class="sec wrap" id="overview" aria-labelledby="overview-title">
             <div class="sec-head grid">
-                <h2 class="h2" id="overview-title" data-reveal>What AI agent development covers</h2>
+                <h2 class="h2" id="overview-title" data-reveal>Bounded AI agents built for real operations</h2>
             </div>
-            <div class="grid"><p class="lead">AI agent development at Kawaki Studios starts with the job the agent has to do and the systems it may touch. We build agents that answer from your own documents and data, act through APIs with narrow permissions, and hand over to a person when a question goes beyond what they know.</p></div>
+            <div class="grid"><p class="lead">Production AI agents fail when given unconstrained autonomy over business tools. We engineer deterministic six-stage agent pipelines where rule engines filter routine events first, language models handle unstructured classification or drafting, and high-consequence writes require human sign-off.</p></div>
             <ol class="cards cards--3">
-                <li class="card"><span class="card__n">01</span><h3 class="card__title">Answers from your sources</h3><p class="card__body">Grounded in your documents and data, with sources a person can check.</p></li>
-                <li class="card"><span class="card__n">02</span><h3 class="card__title">Narrow permissions</h3><p class="card__body">Each agent can only read and change what its job requires.</p></li>
-                <li class="card"><span class="card__n">03</span><h3 class="card__title">A person in the loop</h3><p class="card__body">Clear handover to your team when confidence is low or stakes are high.</p></li>
+                <li class="card"><span class="card__n">01</span><h3 class="card__title">Schema-enforced tools</h3><p class="card__body">Every tool argument validated strictly before touching your database, email, or CRM.</p></li>
+                <li class="card"><span class="card__n">02</span><h3 class="card__title">Human approval gates</h3><p class="card__body">Refunds, bulk sends, and destructive mutations pause for operator confirmation.</p></li>
+                <li class="card"><span class="card__n">03</span><h3 class="card__title">Retry and audit logs</h3><p class="card__body">Idempotent execution, jittered backoff on API errors, and full action traces.</p></li>
             </ol>
         </section>
 
         <section class="sec sec--line wrap" id="scope" aria-labelledby="scope-title">
             <div class="sec-head grid">
-                <h2 class="h2" id="scope-title" data-reveal>What AI agent development is good for</h2>
+                <h2 class="h2" id="scope-title" data-reveal>Why demo agents break in production</h2>
             </div>
-            <div class="grid"><p class="lead">Agents earn their place on repetitive, well defined conversations: first replies, bookings, qualification and status questions. AI agent development works best when the agent's limits are designed as carefully as its answers, so we write both before building either.</p></div>
+            <div class="grid"><p class="lead">Notebook demos rarely handle duplicate webhooks, API rate limits, prompt injection inside user emails, or partial failures halfway through a multi-step workflow. Our AI agent architecture wraps models inside deterministic software guardrails.</p></div>
             <ol class="cards cards--2">
-                <li class="card"><span class="card__n">01</span><h3 class="card__title">Website and WhatsApp chat</h3><p class="card__body">An assistant that answers questions and collects enquiries on your channels.</p></li>
-                <li class="card"><span class="card__n">02</span><h3 class="card__title">Voice and phone flows</h3><p class="card__body">Call answering, booking and routing, with a transcript for every call.</p></li>
-                <li class="card"><span class="card__n">03</span><h3 class="card__title">Internal assistants</h3><p class="card__body">Search and drafting over your own documents, for your team.</p></li>
-                <li class="card"><span class="card__n">04</span><h3 class="card__title">Integrations</h3><p class="card__body">Bookings, records and tickets created through your tools' own APIs.</p></li>
+                <li class="card"><span class="card__n">01</span><h3 class="card__title">Bounded action architecture</h3><p class="card__body">Clear state machine separating read-only lookups from human-approved write actions.</p></li>
+                <li class="card"><span class="card__n">02</span><h3 class="card__title">n8n, Python, or Node.js runtime</h3><p class="card__body">Deployed inside your own infrastructure or accounts with full source ownership.</p></li>
+                <li class="card"><span class="card__n">03</span><h3 class="card__title">Golden evaluation dataset</h3><p class="card__body">Repeatable offline tests measuring task completion and guardrail compliance.</p></li>
+                <li class="card"><span class="card__n">04</span><h3 class="card__title">Cost and timeout controls</h3><p class="card__body">Per-run token budgets, loop limits, and Slack/WhatsApp/email failure alerts.</p></li>
             </ol>
         </section>
 
         <section class="process wrap" id="process" aria-labelledby="process-title" style="margin-top: var(--space-sec);">
             <div class="sec-head grid">
-                <h2 class="h2" id="process-title" data-reveal>How we build AI agent development</h2>
-                <div class="sec-head__aside"><p>Four stages, from a written scope of what the agent may and may not do to a monitored launch of AI agent development.</p></div>
+                <h2 class="h2" id="process-title" data-reveal>How AI agent development runs</h2>
+                <div class="sec-head__aside"><p>Four engineering milestones moving from evaluation criteria to monitored production workflows.</p></div>
             </div>
             <ol class="steps steps--4" data-steps>
-                <li class="step"><span class="step__n">01</span><h3>Scope and limits</h3><p>What it answers, what it hands over and which data it may use.</p></li>
-                <li class="step"><span class="step__n">02</span><h3>Knowledge base</h3><p>Your documents cleaned, structured and connected as the agent's sources.</p></li>
-                <li class="step"><span class="step__n">03</span><h3>Build and test</h3><p>Tested against real questions, including the ones it should refuse.</p></li>
-                <li class="step"><span class="step__n">04</span><h3>Launch and review</h3><p>Conversations reviewed weekly at first, answers corrected where needed.</p></li>
+                <li class="step"><span class="step__n">01</span><h3>Boundary spec</h3><p>Document tool permissions, failure modes, and human-in-the-loop checkpoints.</p></li>
+                <li class="step"><span class="step__n">02</span><h3>Eval harness</h3><p>Build a real sample dataset of inputs, edge cases, and expected tool calls.</p></li>
+                <li class="step"><span class="step__n">03</span><h3>Guardrailed build</h3><p>Implement deterministic filters, schema validation, and idempotent writes.</p></li>
+                <li class="step"><span class="step__n">04</span><h3>Shadow launch</h3><p>Run in draft/approval mode on real inputs before enabling live writes.</p></li>
                 <li class="steps__path" aria-hidden="true" role="presentation"></li>
             </ol>
         </section>
@@ -363,10 +355,9 @@
                 </div>
             </div>
             <div class="faq__list">
-                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span class="faq__q-text">Will AI agent development make things up?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>It can, which is why we design against it. Agents we build for AI agent development answer from your approved sources, say when they do not know, and hand the conversation to a person instead of guessing.</p></div></div>
-                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q2" aria-expanded="true" aria-controls="faq-a2"><span class="faq__q-text">Which AI models do you use for AI agent development?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>The task decides: cost, speed, language and privacy needs. For AI agent development we keep the model swappable, so you are not tied to one provider as prices and quality change.</p></div></div>
-                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q3" aria-expanded="true" aria-controls="faq-a3"><span class="faq__q-text">Can AI agent development connect to our booking system or CRM?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>If the system has an API, yes. AI agent development can create bookings, update records or open tickets, with each action limited to the permissions the job needs.</p></div></div>
-                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q4" aria-expanded="true" aria-controls="faq-a4"><span class="faq__q-text">Who can see the conversations?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>You can. Transcripts from AI agent development are stored in your own accounts, and what is kept, for how long and who reads it is agreed before launch.</p></div></div>
+                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span class="faq__q-text">When should we use a deterministic workflow instead of an AI agent?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>If inputs follow predictable fields and rules, use deterministic automation (n8n, Make.com, or code): it is faster, cheaper, and repeatable. Use an AI agent only where unstructured text needs classification or synthesis.</p></div></div>
+                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q2" aria-expanded="true" aria-controls="faq-a2"><span class="faq__q-text">How do you prevent infinite loops or runaway API bills?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>Every agent enforces strict step caps, per-request timeouts, schema checks, and token budgets outside the model prompt.</p></div></div>
+                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q3" aria-expanded="true" aria-controls="faq-a3"><span class="faq__q-text">Can we swap LLM providers later?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>Yes. Tool definitions and state logic sit in standard TypeScript, Python, or n8n layers so model providers can be changed without rebuilding workflows.</p></div></div>
             </div>
         </section>
 

@@ -1,6 +1,6 @@
 ---
 title: "Next.js Patching Is Now a Maintenance Job"
-seoTitle: "Next.js Patching: A Practical Maintenance Workflow"
+seoTitle: "Next.js Patching Maintenance Workflow"
 slug: "nextjs-patching-maintenance-workflow"
 primaryKeyword: "Next.js patching"
 seoKeywords: "Next.js patching, dependency upgrades, npm security advisories, React update policy, Next.js maintenance, JavaScript dependency management"

@@ -117,7 +117,7 @@ function auditArticle(articleData) {
   if (h3Matches.length < 2) {
     warnings.push(`Low H3 sub-heading density: found ${h3Matches.length} sub-sections.`);
   }
-  const bodyLines = content.replace(/```[\s\S]*?```/g, '\n').split(/\r?\n/);
+  const bodyLines = content.replace(/```[\s\S]*?```/g, '\n[code-block]\n').split(/\r?\n/);
   let hasOpenH3 = false;
   let openHeading = null;
   let openLevel = 0;

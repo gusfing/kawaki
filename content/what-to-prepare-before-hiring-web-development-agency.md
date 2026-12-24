@@ -5,7 +5,7 @@ excerpt: "A practical pre-hire preparation guide for founders and businesses. Le
 featuredImage: "/assets/images/blog/what-to-prepare-before-hiring-web-development-agency-cover.jpg"
 tags: ["Web Development", "Guides", "Procurement", "Architecture"]
 seoKeywords: "what to prepare before hiring a web development agency, how to hire a web development agency, web development agency checklist, questions to ask web development agency, website development brief"
-seoDescription: "What to prepare before hiring a web development agency: A practical scoping guide for founders. Define scope, technical boundaries, budget models, and vetting criteria."
+seoDescription: "What to prepare before hiring a web development agency: define scope, technical boundaries, budget models, and vetting criteria before signing."
 status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-01"

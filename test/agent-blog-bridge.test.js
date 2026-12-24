@@ -293,7 +293,26 @@ async function runTests() {
     assert.ok(md.includes('updated: "2026-12-21T02:00:00.000Z"'));
   }
 
-  console.log('✓ All 11 agent-blog-bridge tests passed.');
+  // 12. Scheduled posts require full length, validate YYYY-MM-DD, and omit date until publication
+  {
+    const shortScheduled = validatePostPayload(validDraftPayload({ status: 'scheduled', scheduledFor: '2026-12-26' }));
+    assert.equal(shortScheduled.ok, false);
+    assert.ok(shortScheduled.errors.some(e => e.includes('1,500 words')));
+
+    const badDate = validatePostPayload(longPublishedPayload({ status: 'scheduled', scheduledFor: '12-26-2026' }));
+    assert.equal(badDate.ok, false);
+    assert.ok(badDate.errors.some(e => e.includes('YYYY-MM-DD')));
+
+    const goodScheduled = validatePostPayload(longPublishedPayload({ status: 'scheduled', scheduledFor: '2026-12-26' }));
+    assert.equal(goodScheduled.ok, true);
+    const md = buildMarkdownDocument({ ...goodScheduled.post, agentId: 'openclaw' }, '2026-12-23T20:00:00.000Z');
+    assert.ok(md.includes('status: "scheduled"'));
+    assert.ok(md.includes('scheduledFor: "2026-12-26"'));
+    assert.ok(md.includes('scheduledBy: "openclaw"'));
+    assert.equal(/^date:/m.test(md), false);
+  }
+
+  console.log('✓ All 12 agent-blog-bridge tests passed.');
 }
 
 runTests().catch(err => {

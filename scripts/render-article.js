@@ -1,13 +1,19 @@
 const { marked } = require('marked');
 const sanitizeHtmlLib = require('sanitize-html');
 
-// Deterministic UTC date formatter
+// Deterministic Asia/Kolkata date formatter (matches New Delhi studio calendar dates)
 function formatDate(isoStr) {
   if (!isoStr) return '25 Feb 2026';
   const d = new Date(isoStr);
   if (isNaN(d.getTime())) return '25 Feb 2026';
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return `${d.getUTCDate()} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kolkata',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  }).formatToParts(d);
+  const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+  return `${map.day} ${map.month} ${map.year}`;
 }
 
 // Hardened AST-based Allowlist HTML Sanitizer

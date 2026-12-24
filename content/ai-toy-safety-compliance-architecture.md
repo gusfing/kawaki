@@ -1,5 +1,6 @@
 ---
 title: "AI Toy Safety: Guardrails, Privacy and Architecture"
+seoTitle: "AI Toy Safety: Guardrails & Privacy"
 slug: "ai-toy-safety-compliance-architecture"
 primaryKeyword: "ai agent development services"
 excerpt: "An architectural guide to conversational AI safety: exploring sandbox boundaries, parent controls, and privacy compliance after New York's AI toy ban."

@@ -88,7 +88,7 @@ async function publishToGoogleBusinessProfile(article, canonicalUrl) {
     const summary = formatGbpSummary(article);
     
     // Resolve absolute image URL
-    let photoUrl = article.featuredImage || '/assets/images/about_hero_bg.jpg';
+    let photoUrl = article.featuredImage || `/assets/images/blog/${article.slug}-cover.jpg`;
     if (!photoUrl.startsWith('http')) {
       photoUrl = `${SITE_ORIGIN}${photoUrl.startsWith('/') ? photoUrl : '/' + photoUrl}`;
     }

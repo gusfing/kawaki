@@ -1,5 +1,6 @@
 ---
 title: "Google Project Mariner: Autonomous web agents and MCP architecture"
+seoTitle: "Google Project Mariner & Web Agents"
 slug: "google-project-mariner-autonomous-agents"
 primaryKeyword: "autonomous web agents"
 excerpt: "A technical analysis of Google Project Mariner, examining Model Context Protocol architecture, browser automation safety, and sandboxed permissions."
@@ -146,7 +147,10 @@ Clients communicate directly with developers rather than non-technical project m
 Headless and static web applications require minimal routine maintenance because they lack fragile runtime plugin dependencies. Standard maintenance involves periodic package updates, SSL renewal verification, and updating content through regular Git milestones.
 
 ### Can custom web applications integrate with existing CRM and ERP tools?
-Yes. We build custom API connectors and webhook listeners that synchronize data directly with platforms like HubSpot, Salesforce, or internal databases without requiring fragile third-party plugin stacks.
+Yes. We build custom REST API connectors and webhook listeners that synchronize data directly with your existing CRM, helpdesk, or internal databases without requiring fragile third-party plugin stacks.
+
+### How should teams evaluate browser agents before enabling write actions?
+Start in shadow or approval-only mode using a fixed test suite of real tasks, measuring completion accuracy, false-positive actions, timeout recovery, and human escalation rates. Log every DOM selector failure, retry count, and session termination reason against known edge cases. Requiring explicit user sign-off on outbound messages, payments, and account changes prevents unattended prompt errors from turning into customer-facing or compliance incidents.
 
 ---
 

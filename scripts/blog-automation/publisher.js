@@ -108,19 +108,34 @@ function updateDatabases(article) {
   return updatedCount;
 }
 
-function updateQueueStatus(slug) {
+function updateQueueStatus(slug, publishedAtIso = new Date().toISOString()) {
   if (!fs.existsSync(queueFile)) return;
   try {
-    const queue = JSON.parse(fs.readFileSync(queueFile, 'utf8'));
-    const item = queue.find(q => q.slug === slug);
-    if (item) {
-      item.status = 'published';
-      item.publishedAt = new Date().toISOString();
-      fs.writeFileSync(queueFile, JSON.stringify(queue, null, 2), 'utf8');
-      console.log(`   ✓ Marked queue item "${slug}" as published in content-queue.json`);
+    const raw = JSON.parse(fs.readFileSync(queueFile, 'utf8'));
+    if (Array.isArray(raw)) {
+      const item = raw.find(q => q.slug === slug);
+      if (item) {
+        item.status = 'published';
+        item.publishedAt = publishedAtIso;
+        fs.writeFileSync(queueFile, JSON.stringify(raw, null, 2) + '\n', 'utf8');
+        console.log(`   ✓ Marked queue item "${slug}" as published.`);
+      }
+      return;
+    }
+    const items = Array.isArray(raw.items) ? raw.items : [];
+    const idx = items.findIndex(q => q && q.slug === slug);
+    if (idx !== -1) {
+      items[idx].status = 'published';
+      items[idx].publishedAt = publishedAtIso;
+    }
+    raw.items = items;
+    raw.updatedAt = publishedAtIso;
+    fs.writeFileSync(queueFile, JSON.stringify(raw, null, 2) + '\n', 'utf8');
+    if (idx !== -1) {
+      console.log(`   ✓ Marked scheduled item "${slug}" as published in blog-schedule.json.`);
     }
   } catch (e) {
-    console.warn('   ⚠️ Could not update queueFile:', e.message);
+    console.warn('   ⚠️ Could not update schedule file:', e.message);
   }
 }
 
@@ -197,7 +212,7 @@ async function publishMarkdownFile(filePath, options = {}) {
     title: metadata.title || 'Untitled Post',
     excerpt: metadata.excerpt || '',
     author: metadata.author || 'Kunal Sharma',
-    featuredImage: metadata.featuredImage || metadata.featured_image || '/assets/images/about_hero_bg.jpg',
+    featuredImage: metadata.featuredImage || metadata.featured_image || `/assets/images/blog/${slug}-cover.jpg`,
     tags: metadata.tags || ['Web Development'],
     seoKeywords: metadata.seoKeywords || metadata.seo_keywords || '',
     seoDescription: metadata.seoDescription || metadata.seo_description || '',

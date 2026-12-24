@@ -1,5 +1,6 @@
 ---
 title: "Hardware AI agents: Safety boundaries and architectural isolation"
+seoTitle: "Hardware AI Agents: Safety & Isolation"
 slug: "hardware-ai-agents-safety-and-architecture"
 primaryKeyword: "hardware ai agents"
 excerpt: "An architectural review of hardware AI agents, exploring physical device sandboxing, edge privacy boundaries, and deterministic safety filters."
@@ -112,7 +113,7 @@ Here is how typical project budgets break down at Kawaki Studios:
 | :--- | :--- | :--- | :--- |
 | **Boutique Marketing Site** | ₹1,50,000 to ₹3,00,000 ($2,500 to $4,500 USD) | 4 to 8 weeks | Custom static architecture, responsive styling, contact forms, Schema markup |
 | **High Intent Business Platform** | ₹3,00,000 to ₹5,00,000 ($4,500 to $8,000 USD) | 4 to 8 weeks | Multi-page service funnels, automated sitemaps, rapid indexing hooks, analytics |
-| **Full Stack Web Application** | ₹5,00,000+ ($8,00,000 to $10,000+ USD) | Milestone-based | User authentication, SQLite or PostgreSQL backend, REST APIs, custom workflows |
+| **Full Stack Web Application** | ₹5,00,000+ ($10,000+ USD) | Milestone-based | User authentication, SQLite or PostgreSQL backend, REST APIs, custom workflows |
 
 You can explore our transparent pricing model in detail on our [Pricing Guide](/pricing).
 
@@ -144,6 +145,9 @@ Headless and static web applications require minimal routine maintenance because
 
 ### How do edge gateways improve privacy for hardware devices?
 Edge gateways terminate device connections close to the user, stripping IP addresses, hardware identifiers, and ambient background noise before forwarding sanitized requests to central model providers.
+
+### What telemetry should hardware AI backends keep?
+Store structured audit events, filter trigger counts, latency metrics, and error codes rather than raw user audio or sensitive transcripts, enforcing explicit retention windows and parental or administrator deletion controls across both device storage and backend databases.
 
 ---
 

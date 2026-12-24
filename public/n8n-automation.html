@@ -81,34 +81,26 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Which tools do you use for n8n automation?",
+              "name": "Can you migrate our existing Zapier workflows to n8n?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Mostly n8n and Make.com, connected to your existing tools through REST and webhook APIs. For n8n automation, the choice depends on where your data lives, how many runs a month you expect and who will maintain the workflows."
+                "text": "Yes. We audit active Zaps, eliminate redundant steps, rebuild them cleanly as modular n8n workflows, and run both in parallel briefly to verify parity."
               }
             },
             {
               "@type": "Question",
-              "name": "Can n8n automation work with the tools we already use?",
+              "name": "Should we run n8n Cloud or self-host?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Usually, yes. If a tool has an API or sends webhooks, it can be part of n8n automation. Where a tool has neither, we look at exports, email parsing or a small custom connector before suggesting a change."
+                "text": "n8n Cloud is quickest to start with minimal ops; self-hosting makes sense when privacy rules, high run counts, or custom packages require your own server."
               }
             },
             {
               "@type": "Question",
-              "name": "What happens when a workflow fails?",
+              "name": "Who owns the workflows when the project ends?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every workflow we build for n8n automation logs its runs, retries the steps that can safely retry, and messages a named person when something needs attention."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How is n8n automation priced?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "By scope: the number of workflows, the systems they touch and the logic inside each. n8n automation work is scoped after a short process review and priced per milestone before it starts."
+                "text": "Everything runs inside your own n8n account and is exported cleanly as versioned JSON workflows with setup notes."
               }
             }
           ]
@@ -302,39 +294,39 @@
 
         <section class="sec wrap" id="overview" aria-labelledby="overview-title">
             <div class="sec-head grid">
-                <h2 class="h2" id="overview-title" data-reveal>What n8n automation covers</h2>
+                <h2 class="h2" id="overview-title" data-reveal>Self-hosted and cloud n8n workflow engineering</h2>
             </div>
-            <div class="grid"><p class="lead">n8n automation at Kawaki Studios means mapping the work your team repeats by hand, then moving it into workflows that run on their own: triggers, checks, hand-offs and alerts. We build them in n8n or Make.com, connect them to your tools through REST and webhook APIs, and document each one so your team can change it later.</p></div>
+            <div class="grid"><p class="lead">Teams move to n8n when Zapier or brittle manual spreadsheets get too expensive or restrictive. We design maintainable n8n workflows with custom JavaScript/HTTP nodes, signature-verified webhooks, error-trigger alerts, and clean documentation inside your own n8n instance.</p></div>
             <ol class="cards cards--3">
-                <li class="card"><span class="card__n">01</span><h3 class="card__title">Mapped before it is built</h3><p class="card__body">Every step, owner and failure case written down before the first node.</p></li>
-                <li class="card"><span class="card__n">02</span><h3 class="card__title">Owned by your team</h3><p class="card__body">Workflows run in your own accounts, with a written guide to each one.</p></li>
-                <li class="card"><span class="card__n">03</span><h3 class="card__title">Checked, not trusted</h3><p class="card__body">Inputs validated, webhooks verified, failures logged and sent to a person.</p></li>
+                <li class="card"><span class="card__n">01</span><h3 class="card__title">Lower cost at scale</h3><p class="card__body">Complex branching and loops without paying per-step markups on high-volume runs.</p></li>
+                <li class="card"><span class="card__n">02</span><h3 class="card__title">Custom HTTP and code nodes</h3><p class="card__body">Clean JavaScript transforms and authenticated REST calls when native nodes fall short.</p></li>
+                <li class="card"><span class="card__n">03</span><h3 class="card__title">Explicit error workflows</h3><p class="card__body">Dedicated error triggers notify a named operator with the failing payload and execution link.</p></li>
             </ol>
         </section>
 
         <section class="sec sec--line wrap" id="scope" aria-labelledby="scope-title">
             <div class="sec-head grid">
-                <h2 class="h2" id="scope-title" data-reveal>What n8n automation usually fixes</h2>
+                <h2 class="h2" id="scope-title" data-reveal>Why tangled n8n canvases fail silently</h2>
             </div>
-            <div class="grid"><p class="lead">Most teams come to us with the same symptoms: data typed twice, leads answered late, reports assembled by hand every Monday. n8n automation removes those steps, but only once the process is understood, so that is where every project starts.</p></div>
+            <div class="grid"><p class="lead">Quickly clicked-together n8n graphs often lack webhook validation, swallow API timeouts silently, or duplicate records when webhooks retry. We structure modular sub-workflows with idempotency checks and readable naming.</p></div>
             <ol class="cards cards--2">
-                <li class="card"><span class="card__n">01</span><h3 class="card__title">Lead and enquiry routing</h3><p class="card__body">Form, chat and WhatsApp enquiries scored, assigned and answered quickly.</p></li>
-                <li class="card"><span class="card__n">02</span><h3 class="card__title">CRM and sheet sync</h3><p class="card__body">Records kept identical across your CRM, sheets and internal tools.</p></li>
-                <li class="card"><span class="card__n">03</span><h3 class="card__title">Scheduled reports</h3><p class="card__body">Numbers pulled from each system and sent to the right people.</p></li>
-                <li class="card"><span class="card__n">04</span><h3 class="card__title">AI steps where they help</h3><p class="card__body">Classification, summaries and drafts by a language model, approved by a person.</p></li>
+                <li class="card"><span class="card__n">01</span><h3 class="card__title">Modular n8n workflows</h3><p class="card__body">Clean sub-workflows for lead routing, invoicing, reporting, and AI classification.</p></li>
+                <li class="card"><span class="card__n">02</span><h3 class="card__title">Webhook security and retries</h3><p class="card__body">HMAC/header checks, deduplication keys, and safe retry backoff.</p></li>
+                <li class="card"><span class="card__n">03</span><h3 class="card__title">Error-handling workflow</h3><p class="card__body">Central alert channel catching execution failures with clear context.</p></li>
+                <li class="card"><span class="card__n">04</span><h3 class="card__title">Self-hosted or Cloud setup</h3><p class="card__body">Configured in your own n8n workspace with exported JSON backups in Git.</p></li>
             </ol>
         </section>
 
         <section class="process wrap" id="process" aria-labelledby="process-title" style="margin-top: var(--space-sec);">
             <div class="sec-head grid">
-                <h2 class="h2" id="process-title" data-reveal>How we build n8n automation</h2>
-                <div class="sec-head__aside"><p>Four stages, with a working version of n8n automation running on your real data before anything is switched on for good.</p></div>
+                <h2 class="h2" id="process-title" data-reveal>How our n8n builds ship</h2>
+                <div class="sec-head__aside"><p>Four stages delivering documented workflows you can inspect, back up in Git, and modify safely.</p></div>
             </div>
             <ol class="steps steps--4" data-steps>
-                <li class="step"><span class="step__n">01</span><h3>Process map</h3><p>The current process, its owners and its failure points, written down.</p></li>
-                <li class="step"><span class="step__n">02</span><h3>Prototype</h3><p>One workflow built end to end and tested on real records.</p></li>
-                <li class="step"><span class="step__n">03</span><h3>Rollout</h3><p>Remaining workflows added one at a time, each alerting on failure.</p></li>
-                <li class="step"><span class="step__n">04</span><h3>Handoff</h3><p>Documentation and a walkthrough, so your team can change workflows safely.</p></li>
+                <li class="step"><span class="step__n">01</span><h3>Process audit</h3><p>Map triggers, data volume, API auth, and edge cases before opening n8n.</p></li>
+                <li class="step"><span class="step__n">02</span><h3>Prototype workflow</h3><p>Build and test the core workflow on real sample payloads.</p></li>
+                <li class="step"><span class="step__n">03</span><h3>Hardening and alerts</h3><p>Add error workflows, rate-limit pauses, and webhook verification.</p></li>
+                <li class="step"><span class="step__n">04</span><h3>Documentation and walkthrough</h3><p>Export workflow JSONs, document credentials, and train your team.</p></li>
                 <li class="steps__path" aria-hidden="true" role="presentation"></li>
             </ol>
         </section>
@@ -363,10 +355,9 @@
                 </div>
             </div>
             <div class="faq__list">
-                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span class="faq__q-text">Which tools do you use for n8n automation?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>Mostly n8n and Make.com, connected to your existing tools through REST and webhook APIs. For n8n automation, the choice depends on where your data lives, how many runs a month you expect and who will maintain the workflows.</p></div></div>
-                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q2" aria-expanded="true" aria-controls="faq-a2"><span class="faq__q-text">Can n8n automation work with the tools we already use?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>Usually, yes. If a tool has an API or sends webhooks, it can be part of n8n automation. Where a tool has neither, we look at exports, email parsing or a small custom connector before suggesting a change.</p></div></div>
-                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q3" aria-expanded="true" aria-controls="faq-a3"><span class="faq__q-text">What happens when a workflow fails?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>Every workflow we build for n8n automation logs its runs, retries the steps that can safely retry, and messages a named person when something needs attention.</p></div></div>
-                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q4" aria-expanded="true" aria-controls="faq-a4"><span class="faq__q-text">How is n8n automation priced?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>By scope: the number of workflows, the systems they touch and the logic inside each. n8n automation work is scoped after a short process review and priced per milestone before it starts.</p></div></div>
+                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span class="faq__q-text">Can you migrate our existing Zapier workflows to n8n?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>Yes. We audit active Zaps, eliminate redundant steps, rebuild them cleanly as modular n8n workflows, and run both in parallel briefly to verify parity.</p></div></div>
+                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q2" aria-expanded="true" aria-controls="faq-a2"><span class="faq__q-text">Should we run n8n Cloud or self-host?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>n8n Cloud is quickest to start with minimal ops; self-hosting makes sense when privacy rules, high run counts, or custom packages require your own server.</p></div></div>
+                <div class="faq__item"><h3 class="faq__q"><button type="button" id="faq-q3" aria-expanded="true" aria-controls="faq-a3"><span class="faq__q-text">Who owns the workflows when the project ends?</span><span class="faq__icon" aria-hidden="true"></span></button></h3><div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>Everything runs inside your own n8n account and is exported cleanly as versioned JSON workflows with setup notes.</p></div></div>
             </div>
         </section>
 

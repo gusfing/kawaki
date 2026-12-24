@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content="Kawaki Blog Engine" />
-    <title>Google Project Mariner &amp; Autonomous Agents Analysis | Kawaki Studios</title>
+    <title>Google Project Mariner &amp; Web Agents | Kawaki Studios</title>
     <meta name="description" content="Examine Google Project Mariner and autonomous web agents. Architectural review of Model Context Protocol, permission sandboxing, and edge workflows." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://kawaki.co.in/blog/google-project-mariner-autonomous-agents" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://kawaki.co.in/blog/google-project-mariner-autonomous-agents" />
-    <meta property="og:title" content="Google Project Mariner &amp; Autonomous Agents Analysis | Kawaki Studios" />
+    <meta property="og:title" content="Google Project Mariner &amp; Web Agents | Kawaki Studios" />
     <meta property="og:description" content="Examine Google Project Mariner and autonomous web agents. Architectural review of Model Context Protocol, permission sandboxing, and edge workflows." />
     <meta property="og:site_name" content="Kawaki Studios" />
     <meta property="og:locale" content="en_IN" />
@@ -19,7 +19,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@kawakistudios" />
-    <meta name="twitter:title" content="Google Project Mariner &amp; Autonomous Agents Analysis | Kawaki Studios" />
+    <meta name="twitter:title" content="Google Project Mariner &amp; Web Agents | Kawaki Studios" />
     <meta name="twitter:description" content="Examine Google Project Mariner and autonomous web agents. Architectural review of Model Context Protocol, permission sandboxing, and edge workflows." />
     <meta name="twitter:image" content="https://kawaki.co.in/assets/images/blog/google-project-mariner-autonomous-agents-cover.jpg" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -95,7 +95,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Google Project Mariner & Autonomous Agents Analysis",
+              "name": "Google Project Mariner & Web Agents",
               "item": "https://kawaki.co.in/blog/google-project-mariner-autonomous-agents"
             }
           ]
@@ -141,7 +141,15 @@
               "name": "Can custom web applications integrate with existing CRM and ERP tools?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. We build custom API connectors and webhook listeners that synchronize data directly with platforms like HubSpot, Salesforce, or internal databases without requiring fragile third-party plugin stacks. ---"
+                "text": "Yes. We build custom REST API connectors and webhook listeners that synchronize data directly with your existing CRM, helpdesk, or internal databases without requiring fragile third-party plugin stacks."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How should teams evaluate browser agents before enabling write actions?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Start in shadow or approval-only mode using a fixed test suite of real tasks, measuring completion accuracy, false-positive actions, timeout recovery, and human escalation rates. Log every DOM selector failure, retry count, and session termination reason against known edge cases. Requiring explicit user sign-off on outbound messages, payments, and account changes prevents unattended prompt errors from turning into customer-facing or compliance incidents. ---"
               }
             }
           ]
@@ -302,8 +310,8 @@
     <main id="main" tabindex="-1">
         <article class="art" aria-labelledby="page-title">
             <header class="art__head wrap">
-                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Google Project Mariner &amp; Autonomous Agents Analysis</span></li></ol>
-                <p class="art__meta"><span class="art__cat">AI Agents</span><span>8 min read</span><span>Published <time datetime="2026-11-26">26 Nov 2026</time></span><span>Edited <time datetime="2026-12-18">18 Dec 2026</time></span></p>
+                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Google Project Mariner &amp; Web Agents</span></li></ol>
+                <p class="art__meta"><span class="art__cat">AI Agents</span><span>8 min read</span><span>Published <time datetime="2026-11-27">27 Nov 2026</time></span><span>Edited <time datetime="2026-12-18">18 Dec 2026</time></span></p>
                 <h1 class="art__title" id="page-title">Google Project Mariner: Autonomous web agents and MCP architecture</h1>
                 <p class="art__lede">Examine Google Project Mariner and autonomous web agents. Architectural review of Model Context Protocol, permission sandboxing, and edge workflows.</p>
                 <p class="art__by">By <a href="/about">Kunal Sharma</a></p>
@@ -314,7 +322,7 @@
             <div class="art__layout wrap grid">
                 <aside class="art__aside" aria-label="On this page">
                     <p class="art__label">On this page</p>
-                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-1-industry-context-autonomous-browser-agents-and-the-model-context-protocol">1. Industry context: Autonomous browser agents and the Model Context Protocol</a></li><li class="art__toc-l2"><a href="#h-2-core-architectural-principles-for-sandboxed-agent-systems">2. Core architectural principles for sandboxed agent systems</a></li><li class="art__toc-l3"><a href="#h-principle-of-least-privilege-for-agent-toolsets">Principle of least privilege for agent toolsets</a></li><li class="art__toc-l3"><a href="#h-type-safety-and-static-schema-validation">Type safety and static schema validation</a></li><li class="art__toc-l3"><a href="#h-decoupled-client-interfaces-and-edge-processing">Decoupled client interfaces and edge processing</a></li><li class="art__toc-l3"><a href="#h-milestone-based-delivery">Milestone based delivery</a></li><li class="art__toc-l2"><a href="#h-3-comparing-build-approaches-custom-mcp-architecture-vs-closed-platforms">3. Comparing build approaches: Custom MCP architecture vs closed platforms</a></li><li class="art__toc-l2"><a href="#h-4-technical-implementation-steps-deploying-secure-agent-workflows">4. Technical implementation steps: Deploying secure agent workflows</a></li><li class="art__toc-l3"><a href="#h-stage-1-tool-specification-and-schema-definition">Stage 1: Tool specification and schema definition</a></li><li class="art__toc-l3"><a href="#h-stage-2-sandboxed-execution-environments-and-proxy-routing">Stage 2: Sandboxed execution environments and proxy routing</a></li><li class="art__toc-l3"><a href="#h-stage-3-human-in-the-loop-confirmation-gates">Stage 3: Human in the loop confirmation gates</a></li><li class="art__toc-l3"><a href="#h-stage-4-production-observability-and-cost-management">Stage 4: Production observability and cost management</a></li><li class="art__toc-l2"><a href="#h-5-real-costs-and-timelines-for-custom-implementations">5. Real costs and timelines for custom implementations</a></li><li class="art__toc-l2"><a href="#h-6-avoiding-common-engineering-traps">6. Avoiding common engineering traps</a></li><li class="art__toc-l2"><a href="#h-7-frequently-asked-questions">7. Frequently asked questions</a></li><li class="art__toc-l3"><a href="#h-what-is-the-model-context-protocol-mcp">What is the Model Context Protocol (MCP)?</a></li><li class="art__toc-l3"><a href="#h-why-do-platforms-restrict-autonomous-email-sending">Why do platforms restrict autonomous email sending?</a></li><li class="art__toc-l3"><a href="#h-how-does-kawaki-studios-handle-project-communication-and-updates">How does Kawaki Studios handle project communication and updates?</a></li><li class="art__toc-l3"><a href="#h-what-maintenance-is-required-once-a-custom-web-application-is-deployed">What maintenance is required once a custom web application is deployed?</a></li><li class="art__toc-l3"><a href="#h-can-custom-web-applications-integrate-with-existing-crm-and-erp-tools">Can custom web applications integrate with existing CRM and ERP tools?</a></li><li class="art__toc-l2"><a href="#h-conclusion">Conclusion</a></li></ol>
+                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-1-industry-context-autonomous-browser-agents-and-the-model-context-protocol">1. Industry context: Autonomous browser agents and the Model Context Protocol</a></li><li class="art__toc-l2"><a href="#h-2-core-architectural-principles-for-sandboxed-agent-systems">2. Core architectural principles for sandboxed agent systems</a></li><li class="art__toc-l3"><a href="#h-principle-of-least-privilege-for-agent-toolsets">Principle of least privilege for agent toolsets</a></li><li class="art__toc-l3"><a href="#h-type-safety-and-static-schema-validation">Type safety and static schema validation</a></li><li class="art__toc-l3"><a href="#h-decoupled-client-interfaces-and-edge-processing">Decoupled client interfaces and edge processing</a></li><li class="art__toc-l3"><a href="#h-milestone-based-delivery">Milestone based delivery</a></li><li class="art__toc-l2"><a href="#h-3-comparing-build-approaches-custom-mcp-architecture-vs-closed-platforms">3. Comparing build approaches: Custom MCP architecture vs closed platforms</a></li><li class="art__toc-l2"><a href="#h-4-technical-implementation-steps-deploying-secure-agent-workflows">4. Technical implementation steps: Deploying secure agent workflows</a></li><li class="art__toc-l3"><a href="#h-stage-1-tool-specification-and-schema-definition">Stage 1: Tool specification and schema definition</a></li><li class="art__toc-l3"><a href="#h-stage-2-sandboxed-execution-environments-and-proxy-routing">Stage 2: Sandboxed execution environments and proxy routing</a></li><li class="art__toc-l3"><a href="#h-stage-3-human-in-the-loop-confirmation-gates">Stage 3: Human in the loop confirmation gates</a></li><li class="art__toc-l3"><a href="#h-stage-4-production-observability-and-cost-management">Stage 4: Production observability and cost management</a></li><li class="art__toc-l2"><a href="#h-5-real-costs-and-timelines-for-custom-implementations">5. Real costs and timelines for custom implementations</a></li><li class="art__toc-l2"><a href="#h-6-avoiding-common-engineering-traps">6. Avoiding common engineering traps</a></li><li class="art__toc-l2"><a href="#h-7-frequently-asked-questions">7. Frequently asked questions</a></li><li class="art__toc-l3"><a href="#h-what-is-the-model-context-protocol-mcp">What is the Model Context Protocol (MCP)?</a></li><li class="art__toc-l3"><a href="#h-why-do-platforms-restrict-autonomous-email-sending">Why do platforms restrict autonomous email sending?</a></li><li class="art__toc-l3"><a href="#h-how-does-kawaki-studios-handle-project-communication-and-updates">How does Kawaki Studios handle project communication and updates?</a></li><li class="art__toc-l3"><a href="#h-what-maintenance-is-required-once-a-custom-web-application-is-deployed">What maintenance is required once a custom web application is deployed?</a></li><li class="art__toc-l3"><a href="#h-can-custom-web-applications-integrate-with-existing-crm-and-erp-tools">Can custom web applications integrate with existing CRM and ERP tools?</a></li><li class="art__toc-l3"><a href="#h-how-should-teams-evaluate-browser-agents-before-enabling-write-actions">How should teams evaluate browser agents before enabling write actions?</a></li><li class="art__toc-l2"><a href="#h-conclusion">Conclusion</a></li></ol>
                     <p class="art__label">Share</p>
                     <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Google%20Project%20Mariner%3A%20Autonomous%20web%20agents%20and%20MCP%20architecture&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fgoogle-project-mariner-autonomous-agents" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fgoogle-project-mariner-autonomous-agents" target="_blank" rel="noopener">Share on LinkedIn</a></p>
                 </aside>
@@ -461,7 +469,9 @@ export interface McpToolDefinition {
 <h3 id="h-what-maintenance-is-required-once-a-custom-web-application-is-deployed">What maintenance is required once a custom web application is deployed?</h3>
 <p>Headless and static web applications require minimal routine maintenance because they lack fragile runtime plugin dependencies. Standard maintenance involves periodic package updates, SSL renewal verification, and updating content through regular Git milestones.</p>
 <h3 id="h-can-custom-web-applications-integrate-with-existing-crm-and-erp-tools">Can custom web applications integrate with existing CRM and ERP tools?</h3>
-<p>Yes. We build custom API connectors and webhook listeners that synchronize data directly with platforms like HubSpot, Salesforce, or internal databases without requiring fragile third-party plugin stacks.</p>
+<p>Yes. We build custom REST API connectors and webhook listeners that synchronize data directly with your existing CRM, helpdesk, or internal databases without requiring fragile third-party plugin stacks.</p>
+<h3 id="h-how-should-teams-evaluate-browser-agents-before-enabling-write-actions">How should teams evaluate browser agents before enabling write actions?</h3>
+<p>Start in shadow or approval-only mode using a fixed test suite of real tasks, measuring completion accuracy, false-positive actions, timeout recovery, and human escalation rates. Log every DOM selector failure, retry count, and session termination reason against known edge cases. Requiring explicit user sign-off on outbound messages, payments, and account changes prevents unattended prompt errors from turning into customer-facing or compliance incidents.</p>
 <hr />
 <h2 id="h-conclusion">Conclusion</h2>
 <p>Deploying effective autonomous web agents requires balancing model flexibility with strict architectural boundaries. By implementing the Model Context Protocol, enforcing read-only permissions, and requiring human verification for sensitive actions, engineering teams harness automation without compromising system stability.</p>
@@ -480,24 +490,24 @@ export interface McpToolDefinition {
             </div>
             <ul class="bcards">
                 <li class="bcard">
+                    <a class="bcard__link" href="/blog/custom-software-development-company-what-to-ask">
+                        <span class="bimg"><img src="/assets/images/blog/custom-software-development-company-what-to-ask-cover.webp" srcset="/assets/images/blog/custom-software-development-company-what-to-ask-cover-720.webp 720w, /assets/images/blog/custom-software-development-company-what-to-ask-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Custom Software</span><span>9 min read</span><span>Published <time datetime="2026-12-24">24 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">Custom Software Development Company: What to Ask</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/whatsapp-automation-for-business-what-you-can-automate">
+                        <span class="bimg"><img src="/assets/images/blog/whatsapp-automation-for-business-what-you-can-automate-cover.webp" srcset="/assets/images/blog/whatsapp-automation-for-business-what-you-can-automate-cover-720.webp 720w, /assets/images/blog/whatsapp-automation-for-business-what-you-can-automate-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>WhatsApp Automation</span><span>18 min read</span><span>Published <time datetime="2026-12-24">24 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">WhatsApp Automation: 12 Business Workflows & Limits</h3>
+                    </a>
+                </li>
+                <li class="bcard">
                     <a class="bcard__link" href="/blog/nextjs-patching-maintenance-workflow">
                         <span class="bimg"><img src="/assets/images/blog/nextjs-patching-maintenance-workflow-cover.webp" srcset="/assets/images/blog/nextjs-patching-maintenance-workflow-cover-720.webp 720w, /assets/images/blog/nextjs-patching-maintenance-workflow-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
                         <span class="bcard__meta"><span>Next.js</span><span>11 min read</span><span>Published <time datetime="2026-12-07">7 Dec 2026</time></span><span>Edited <time datetime="2026-12-19">19 Dec 2026</time></span></span>
                         <h3 class="bcard__title">Next.js Patching Is Now a Maintenance Job</h3>
-                    </a>
-                </li>
-                <li class="bcard">
-                    <a class="bcard__link" href="/blog/low-cost-saas-stack-lessons">
-                        <span class="bimg"><img src="/assets/images/blog/low-cost-saas-stack-lessons-cover.webp" srcset="/assets/images/blog/low-cost-saas-stack-lessons-cover-720.webp 720w, /assets/images/blog/low-cost-saas-stack-lessons-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
-                        <span class="bcard__meta"><span>SaaS MVP</span><span>10 min read</span><span>Published <time datetime="2026-12-04">4 Dec 2026</time></span></span>
-                        <h3 class="bcard__title">Low-Cost SaaS Stack: Lessons From a $17k Reddit Post</h3>
-                    </a>
-                </li>
-                <li class="bcard">
-                    <a class="bcard__link" href="/blog/website-redesign-checklist-keep-your-rankings">
-                        <span class="bimg"><img src="/assets/images/blog/website-redesign-checklist-keep-your-rankings-cover.webp" srcset="/assets/images/blog/website-redesign-checklist-keep-your-rankings-cover-720.webp 720w, /assets/images/blog/website-redesign-checklist-keep-your-rankings-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
-                        <span class="bcard__meta"><span>SEO</span><span>12 min read</span><span>Published <time datetime="2026-11-30">30 Nov 2026</time></span><span>Edited <time datetime="2026-12-02">2 Dec 2026</time></span></span>
-                        <h3 class="bcard__title">Website Redesign Checklist: Keep Your Rankings</h3>
                     </a>
                 </li>
             </ul>

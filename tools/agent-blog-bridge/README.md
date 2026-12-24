@@ -36,10 +36,11 @@ Authenticated bridge allowing your AI agents (ChatGPT Actions, Claude, OpenCode,
   ```bash
   node tools/agent-blog-bridge/cli.js check content/my-post.md
   node tools/agent-blog-bridge/cli.js post content/my-post.md --mode pr
+  node tools/agent-blog-bridge/cli.js post content/my-post.md --scheduled-for 2026-12-26
   ```
 - **Fetch OpenAPI 3.1 schema (for ChatGPT Actions / tool builders):**
   ```bash
   curl -H "Authorization: Bearer $AGENT_BLOG_SECRET" "https://kawaki.co.in/api/agent-blog?format=openapi"
   ```
 - **What happens after `POST /api/agent-blog` succeeds:**
-  The bridge commits `content/<slug>.md` to GitHub. When committed to `main` (or when a PR is merged), `.github/workflows/agent-blog-build.yml` generates any missing cover image (`scripts/make-blog-cover.js`), runs `npm run build` (full SEO + writing + sitemap gates), and pushes the built `public/` files so Vercel deploys automatically.
+  The bridge commits `content/<slug>.md` to GitHub. When committed to `main` (or when a PR is merged), `.github/workflows/agent-blog-build.yml` generates any missing cover image (`scripts/make-blog-cover.js`), runs `npm run build` (full SEO + writing + sitemap gates), and pushes the built `public/` files so Vercel deploys automatically. Posts submitted with `status: "scheduled"` and `scheduledFor: "YYYY-MM-DD"` remain hidden from `public/` until `.github/workflows/daily-blog-automation.yml` publishes them on their scheduled Asia/Kolkata date.

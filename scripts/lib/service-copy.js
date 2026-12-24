@@ -204,16 +204,19 @@ const COPY = {
   })
 };
 
+const { getOverride } = require('./service-overrides');
+
 /* Content fields in the shape renderPage expects. */
 function serviceCopy(entry) {
   const slug = entry.kawakiUrl.replace(/^\//, '');
   const N = display(entry.service);
   const n = lower(entry.service);
   const g = groupOf(slug);
-  const c = COPY[g](N, n, slug);
+  const ov = getOverride(slug);
+  const c = ov || COPY[g](N, n, slug);
   return {
     group: g,
-    section1Title: `What ${n} covers`,
+    section1Title: (ov && ov.section1Title) || `What ${n} covers`,
     overviewParagraph: c.overview,
     valueCards: c.cards,
     challengeTitle: c.challengeTitle,

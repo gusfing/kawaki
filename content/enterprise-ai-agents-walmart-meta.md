@@ -1,5 +1,6 @@
 ---
 title: "Enterprise AI agents: Walmart and Meta catalog integration"
+seoTitle: "Enterprise AI Agents: Walmart & Meta"
 slug: "enterprise-ai-agents-walmart-meta"
 primaryKeyword: "enterprise ai agents"
 excerpt: "A technical review of how retail enterprises connect dynamic inventory catalogs to conversational agents, examining low-latency caching and deterministic checkout."
@@ -147,7 +148,10 @@ Clients communicate directly with developers rather than non-technical project m
 Headless and static web applications require minimal routine maintenance because they lack fragile runtime plugin dependencies. Standard maintenance involves periodic package updates, SSL renewal verification, and updating content through regular Git milestones.
 
 ### How do conversational agents connect to existing inventory databases?
-Agents connect through authenticated REST or GraphQL APIs. Edge worker gateways translate user intents into typed API queries, format the returned JSON into conversational responses, and provide direct checkout URLs.
+Agents connect through authenticated REST and webhook APIs. Edge worker gateways translate user intents into typed API queries, validate product IDs and stock status against live records, format the returned JSON into conversational responses, and provide direct checkout URLs without letting the model invent availability or promotional pricing.
+
+### What telemetry should teams capture for retail agents?
+Log every tool call latency, schema validation failure, fallback-to-search rate, and broken product URL so engineers can isolate retrieval regressions early before seasonal traffic spikes hit production checkout flows.
 
 ### Can our marketing team update promotional rules without touching code?
 Yes. We set up structured Markdown or headless configuration files that allow non-technical team members to update promotional banners, seasonal product collections, and discount parameters without modifying underlying code.

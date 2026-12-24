@@ -75,7 +75,7 @@ Ask prospective agencies whether they write custom Liquid code from scratch or m
 
 For complex catalogs, international multi-currency operations, or high-performance requirements, traditional Liquid themes may reach architectural limits. A mature technical partner must possess verifiable experience with decoupled e-commerce:
 
-- **Shopify Storefront API Integration:** Headless storefronts decouple the frontend user interface from Shopify's backend commerce engine. The frontend is built using frameworks like Next.js or React, communicating with Shopify via GraphQL queries.
+- **Shopify Storefront API Integration:** Headless storefronts decouple the frontend user interface from Shopify's backend commerce engine. The frontend is built using frameworks like Next.js or React, communicating with Shopify via the Storefront API.
 - **Instantaneous Route Transitions:** Headless architectures allow pre-rendering catalog pages at the network edge, providing rapid page transitions and superior Core Web Vitals.
 - **Omnichannel Flexibility:** Managing product data in a single Shopify backend while publishing to multiple regional websites, native mobile applications, and physical POS terminals.
 
@@ -134,10 +134,10 @@ Pricing for Shopify development varies according to architectural scope, interac
 
 | Store Type | Scope & Deliverables | Typical Cost Range | Timeline |
 | :--- | :--- | :--- | :--- |
-| **Custom Liquid Store** | Custom OS 2.0 theme, 0 page builder bloat, payment gateway, SEO schema | ₹1,50,000 to ₹3,50,000 ($2,500 to $5,500 USD) | 4 to 6 weeks |
-| **Advanced E-Commerce** | Complex catalog filtering, custom bundle logic, ERP/CRM webhook integration | ₹3,50,000 to ₹5,00,000 ($5,500 to $10,000 USD) | 6 to 8 weeks |
-| **Headless Shopify Build** | Decoupled Next.js frontend, Storefront API, fast edge routing, edge caching | ₹5,00,000+ ($10,000+ USD) | 8 to 12 weeks |
-| **Monthly Maintenance** | Regular code reviews, speed optimization, backup audits, developer support | ₹25,000 to ₹75,000 / month | Ongoing retainer |
+| **Custom Liquid Store** | Custom OS 2.0 theme, 0 page builder bloat, payment gateway, SEO schema | ₹1,50,000 to ₹5,00,000 ($2,500 to $10,000 USD) | 4 to 8 weeks |
+| **Advanced E-Commerce** | Complex catalog filtering, custom bundle logic, ERP/CRM webhook integration | ₹1,50,000 to ₹5,00,000 ($2,500 to $10,000 USD) | 4 to 8 weeks |
+| **Headless Shopify Build** | Decoupled Next.js frontend, Storefront API, fast edge routing, edge caching | ₹5,00,000+ ($10,000+ USD) | Scoped in discovery |
+| **Monthly Maintenance** | Regular code reviews, speed optimization, backup audits, developer support | Quoted per project | Monthly retainer |
 
 At Kawaki Studios, our custom development builds typically range between ₹1,50,000 and ₹5,00,000 for Indian brands, or $2,500 to $10,000 USD for international founders. Every project runs on transparent milestone billing with agreed deliverables before work begins. Review our [Shopify development services](/services/shopify-development) and transparent [pricing](/pricing) model for complete details.
 
@@ -146,7 +146,7 @@ At Kawaki Studios, our custom development builds typically range between ₹1,50
 ## Frequently Asked Questions
 
 ### How much does it cost to hire a Shopify development agency?
-Hiring a qualified Shopify agency for a custom store build typically ranges from ₹1,50,000 to ₹5,00,000 in India, or $2,500 to $10,000 USD for international clients. Highly customized enterprise architectures and headless implementations generally start at ₹5,00,000 ($10,000 USD). Standard monthly maintenance retainers usually range from ₹25,000 to ₹75,000 per month.
+Hiring a qualified Shopify agency for a custom store build typically ranges from ₹1,50,000 to ₹5,00,000 in India, or $2,500 to $10,000 USD for international clients. Custom web application and headless implementations start at the top of that range or above, billed by milestone. Monthly maintenance and support retainers are scoped separately per project.
 
 ### How long does a custom Shopify store build take?
 A custom Shopify website built from discovery to launch typically takes 4 to 8 weeks. This timeframe encompasses technical discovery, wireframe and layout design, custom Liquid coding, inventory migration, payment integration, mobile QA testing, and DNS launch.

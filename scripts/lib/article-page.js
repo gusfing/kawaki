@@ -44,7 +44,16 @@ const SEO_TITLES = {
 };
 
 const readTime = a => Math.max(4, Math.ceil(String(a.content || '').split(/\s+/).filter(Boolean).length / 200));
-const iso = d => String(d || '2026-09-01T09:00:00.000Z').slice(0, 10);
+const iso = d => {
+  const dt = new Date(d || '2026-09-01T09:00:00.000Z');
+  if (Number.isNaN(dt.getTime())) return '2026-09-01';
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(dt);
+};
 const wasEdited = (published, modified) => Boolean(modified && iso(modified) > iso(published));
 const fs = require('fs');
 const path = require('path');

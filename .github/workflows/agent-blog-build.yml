@@ -46,7 +46,8 @@ jobs:
           for (const f of fs.readdirSync("content").filter(x => x.endsWith(".md"))) {
             const raw = fs.readFileSync(path.join("content", f), "utf8");
             const { metadata } = parseFrontmatter(raw);
-            if (String(metadata.status || "").trim().toLowerCase() !== "published") continue;
+            const status = String(metadata.status || "").trim().toLowerCase();
+            if (!["published", "scheduled"].includes(status)) continue;
             const slug = metadata.slug || f.replace(/\.md$/, "");
             const img = metadata.featuredImage || `/assets/images/blog/${slug}-cover.jpg`;
             if (img === `/assets/images/blog/${slug}-cover.jpg` && !fs.existsSync(path.join("public", img))) {
@@ -80,7 +81,7 @@ jobs:
           '
 
       - name: Run Full Build & SEO Quality Gates
-        run: npm run build
+        run: npm run build && node scripts/validate-llms.js
 
       - name: Commit Built Pages, Covers & Sitemaps
         run: |

@@ -5,7 +5,7 @@ const { marked } = require('marked');
 const sanitizeHtmlLib = require('sanitize-html');
 const { getDb, formatBlogRow, FALLBACK_BLOGS } = require('../lib/db-api-handler.js');
 const { generateLlms } = require('./generate-llms.js');
-const { generateArticleHtml } = require('./render-article.js');
+const { generateArticleHtml, formatDate } = require('./render-article.js');
 
 const PLACEHOLDER_RE = /\bblog-plan-fallback\b|\{\{(?:title|slug|keyword|topic|body|excerpt|primaryKeyword|date)\}\}|\[insert\s+[^\]]+\]|\blorem\s+ipsum\b|\bTODO:/i;
 
@@ -78,15 +78,6 @@ const sitemapFile = path.resolve(publicDir, 'sitemap.xml');
 // Ensure public/blog directory exists
 if (!fs.existsSync(blogDir)) {
   fs.mkdirSync(blogDir, { recursive: true });
-}
-
-// Deterministic UTC date formatter
-function formatDate(isoStr) {
-  if (!isoStr) return '25 Feb 2026';
-  const d = new Date(isoStr);
-  if (isNaN(d.getTime())) return '25 Feb 2026';
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return `${d.getUTCDate()} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
 let _gitContentDates = null;
@@ -222,7 +213,7 @@ function getPublishedArticles(options = {}) {
             excerpt: meta.excerpt || (existing ? existing.excerpt : ''),
             status: 'published',
             author: meta.author || (existing ? existing.author : 'Kunal Sharma'),
-            featuredImage: meta.featuredImage || meta.featured_image || (existing ? existing.featuredImage : '/assets/images/about_hero_bg.jpg'),
+            featuredImage: meta.featuredImage || meta.featured_image || (existing ? existing.featuredImage : `/assets/images/blog/${slug}-cover.jpg`),
             tags: tags,
             seoTitle: meta.seoTitle || meta.seo_title || (existing ? existing.seoTitle : undefined),
             takeaways: takeaways,

@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content="Kawaki Blog Engine" />
-    <title>Enterprise AI Agents: Walmart and Meta Case Study | Kawaki Studios</title>
+    <title>Enterprise AI Agents: Walmart &amp; Meta | Kawaki Studios</title>
     <meta name="description" content="Explore enterprise AI agents in retail. Architectural analysis of dynamic catalog synchronization, tool calling, and deterministic checkout flows." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://kawaki.co.in/blog/enterprise-ai-agents-walmart-meta" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://kawaki.co.in/blog/enterprise-ai-agents-walmart-meta" />
-    <meta property="og:title" content="Enterprise AI Agents: Walmart and Meta Case Study | Kawaki Studios" />
+    <meta property="og:title" content="Enterprise AI Agents: Walmart &amp; Meta | Kawaki Studios" />
     <meta property="og:description" content="Explore enterprise AI agents in retail. Architectural analysis of dynamic catalog synchronization, tool calling, and deterministic checkout flows." />
     <meta property="og:site_name" content="Kawaki Studios" />
     <meta property="og:locale" content="en_IN" />
@@ -19,7 +19,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@kawakistudios" />
-    <meta name="twitter:title" content="Enterprise AI Agents: Walmart and Meta Case Study | Kawaki Studios" />
+    <meta name="twitter:title" content="Enterprise AI Agents: Walmart &amp; Meta | Kawaki Studios" />
     <meta name="twitter:description" content="Explore enterprise AI agents in retail. Architectural analysis of dynamic catalog synchronization, tool calling, and deterministic checkout flows." />
     <meta name="twitter:image" content="https://kawaki.co.in/assets/images/blog/enterprise-ai-agents-walmart-meta-cover.jpg" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -95,7 +95,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Enterprise AI Agents: Walmart and Meta Case Study",
+              "name": "Enterprise AI Agents: Walmart & Meta",
               "item": "https://kawaki.co.in/blog/enterprise-ai-agents-walmart-meta"
             }
           ]
@@ -133,7 +133,15 @@
               "name": "How do conversational agents connect to existing inventory databases?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Agents connect through authenticated REST or GraphQL APIs. Edge worker gateways translate user intents into typed API queries, format the returned JSON into conversational responses, and provide direct checkout URLs."
+                "text": "Agents connect through authenticated REST and webhook APIs. Edge worker gateways translate user intents into typed API queries, validate product IDs and stock status against live records, format the returned JSON into conversational responses, and provide direct checkout URLs without letting the model invent availability or promotional pricing."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What telemetry should teams capture for retail agents?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Log every tool call latency, schema validation failure, fallback-to-search rate, and broken product URL so engineers can isolate retrieval regressions early before seasonal traffic spikes hit production checkout flows."
               }
             },
             {
@@ -302,8 +310,8 @@
     <main id="main" tabindex="-1">
         <article class="art" aria-labelledby="page-title">
             <header class="art__head wrap">
-                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Enterprise AI Agents: Walmart and Meta Case Study</span></li></ol>
-                <p class="art__meta"><span class="art__cat">AI Agents</span><span>8 min read</span><span>Published <time datetime="2026-11-26">26 Nov 2026</time></span><span>Edited <time datetime="2026-12-01">1 Dec 2026</time></span></p>
+                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Enterprise AI Agents: Walmart &amp; Meta</span></li></ol>
+                <p class="art__meta"><span class="art__cat">AI Agents</span><span>9 min read</span><span>Published <time datetime="2026-11-27">27 Nov 2026</time></span><span>Edited <time datetime="2026-12-01">1 Dec 2026</time></span></p>
                 <h1 class="art__title" id="page-title">Enterprise AI agents: Walmart and Meta catalog integration</h1>
                 <p class="art__lede">Explore enterprise AI agents in retail. Architectural analysis of dynamic catalog synchronization, tool calling, and deterministic checkout flows.</p>
                 <p class="art__by">By <a href="/about">Kunal Sharma</a></p>
@@ -314,7 +322,7 @@
             <div class="art__layout wrap grid">
                 <aside class="art__aside" aria-label="On this page">
                     <p class="art__label">On this page</p>
-                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-1-industry-context-connecting-dynamic-retail-inventory-to-conversational-layers">1. Industry context: Connecting dynamic retail inventory to conversational layers</a></li><li class="art__toc-l2"><a href="#h-2-core-architectural-principles-for-agentic-catalog-systems">2. Core architectural principles for agentic catalog systems</a></li><li class="art__toc-l3"><a href="#h-strict-separation-of-model-inference-and-transaction-state">Strict separation of model inference and transaction state</a></li><li class="art__toc-l3"><a href="#h-typed-function-schemas-and-payload-validation">Typed function schemas and payload validation</a></li><li class="art__toc-l3"><a href="#h-stateless-edge-routing-and-cached-catalog-snapshots">Stateless edge routing and cached catalog snapshots</a></li><li class="art__toc-l3"><a href="#h-milestone-based-delivery">Milestone based delivery</a></li><li class="art__toc-l2"><a href="#h-3-comparing-build-approaches-custom-middleware-vs-pre-packaged-bots">3. Comparing build approaches: Custom middleware vs pre-packaged bots</a></li><li class="art__toc-l2"><a href="#h-4-technical-implementation-steps-deploying-catalog-agent-pipelines">4. Technical implementation steps: Deploying catalog agent pipelines</a></li><li class="art__toc-l3"><a href="#h-stage-1-catalog-schema-design-and-tool-definitions">Stage 1: Catalog schema design and tool definitions</a></li><li class="art__toc-l3"><a href="#h-stage-2-resilient-webhook-listeners-and-edge-cache-invalidation">Stage 2: Resilient webhook listeners and edge cache invalidation</a></li><li class="art__toc-l3"><a href="#h-stage-3-automated-verification-and-prompt-regression-tests">Stage 3: Automated verification and prompt regression tests</a></li><li class="art__toc-l3"><a href="#h-stage-4-production-monitoring-and-latency-telemetry">Stage 4: Production monitoring and latency telemetry</a></li><li class="art__toc-l2"><a href="#h-5-real-costs-and-timelines-for-custom-implementations">5. Real costs and timelines for custom implementations</a></li><li class="art__toc-l2"><a href="#h-6-avoiding-common-engineering-traps">6. Avoiding common engineering traps</a></li><li class="art__toc-l2"><a href="#h-7-frequently-asked-questions">7. Frequently asked questions</a></li><li class="art__toc-l3"><a href="#h-what-makes-custom-development-better-than-pre-built-chatbot-widgets">What makes custom development better than pre-built chatbot widgets?</a></li><li class="art__toc-l3"><a href="#h-how-does-kawaki-studios-handle-project-communication-and-updates">How does Kawaki Studios handle project communication and updates?</a></li><li class="art__toc-l3"><a href="#h-what-maintenance-is-required-once-a-custom-web-application-is-deployed">What maintenance is required once a custom web application is deployed?</a></li><li class="art__toc-l3"><a href="#h-how-do-conversational-agents-connect-to-existing-inventory-databases">How do conversational agents connect to existing inventory databases?</a></li><li class="art__toc-l3"><a href="#h-can-our-marketing-team-update-promotional-rules-without-touching-code">Can our marketing team update promotional rules without touching code?</a></li><li class="art__toc-l2"><a href="#h-conclusion">Conclusion</a></li></ol>
+                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-1-industry-context-connecting-dynamic-retail-inventory-to-conversational-layers">1. Industry context: Connecting dynamic retail inventory to conversational layers</a></li><li class="art__toc-l2"><a href="#h-2-core-architectural-principles-for-agentic-catalog-systems">2. Core architectural principles for agentic catalog systems</a></li><li class="art__toc-l3"><a href="#h-strict-separation-of-model-inference-and-transaction-state">Strict separation of model inference and transaction state</a></li><li class="art__toc-l3"><a href="#h-typed-function-schemas-and-payload-validation">Typed function schemas and payload validation</a></li><li class="art__toc-l3"><a href="#h-stateless-edge-routing-and-cached-catalog-snapshots">Stateless edge routing and cached catalog snapshots</a></li><li class="art__toc-l3"><a href="#h-milestone-based-delivery">Milestone based delivery</a></li><li class="art__toc-l2"><a href="#h-3-comparing-build-approaches-custom-middleware-vs-pre-packaged-bots">3. Comparing build approaches: Custom middleware vs pre-packaged bots</a></li><li class="art__toc-l2"><a href="#h-4-technical-implementation-steps-deploying-catalog-agent-pipelines">4. Technical implementation steps: Deploying catalog agent pipelines</a></li><li class="art__toc-l3"><a href="#h-stage-1-catalog-schema-design-and-tool-definitions">Stage 1: Catalog schema design and tool definitions</a></li><li class="art__toc-l3"><a href="#h-stage-2-resilient-webhook-listeners-and-edge-cache-invalidation">Stage 2: Resilient webhook listeners and edge cache invalidation</a></li><li class="art__toc-l3"><a href="#h-stage-3-automated-verification-and-prompt-regression-tests">Stage 3: Automated verification and prompt regression tests</a></li><li class="art__toc-l3"><a href="#h-stage-4-production-monitoring-and-latency-telemetry">Stage 4: Production monitoring and latency telemetry</a></li><li class="art__toc-l2"><a href="#h-5-real-costs-and-timelines-for-custom-implementations">5. Real costs and timelines for custom implementations</a></li><li class="art__toc-l2"><a href="#h-6-avoiding-common-engineering-traps">6. Avoiding common engineering traps</a></li><li class="art__toc-l2"><a href="#h-7-frequently-asked-questions">7. Frequently asked questions</a></li><li class="art__toc-l3"><a href="#h-what-makes-custom-development-better-than-pre-built-chatbot-widgets">What makes custom development better than pre-built chatbot widgets?</a></li><li class="art__toc-l3"><a href="#h-how-does-kawaki-studios-handle-project-communication-and-updates">How does Kawaki Studios handle project communication and updates?</a></li><li class="art__toc-l3"><a href="#h-what-maintenance-is-required-once-a-custom-web-application-is-deployed">What maintenance is required once a custom web application is deployed?</a></li><li class="art__toc-l3"><a href="#h-how-do-conversational-agents-connect-to-existing-inventory-databases">How do conversational agents connect to existing inventory databases?</a></li><li class="art__toc-l3"><a href="#h-what-telemetry-should-teams-capture-for-retail-agents">What telemetry should teams capture for retail agents?</a></li><li class="art__toc-l3"><a href="#h-can-our-marketing-team-update-promotional-rules-without-touching-code">Can our marketing team update promotional rules without touching code?</a></li><li class="art__toc-l2"><a href="#h-conclusion">Conclusion</a></li></ol>
                     <p class="art__label">Share</p>
                     <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Enterprise%20AI%20agents%3A%20Walmart%20and%20Meta%20catalog%20integration&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fenterprise-ai-agents-walmart-meta" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fenterprise-ai-agents-walmart-meta" target="_blank" rel="noopener">Share on LinkedIn</a></p>
                 </aside>
@@ -462,7 +470,9 @@ export interface ProductSummary {
 <h3 id="h-what-maintenance-is-required-once-a-custom-web-application-is-deployed">What maintenance is required once a custom web application is deployed?</h3>
 <p>Headless and static web applications require minimal routine maintenance because they lack fragile runtime plugin dependencies. Standard maintenance involves periodic package updates, SSL renewal verification, and updating content through regular Git milestones.</p>
 <h3 id="h-how-do-conversational-agents-connect-to-existing-inventory-databases">How do conversational agents connect to existing inventory databases?</h3>
-<p>Agents connect through authenticated REST or GraphQL APIs. Edge worker gateways translate user intents into typed API queries, format the returned JSON into conversational responses, and provide direct checkout URLs.</p>
+<p>Agents connect through authenticated REST and webhook APIs. Edge worker gateways translate user intents into typed API queries, validate product IDs and stock status against live records, format the returned JSON into conversational responses, and provide direct checkout URLs without letting the model invent availability or promotional pricing.</p>
+<h3 id="h-what-telemetry-should-teams-capture-for-retail-agents">What telemetry should teams capture for retail agents?</h3>
+<p>Log every tool call latency, schema validation failure, fallback-to-search rate, and broken product URL so engineers can isolate retrieval regressions early before seasonal traffic spikes hit production checkout flows.</p>
 <h3 id="h-can-our-marketing-team-update-promotional-rules-without-touching-code">Can our marketing team update promotional rules without touching code?</h3>
 <p>Yes. We set up structured Markdown or headless configuration files that allow non-technical team members to update promotional banners, seasonal product collections, and discount parameters without modifying underlying code.</p>
 <hr />
@@ -483,24 +493,24 @@ export interface ProductSummary {
             </div>
             <ul class="bcards">
                 <li class="bcard">
+                    <a class="bcard__link" href="/blog/custom-software-development-company-what-to-ask">
+                        <span class="bimg"><img src="/assets/images/blog/custom-software-development-company-what-to-ask-cover.webp" srcset="/assets/images/blog/custom-software-development-company-what-to-ask-cover-720.webp 720w, /assets/images/blog/custom-software-development-company-what-to-ask-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Custom Software</span><span>9 min read</span><span>Published <time datetime="2026-12-24">24 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">Custom Software Development Company: What to Ask</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/whatsapp-automation-for-business-what-you-can-automate">
+                        <span class="bimg"><img src="/assets/images/blog/whatsapp-automation-for-business-what-you-can-automate-cover.webp" srcset="/assets/images/blog/whatsapp-automation-for-business-what-you-can-automate-cover-720.webp 720w, /assets/images/blog/whatsapp-automation-for-business-what-you-can-automate-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>WhatsApp Automation</span><span>18 min read</span><span>Published <time datetime="2026-12-24">24 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">WhatsApp Automation: 12 Business Workflows & Limits</h3>
+                    </a>
+                </li>
+                <li class="bcard">
                     <a class="bcard__link" href="/blog/nextjs-patching-maintenance-workflow">
                         <span class="bimg"><img src="/assets/images/blog/nextjs-patching-maintenance-workflow-cover.webp" srcset="/assets/images/blog/nextjs-patching-maintenance-workflow-cover-720.webp 720w, /assets/images/blog/nextjs-patching-maintenance-workflow-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
                         <span class="bcard__meta"><span>Next.js</span><span>11 min read</span><span>Published <time datetime="2026-12-07">7 Dec 2026</time></span><span>Edited <time datetime="2026-12-19">19 Dec 2026</time></span></span>
                         <h3 class="bcard__title">Next.js Patching Is Now a Maintenance Job</h3>
-                    </a>
-                </li>
-                <li class="bcard">
-                    <a class="bcard__link" href="/blog/low-cost-saas-stack-lessons">
-                        <span class="bimg"><img src="/assets/images/blog/low-cost-saas-stack-lessons-cover.webp" srcset="/assets/images/blog/low-cost-saas-stack-lessons-cover-720.webp 720w, /assets/images/blog/low-cost-saas-stack-lessons-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
-                        <span class="bcard__meta"><span>SaaS MVP</span><span>10 min read</span><span>Published <time datetime="2026-12-04">4 Dec 2026</time></span></span>
-                        <h3 class="bcard__title">Low-Cost SaaS Stack: Lessons From a $17k Reddit Post</h3>
-                    </a>
-                </li>
-                <li class="bcard">
-                    <a class="bcard__link" href="/blog/website-redesign-checklist-keep-your-rankings">
-                        <span class="bimg"><img src="/assets/images/blog/website-redesign-checklist-keep-your-rankings-cover.webp" srcset="/assets/images/blog/website-redesign-checklist-keep-your-rankings-cover-720.webp 720w, /assets/images/blog/website-redesign-checklist-keep-your-rankings-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
-                        <span class="bcard__meta"><span>SEO</span><span>12 min read</span><span>Published <time datetime="2026-11-30">30 Nov 2026</time></span><span>Edited <time datetime="2026-12-02">2 Dec 2026</time></span></span>
-                        <h3 class="bcard__title">Website Redesign Checklist: Keep Your Rankings</h3>
                     </a>
                 </li>
             </ul>

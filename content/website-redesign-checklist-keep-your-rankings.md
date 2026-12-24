@@ -172,10 +172,10 @@ Website redesign costs depend on catalog size, interactive requirements, and whe
 
 | Project Type | Scope & Deliverables | Typical Cost Range | Timeline |
 | :--- | :--- | :--- | :--- |
-| **Marketing Website Redesign** | Custom semantic templates, 100% 301 redirect mapping, Core Web Vitals optimization, JSON-LD schema | ₹1,50,000 to ₹3,50,000 ($2,500 to $5,500 USD) | 4 to 6 weeks |
-| **Complex Platform Overhaul** | Custom web application, database schema migration, multi-role auth, third-party webhook integrations | ₹3,50,000 to ₹5,00,000 ($5,500 to $10,000 USD) | 6 to 8 weeks |
-| **Enterprise Decoupled Redesign** | Headless Next.js architecture, edge caching, custom API endpoints | ₹5,00,000+ ($10,000+ USD) | 8 to 12 weeks |
-| **Post-Launch Maintenance** | Telemetry monitoring, dependency updates, backup drills, performance retainers | ₹25,000 to ₹75,000 / month | Ongoing retainer |
+| **Marketing Website Redesign** | Custom semantic templates, 100% 301 redirect mapping, Core Web Vitals optimization, JSON-LD schema | ₹1,50,000 to ₹5,00,000 ($2,500 to $10,000 USD) | 4 to 8 weeks |
+| **Complex Platform Overhaul** | Custom web application, database schema migration, multi-role auth, REST and webhook integrations | ₹5,00,000+ ($10,000+ USD) | Scoped in discovery |
+| **Enterprise Decoupled Redesign** | Headless Next.js architecture, edge caching, custom API endpoints | ₹5,00,000+ ($10,000+ USD) | Scoped in discovery |
+| **Post-Launch Maintenance** | Telemetry monitoring, dependency updates, backup drills, performance retainers | Quoted per project | Monthly retainer |
 
 At Kawaki Studios, our custom redesign projects typically range between ₹1,50,000 and ₹5,00,000 for Indian businesses, or $2,500 to $10,000 USD for international founders. We work against structured milestone deliverables with working staging links provided at every step. Review our transparent [pricing](/pricing) model for complete information.
 
@@ -187,7 +187,7 @@ At Kawaki Studios, our custom redesign projects typically range between ₹1,50,
 Without technical SEO planning, businesses frequently lose 30 to 60 percent of their organic search traffic due to broken redirects, altered content, and missing schema. However, when an overhaul follows an engineering-led migration checklist with comprehensive 301 redirects and preserved content depth, traffic fluctuations are minimal and typically recover to higher levels within two to four weeks.
 
 ### How long does a website redesign take?
-A custom marketing website redesign typically takes 4 to 8 weeks from technical discovery to production launch. Larger web applications and platforms with complex database migrations or third-party API integrations typically span 8 to 12 weeks, scheduled across structured milestone deliverables.
+A custom marketing website redesign typically takes 4 to 8 weeks from technical discovery to production launch. Larger web applications and platforms with database migrations or custom API integrations are scheduled after discovery across fixed milestone deliverables.
 
 ### What is a 301 redirect map and why is it necessary?
 A 301 redirect map is an exhaustive table that pairs every historical page URL with its exact replacement path on the new website. Returning an HTTP 301 Moved Permanently status code informs search engines that the page has permanently relocated, instructing them to transfer earned ranking authority and backlink equity to the new destination.

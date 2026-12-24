@@ -6,9 +6,12 @@ const contentDir = path.resolve(rootDir, 'content');
 const publicDir = path.resolve(rootDir, 'public');
 const blogHtmlDir = path.resolve(publicDir, 'blog');
 const dataDir = path.resolve(rootDir, 'data');
-const queueFile = path.resolve(dataDir, 'content-queue.json');
+const queueFile = path.resolve(dataDir, 'blog-schedule.json');
+const scheduleFile = queueFile;
+const blogPlanFile = path.resolve(dataDir, 'blog-plan.json');
 const historyFile = path.resolve(dataDir, 'blog-automation-history.json');
 const factsFile = path.resolve(dataDir, 'kawaki-facts.json');
+const researchReportFile = path.resolve(rootDir, 'reports', 'seo', 'content-automation', 'latest-research.json');
 const sitemapFile = path.resolve(publicDir, 'sitemap.xml');
 
 // Database candidates
@@ -40,8 +43,11 @@ module.exports = {
   blogHtmlDir,
   dataDir,
   queueFile,
+  scheduleFile,
+  blogPlanFile,
   historyFile,
   factsFile,
+  researchReportFile,
   sitemapFile,
   dbCandidates,
   EDITORIAL_STANDARDS

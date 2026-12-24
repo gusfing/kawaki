@@ -3,7 +3,7 @@
    Usage:
      node tools/agent-blog-bridge/cli.js keygen
      node tools/agent-blog-bridge/cli.js check content/my-post.md
-     node tools/agent-blog-bridge/cli.js post content/my-post.md [--url https://kawaki.co.in/api/agent-blog] [--mode direct|pr] [--update] [--agent-id my-agent]
+     node tools/agent-blog-bridge/cli.js post content/my-post.md [--url https://kawaki.co.in/api/agent-blog] [--mode direct|pr] [--scheduled-for YYYY-MM-DD] [--update] [--agent-id my-agent]
      node tools/agent-blog-bridge/cli.js status [--url https://kawaki.co.in/api/agent-blog] [--openapi]
 */
 
@@ -51,6 +51,9 @@ function buildPayloadFromMarkdown(filePath) {
   const raw = fs.readFileSync(abs, 'utf8');
   const { metadata, content } = parseFrontmatter(raw);
   const slug = metadata.slug || path.basename(abs, '.md');
+  const rawStatus = String(metadata.status || 'draft').trim().toLowerCase();
+  const scheduledFlag = flag('scheduled-for', metadata.scheduledFor || null);
+  const status = scheduledFlag && rawStatus === 'draft' ? 'scheduled' : rawStatus;
   return {
     title: metadata.title || '',
     seoTitle: metadata.seoTitle || metadata.seo_title || undefined,
@@ -61,7 +64,8 @@ function buildPayloadFromMarkdown(filePath) {
     tags: Array.isArray(metadata.tags) ? metadata.tags : ['Web Development'],
     featuredImage: metadata.featuredImage || metadata.featured_image || `/assets/images/blog/${slug}-cover.jpg`,
     author: metadata.author || 'Kunal Sharma',
-    status: String(metadata.status || 'draft').trim().toLowerCase(),
+    status,
+    scheduledFor: scheduledFlag || undefined,
     mode: flag('mode', 'direct'),
     allowUpdate: hasFlag('update'),
     agentId: flag('agent-id', process.env.AGENT_ID || 'local-cli'),
@@ -173,6 +177,7 @@ Commands:
 Flags:
   --url <endpoint>                Defaults to AGENT_BLOG_URL or https://kawaki.co.in/api/agent-blog
   --mode <direct|pr>              Commit straight to main ("direct") or open a Pull Request ("pr")
+  --scheduled-for <YYYY-MM-DD>    Submit as scheduled for a future Asia/Kolkata date
   --update                        Allow updating an existing content/<slug>.md file
   --agent-id <name>               Agent identifier logged in commits (checked against AGENT_ALLOWED_IDS)`);
 }

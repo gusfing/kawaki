@@ -122,7 +122,7 @@ for (const item of filesToValidate) {
   }
 
   // 7. No .html URLs in public links
-  const htmlUrlRegex = /https:\/\/www\.kawaki\.co\.in\/[^\s\)\>"]+\.html/g;
+  const htmlUrlRegex = /https?:\/\/(?:www\.)?kawaki\.co\.in\/[^\s\)\>"]+\.html/g;
   const htmlMatches = content.match(htmlUrlRegex) || [];
   if (htmlMatches.length > 0) {
     console.error(`❌ [FAIL] Found public .html URLs: ${htmlMatches.join(', ')}`);
@@ -158,7 +158,7 @@ for (const item of filesToValidate) {
   }
 
   // 10. Check that all referenced articles exist on disk
-  const articleUrlRegex = /https:\/\/www\.kawaki\.co\.in\/blog\/([a-z0-9\-]+)/g;
+  const articleUrlRegex = /https?:\/\/(?:www\.)?kawaki\.co\.in\/blog\/([a-z0-9\-]+)/g;
   let match;
   let missingArticleFiles = [];
   while ((match = articleUrlRegex.exec(content)) !== null) {
@@ -176,7 +176,7 @@ for (const item of filesToValidate) {
   }
 
   // 11. Check that all referenced services exist on disk
-  const serviceUrlRegex = /https:\/\/www\.kawaki\.co\.in\/services\/([a-z0-9\-]+)/g;
+  const serviceUrlRegex = /https?:\/\/(?:www\.)?kawaki\.co\.in\/services\/([a-z0-9\-]+)/g;
   let serviceMatches = [];
   while ((match = serviceUrlRegex.exec(content)) !== null) {
     const slug = match[1];
@@ -192,12 +192,16 @@ for (const item of filesToValidate) {
     console.log(`✓ [PASS] All referenced services exist in public/services/.`);
   }
 
-  // 12. Check that case studies are marked as reference designs
-  if (!content.includes('Architectural Reference Design')) {
-    console.error(`❌ [FAIL] Case studies missing 'Architectural Reference Design' designation.`);
+  // 12. Check that case studies carry explicit status or reference-architecture labels
+  const hasCaseStudiesSection = content.includes('Case Studies & Shipped Work');
+  const hasStatusLabels =
+    content.includes('Architectural Reference Design') ||
+    (hasCaseStudiesSection && /\*\*Status\*\*:\s*(Live|Concept)/i.test(content));
+  if (!hasStatusLabels) {
+    console.error(`❌ [FAIL] Case studies missing explicit status or reference designation.`);
     totalErrors++;
   } else {
-    console.log(`✓ [PASS] Case studies explicitly labeled as Architectural Reference Designs.`);
+    console.log(`✓ [PASS] Case studies explicitly labeled with status/reference designation.`);
   }
 
   // 13. Heading syntax verification
