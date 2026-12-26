@@ -413,6 +413,52 @@ function updateBlogIndexHtml(articles) {
   console.log(`\u2713 Wrote public/blog.html with ${articles.length} articles.`);
 }
 
+// 5b. Sync homepage #journal cards to the latest 3 published articles (Asia/Kolkata dates)
+function updateHomepageJournal(articles) {
+  const top = (articles || []).slice(0, 3);
+  if (top.length < 3) return;
+  const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const istIso = d => {
+    const dt = new Date(d || '2026-09-01T09:00:00.000Z');
+    if (Number.isNaN(dt.getTime())) return '2026-09-01';
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(dt);
+  };
+  const readMins = a => Math.max(4, Math.ceil(String(a.content || '').split(/\s+/).filter(Boolean).length / 200));
+  const snippet = a => String(a.excerpt || a.seoDescription || '').replace(/\s+/g, ' ').trim();
+  const [f, s1, s2] = top;
+  const block = [
+    '            <div class="posts grid">',
+    '                <article class="post post--feature">',
+    `                    <p class="post__meta"><time datetime="${istIso(f.createdAt)}">${formatDate(f.createdAt)}</time><span>${readMins(f)} min read</span></p>`,
+    `                    <h3 class="post__title"><a href="/blog/${f.slug}"><span>${esc(f.title)}</span></a></h3>`,
+    `                    <p class="post__excerpt">${esc(snippet(f))}</p>`,
+    '                </article>',
+    '                <div class="post-list">',
+    '                    <article class="post post--small">',
+    `                        <p class="post__meta"><time datetime="${istIso(s1.createdAt)}">${formatDate(s1.createdAt)}</time><span>${readMins(s1)} min read</span></p>`,
+    `                        <h3 class="post__title"><a href="/blog/${s1.slug}"><span>${esc(s1.title)}</span></a></h3>`,
+    `                        <p class="post__excerpt">${esc(snippet(s1))}</p>`,
+    '                    </article>',
+    '                    <article class="post post--small">',
+    `                        <p class="post__meta"><time datetime="${istIso(s2.createdAt)}">${formatDate(s2.createdAt)}</time><span>${readMins(s2)} min read</span></p>`,
+    `                        <h3 class="post__title"><a href="/blog/${s2.slug}"><span>${esc(s2.title)}</span></a></h3>`,
+    `                        <p class="post__excerpt">${esc(snippet(s2))}</p>`,
+    '                    </article>',
+    '                </div>',
+    '            </div>'
+  ].join('\n');
+
+  const re = /<div class="posts grid">[\s\S]*?<\/div>\s*<\/div>\s*(?=<\/section>)/;
+  for (const rel of ['public/index.html', 'templates/home/home-body.html']) {
+    const abs = path.resolve(rootDir, rel);
+    if (!fs.existsSync(abs)) continue;
+    const src = fs.readFileSync(abs, 'utf8');
+    if (re.test(src)) {
+      fs.writeFileSync(abs, src.replace(re, block + '\n'), 'utf8');
+    }
+  }
+}
+
 function updateSitemap(articles) {
   try {
     const { execSync } = require('child_process');
@@ -493,8 +539,9 @@ function build() {
     console.log(`  -> Generated public/blog/${article.slug}.html`);
   }
 
-  // Update blog index grid
+  // Update blog index grid and homepage journal section
   updateBlogIndexHtml(articles);
+  updateHomepageJournal(articles);
 
   // Update sitemap.xml
   updateSitemap(articles);
@@ -517,6 +564,7 @@ module.exports = {
   sanitizeHtml,
   generateArticleHtml,
   updateBlogIndexHtml,
+  updateHomepageJournal,
   updateSitemap,
   build
 };
