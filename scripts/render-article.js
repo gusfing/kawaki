@@ -68,6 +68,9 @@ function getContextualService(article) {
   const slug = (article.slug || '').toLowerCase();
   const category = (article.tags && article.tags[0] ? article.tags[0] : '').toLowerCase();
 
+  if (slug === 'bank-cyber-attacks-website-security-checklist') {
+    return { name: 'Website Security Hardening', url: '/services/website-security-hardening', label: 'Explore website security hardening' };
+  }
   if (slug === 'shopify-liquid-vs-headless' || slug.includes('liquid-vs-headless')) {
     return {
       name: 'Shopify Development',

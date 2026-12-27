@@ -117,10 +117,19 @@ function articlePage(article, allArticles, h) {
   const faqLd = faqFromMarkdown(article.content || '');
   const image = article.featuredImage || '/assets/images/blog/custom-code-vs-nocode-decision-matrix-chart.webp';
   const absImage = image.startsWith('http') ? image : S.SITE + image;
+  const safeHttps = value => typeof value === 'string' && /^https:\/\/[^\s]+$/.test(value) ? value : '';
+  const photoSource = safeHttps(article.featuredImageSource);
+  const photoLicense = safeHttps(article.featuredImageLicense);
+  const citations = (Array.isArray(article.citations) ? article.citations : []).map(safeHttps).filter(Boolean);
+  const photoAlt = article.featuredImageAlt || title;
+  const imageWidth = Number(article.featuredImageWidth);
+  const imageHeight = Number(article.featuredImageHeight);
   const category = (article.tags && article.tags[0]) || 'Engineering';
   const { html: contentHtml, tocItems } = h.extractHeadingsAndInjectIds(h.renderMarkdown(article.content));
   const svc = h.getContextualService(article);
-  const related = (allArticles || []).filter(a => a.slug !== slug).slice(0, 4);
+  const otherArticles = (allArticles || []).filter(a => a.slug !== slug);
+  const preferred = Array.isArray(article.relatedSlugs) ? article.relatedSlugs.map(slug => otherArticles.find(a => a.slug === slug)).filter(Boolean) : [];
+  const related = [...preferred, ...otherArticles.filter(a => !preferred.some(p => p.slug === a.slug))].slice(0, 4);
   const customSeoTitle = article.seoTitle || SEO_TITLES[slug];
   const metaTitle = `${customSeoTitle || (title.length > 52 ? title.split(':')[0] : title)} | Kawaki Studios`;
   const crumbName = customSeoTitle || title;
@@ -143,7 +152,13 @@ function articlePage(article, allArticles, h) {
       '@id': url + '#article',
       headline: title,
       description: seoDesc,
-      image: absImage,
+      image: imageWidth > 0 && imageHeight > 0 ? {
+        '@type': 'ImageObject', url: absImage, contentUrl: absImage, width: imageWidth, height: imageHeight,
+        ...(article.featuredImageCaption ? { caption: article.featuredImageCaption } : {}),
+        ...(photoLicense ? { license: photoLicense } : {}),
+        ...(photoSource ? { acquireLicensePage: photoSource } : {})
+      } : absImage,
+      ...(citations.length ? { citation: citations } : {}),
       inLanguage: 'en',
       datePublished: published,
       dateModified: modified,
@@ -191,7 +206,8 @@ function articlePage(article, allArticles, h) {
                 <p class="art__by">${byHtml}</p>
             </header>
             <figure class="art__figure wrap">
-                <div class="art__frame">${pic(image, '(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px', { eager: true, alt: title })}</div>
+                <div class="art__frame">${pic(image, '(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px', { eager: true, alt: photoAlt })}</div>
+                ${article.featuredImageCaption ? `<figcaption class="art__meta">${S.esc(article.featuredImageCaption)}${photoSource ? ` <a href="${S.esc(photoSource)}">Image source</a>` : ''}${photoLicense ? ` <a href="${S.esc(photoLicense)}">License</a>` : ''}</figcaption>` : ''}
             </figure>
             <div class="art__layout wrap grid">
                 <aside class="art__aside" aria-label="On this page">
@@ -222,7 +238,7 @@ function articlePage(article, allArticles, h) {
         </section>`;
 
   const v = S.versions();
-  return S.head({ title: metaTitle, description: seoDesc, path: pagePath, ogType: 'article', ogImage: absImage, generator: 'Kawaki Blog Engine', jsonLd: { '@context': 'https://schema.org', '@graph': graph } }, v) +
+  return S.head({ title: metaTitle, description: seoDesc, path: pagePath, ogType: 'article', ogImage: absImage, ogImageAlt: article.featuredImageAlt, ogImageWidth: imageWidth, ogImageHeight: imageHeight, generator: 'Kawaki Blog Engine', jsonLd: { '@context': 'https://schema.org', '@graph': graph } }, v) +
     S.body({ path: pagePath, main }, v);
 }
 

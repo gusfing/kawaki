@@ -1,22 +1,47 @@
 ---
-title: "Bank cyber attacks: a website security checklist"
-seoTitle: "Website Security Checklist: 7 Business Checks"
+title: "Bank Cyber Attacks: Website Security Checklist"
+seoTitle: "Website Security Checklist: 7 Checks for Businesses"
 slug: "bank-cyber-attacks-website-security-checklist"
 primaryKeyword: "website security checklist"
 seoKeywords: "website security checklist, website security for businesses, cyber attacks on banks, secure ecommerce payments, website security hardening"
-excerpt: "What recent bank cyber incidents in India can teach the owners of ecommerce stores, WordPress sites and customer portals: seven practical checks with evidence you can keep."
-seoDescription: "Recent banking cyber incidents highlight website security risks. Use these seven practical checks to review access, updates, payments and backups."
+excerpt: "What Indian banking cyber incidents can teach business owners: seven website security checks for accounts, software, payments, approvals, monitoring, backups and incident response."
+seoDescription: "A seven-point website security checklist for businesses after Indian bank cyber incidents. Check MFA, software, payments, alerts, backups and response."
 tags: ["Website Security","Engineering","Maintenance"]
-featuredImage: "/assets/images/blog/bank-cyber-attacks-website-security-checklist-cover.jpg"
+featuredImage: "/assets/images/blog/bank-cyber-attacks-website-security-checklist-bank-photo-cover.jpg"
+featuredImageAlt: "Bank of India main branch in Mumbai, a historic sandstone building with blue bank signage"
+featuredImageCaption: "Bank of India main branch, Mumbai (2023 archival photo; not an image of the attempted cyber incident). Photograph: DesiBoy101, CC BY-SA 4.0; cropped and resized."
+imageType: "photo"
+featuredImageWidth: "1376"
+featuredImageHeight: "768"
+featuredImageSource: "https://commons.wikimedia.org/wiki/File:Bank_of_India,_Mumbai_main_branch_as_viewed_from_left_side.jpg"
+featuredImageLicense: "https://creativecommons.org/licenses/by-sa/4.0/"
+relatedSlugs: ["nextjs-patching-maintenance-workflow","website-maintenance-services-what-they-include-and-cost","website-launch-qa-checklist-before-going-live"]
+citations: ["https://nsearchives.nseindia.com/corporate/BANKINDIA2_24122026194751_SKM_36726122414200.pdf","https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0062&pageid=PUBVLNOTES02","https://www.cisa.gov/sites/default/files/publications/CISA%20Insights_Guidance-for-MSPs-and-Small-and-Mid-sized-Businesses_S508C.pdf","https://cybercrime.gov.in/"]
 author: "Kunal Sharma"
 date: "2026-12-27T04:00:00+05:30"
-updated: "2026-12-27T04:00:00+05:30"
+updated: "2026-12-27T20:02:23+05:30"
 status: "published"
 ---
 
-This website security checklist starts with a simple observation: a working homepage is not evidence of a secure business. A compromised administrator, an unexpected refund, or an order marked paid without a matching receipt can hide behind an apparently normal website. The recent reports of cyber incidents affecting Indian banks are a reminder to examine the systems that sit behind the pages customers see.
+A **website security checklist** is a repeatable review of the controls that protect a business website, its accounts and its customer workflows. The seven checks are administrator access and multi-factor authentication (MFA), software updates, server-side payment verification, independent approval of sensitive changes, monitoring, tested backups and an incident-response plan.
 
-A small business does not need to defend a bank's entire infrastructure. It needs to know which parts of its own website can cause financial or operational damage, then secure and test those parts first. The same thinking applies to an online store, a portfolio with an enquiry form, a WordPress website and a customer portal.
+Recent Indian bank cyber incident disclosures underline why these controls matter: a working homepage does not prove that the application behind it is secure. A small business does not need to defend a bank's entire infrastructure. Start with the accounts, payments, enquiries or records that could cause real harm if compromised.
+
+## What should a business check first?
+
+Use this checklist to ask for evidence, not to assume a breach or certify security. Prioritise any control you cannot verify, identify who owns the fix, then set a review date.
+
+| Security check | First action | Evidence to ask for |
+| --- | --- | --- |
+| Administrator access | Remove unnecessary access and enable MFA | Named administrators and MFA status |
+| Software and plugins | Identify deployed versions and apply urgent patches safely | Update record and staging tests |
+| Customer payments | Match money received to the expected order on the server | Sandbox confirmation and duplicate-notification test |
+| Sensitive changes | Independently verify new privileged users, refunds or payout changes | Permission matrix and approval record |
+| Monitoring | Route critical alerts to a responsible person | Successful test alert and acknowledgement |
+| Backups | Restore a protected copy in a separate environment | Restore test, recovery time and documented gaps |
+| Incident response | Keep official escalation contacts and a containment plan | Dated response plan and rehearsal |
+
+If your site does not accept payments, mark that check as not applicable and verify the enquiry or booking workflow instead. The table is a practical starting point, not a compliance certification.
 
 ## What happened in India in December 2026?
 
@@ -38,6 +63,11 @@ Remove obsolete agency and employee access after confirming the person no longer
 
 Start with the accounts that could block recovery. If only a former contractor can reset the hosting password, ask them to transfer ownership through the provider's official access process before an emergency. Keep a business-controlled recovery contact. Avoid collecting everyone's passwords in a document.
 
+<figure>
+<img src="/assets/images/blog/bank-cyber-attacks-website-security-checklist-mfa-keys.webp" srcset="/assets/images/blog/bank-cyber-attacks-website-security-checklist-mfa-keys-720.webp 720w, /assets/images/blog/bank-cyber-attacks-website-security-checklist-mfa-keys.webp 1280w" sizes="(max-width: 760px) 100vw, 760px" width="1280" height="873" loading="lazy" decoding="async" alt="Three physical FIDO hardware security keys for multi-factor authentication" />
+<figcaption>Hardware security keys are one way to secure privileged accounts when the provider supports them. Photograph: <a href="https://commons.wikimedia.org/wiki/File:U2F_Hardware_Authentication_Security_Keys_(Yubico_Yubikey_4_and_Feitian_MultiPass_FIDO)_(42286852310).jpg">Tony Webster via Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, resized and converted to WebP.</figcaption>
+</figure>
+
 **Evidence to retain:** a dated list of current administrators, their business roles and confirmation of MFA. Do not include passwords, recovery codes or private keys.
 
 ### 2. Keep deployed software current
@@ -58,7 +88,10 @@ For an ecommerce website, reconcile the expected order with the payment provider
 
 Keep payment credentials out of browser code and source repositories. Test your own integration in the provider's test environment, not with an unsuspecting customer or an actual charge. If money is shown as paid in your website but no matching confirmation appears in the provider's dashboard, the order needs investigation rather than an automatic dispatch.
 
-![Payment verification flow: a pending order moves through the payment provider and server verification to verified paid or review; the browser success screen cannot authorize fulfilment.](/assets/images/blog/bank-cyber-attacks-website-security-checklist-payment-flow.webp)
+<figure>
+<img src="/assets/images/blog/bank-cyber-attacks-website-security-checklist-payment-flow.webp" srcset="/assets/images/blog/bank-cyber-attacks-website-security-checklist-payment-flow-720.webp 720w, /assets/images/blog/bank-cyber-attacks-website-security-checklist-payment-flow.webp 1200w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="850" loading="lazy" decoding="async" alt="Payment verification flow: pending order, payment provider, server verification, then verified payment or manual review." />
+<figcaption>Kawaki Studios diagram: only server-verified payment state should trigger fulfilment, not a browser success message.</figcaption>
+</figure>
 
 **Evidence to retain:** a sandbox payment with a matching amount and order, an unsuccessful attempt that did not mark the order paid, and a repeated notification handled without duplication. If your business never accepts payments through its site, record that this check is not applicable and apply similar validation to the form or booking workflow.
 
@@ -138,6 +171,18 @@ Review important access changes and urgent advisories when they occur. Keep a re
 ### Should I redesign my website after a security incident?
 
 Not automatically. First contain and investigate the affected service, preserve useful evidence and recover securely. If the existing architecture cannot be maintained safely, a redesign may be appropriate later, but it is not itself a cleanup.
+
+### What are the most important website security checks after a cyber incident?
+
+Preserve relevant records, contact qualified responders and the affected service providers, and investigate privileged access and transaction integrity before attempting recovery. Do not treat a working homepage as proof that the incident is resolved.
+
+## Sources and image credits
+
+- [Bank of India stock exchange disclosure, 24 December 2026](https://nsearchives.nseindia.com/corporate/BANKINDIA2_24122026194751_SKM_36726122414200.pdf): context for the reported attempted incident.
+- [CERT-In advisory, 20 November 2026](https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0062&pageid=PUBVLNOTES02): separate guidance about payment workflows and third-party risks.
+- [CISA guidance for small and midsized businesses](https://www.cisa.gov/sites/default/files/publications/CISA%20Insights_Guidance-for-MSPs-and-Small-and-Mid-sized-Businesses_S508C.pdf): protected backups and service provider access.
+- [National Cyber Crime Reporting Portal](https://cybercrime.gov.in): official Indian financial-fraud reporting resource.
+- Cover photograph: [DesiBoy101, Bank of India Mumbai main branch (2023)](https://commons.wikimedia.org/wiki/File:Bank_of_India,_Mumbai_main_branch_as_viewed_from_left_side.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Cropped, resized and converted; these derivatives retain the same license. This archival photograph does not depict the attempted incident.
 
 ## Start with what you can verify
 

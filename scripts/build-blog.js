@@ -214,6 +214,14 @@ function getPublishedArticles(options = {}) {
             status: 'published',
             author: meta.author || (existing ? existing.author : 'Kunal Sharma'),
             featuredImage: meta.featuredImage || meta.featured_image || (existing ? existing.featuredImage : `/assets/images/blog/${slug}-cover.jpg`),
+            featuredImageAlt: meta.featuredImageAlt || (existing && existing.featuredImageAlt),
+            featuredImageCaption: meta.featuredImageCaption || (existing && existing.featuredImageCaption),
+            featuredImageWidth: Number(meta.featuredImageWidth) || undefined,
+            featuredImageHeight: Number(meta.featuredImageHeight) || undefined,
+            featuredImageSource: meta.featuredImageSource,
+            featuredImageLicense: meta.featuredImageLicense,
+            relatedSlugs: Array.isArray(meta.relatedSlugs) ? meta.relatedSlugs : undefined,
+            citations: Array.isArray(meta.citations) ? meta.citations : undefined,
             tags: tags,
             seoTitle: meta.seoTitle || meta.seo_title || (existing ? existing.seoTitle : undefined),
             takeaways: takeaways,
@@ -307,6 +315,9 @@ function getContextualService(article) {
   const slug = (article.slug || '').toLowerCase();
   const category = (article.tags && article.tags[0] ? article.tags[0] : '').toLowerCase();
 
+  if (slug === 'bank-cyber-attacks-website-security-checklist') {
+    return { name: 'Website Security Hardening', url: '/services/website-security-hardening', label: 'Explore website security hardening' };
+  }
   if (slug === 'shopify-liquid-vs-headless' || slug.includes('liquid-vs-headless')) {
     return {
       name: 'Shopify Development',

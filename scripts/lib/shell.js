@@ -69,7 +69,7 @@ function shellTop(pagePath) {
 }
 
 /* Full <head>. jsonLd is an object (rendered as an @graph) or null. */
-function head({ title, description, path: pagePath, ogType = 'website', ogImage, jsonLd, robots, generator }, v) {
+function head({ title, description, path: pagePath, ogType = 'website', ogImage, ogImageAlt, ogImageWidth, ogImageHeight, jsonLd, robots, generator }, v) {
   const url = SITE + (pagePath === '/' ? '' : pagePath);
   const og = ogImage || SITE + '/assets/images/og-home.jpg';
   const gen = generator ? `\n    <meta name="generator" content="${esc(generator)}" />` : '';
@@ -90,13 +90,13 @@ function head({ title, description, path: pagePath, ogType = 'website', ogImage,
     <meta property="og:site_name" content="Kawaki Studios" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:image" content="${og}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="${Number(ogImageWidth) > 0 ? Number(ogImageWidth) : 1200}" />
+    <meta property="og:image:height" content="${Number(ogImageHeight) > 0 ? Number(ogImageHeight) : 630}" />${ogImageAlt ? `\n    <meta property="og:image:alt" content="${esc(ogImageAlt)}" />` : ''}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@kawakistudios" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
-    <meta name="twitter:image" content="${og}" />
+    <meta name="twitter:image" content="${og}" />${ogImageAlt ? `\n    <meta name="twitter:image:alt" content="${esc(ogImageAlt)}" />` : ''}
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
