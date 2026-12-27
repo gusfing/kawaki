@@ -9,6 +9,7 @@ tags: ["Engineering", "Architecture", "Guides"]
 featuredImage: "/assets/images/blog/ai-toy-safety-compliance-architecture-cover.jpg"
 status: "published"
 date: "2026-11-28T18:51:31.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # AI Toy Safety: Guardrails, Privacy and Architecture

@@ -10,7 +10,7 @@ status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-05"
 date: "2026-11-26T11:08:51.000Z"
-updated: "2026-12-19T00:55:00.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # Shopify Migration Checklist: Data, URLs, Redirects and Testing

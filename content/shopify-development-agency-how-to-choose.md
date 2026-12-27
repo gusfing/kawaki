@@ -10,7 +10,7 @@ status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-29"
 date: "2026-11-28T20:13:07.000Z"
-updated: "2026-12-02T11:58:42.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # Shopify Development Agency: How to Choose One
@@ -118,13 +118,13 @@ Communication breakdowns represent the leading cause of project failure. Vetting
 
 ## Case Study in Focus: BAZZARO Jewellery
 
-When fashion and jewellery e-commerce brand **BAZZARO** needed a high-performance storefront, Kawaki Studios engineered a custom Shopify solution built for speed and visual storytelling:
+BAZZARO is our own jewellery and accessories brand. We built a separate Next.js storefront with a WooCommerce backend, so this is an example of modern commerce architecture rather than a Shopify client project.
 
-- **The Challenge:** High-resolution jewellery photography required visual elegance without degrading mobile loading speeds or Core Web Vitals.
-- **The Engineering:** We developed a custom Shopify OS 2.0 theme written with semantic HTML, modern CSS variables, and zero bloated third-party page builders. Product galleries use lazy-loaded responsive WebP assets, and the cart drawer operates via native Fetch API requests.
-- **The Result:** A lightweight, reliable e-commerce experience that delivers swift catalog browsing and effortless inventory updates for the brand team.
+- **The challenge:** Jewellery photography and editorial collections needed clear product detail and easy mobile browsing.
+- **The engineering:** The custom Next.js storefront uses modern image formats; WooCommerce handles catalogue and order management.
+- **The takeaway:** The storefront and commerce backend have distinct responsibilities. The right platform depends on the business's catalogue, fulfilment and editing needs.
 
-Review the full technical breakdown in our [BAZZARO ecommerce case study](/case-studies/bazzaro), a separate Next.js and WooCommerce project.
+Read the [BAZZARO ecommerce case study](/case-studies/bazzaro) for the actual project scope.
 
 ---
 

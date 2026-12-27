@@ -8,7 +8,7 @@ tags: ["GEO", "AI Search", "Technical SEO", "Engineering"]
 featuredImage: "/assets/images/blog/generative-engine-optimization-guide-for-business-websites-cover.jpg"
 status: "published"
 date: "2026-11-26T15:33:05.000Z"
-updated: "2026-11-27T11:52:22.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # Generative Engine Optimization: A Plain Guide

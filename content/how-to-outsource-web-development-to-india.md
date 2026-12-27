@@ -8,6 +8,7 @@ tags: ["Engineering", "Web Development", "Guides"]
 featuredImage: "/assets/images/blog/how-to-outsource-web-development-to-india-cover.jpg"
 status: "published"
 date: "2026-11-27T11:43:42.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # How to Outsource Web Development to India

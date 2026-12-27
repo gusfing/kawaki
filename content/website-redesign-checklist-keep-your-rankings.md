@@ -10,7 +10,7 @@ status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-30"
 date: "2026-11-30T00:00:39.000Z"
-updated: "2026-12-02T11:58:42.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # Website Redesign Checklist: Keep Your Rankings

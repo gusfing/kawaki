@@ -9,6 +9,7 @@ tags: ["AI Agents", "Engineering", "Architecture", "Guides"]
 featuredImage: "/assets/images/blog/hardware-ai-agents-safety-and-architecture-cover.jpg"
 status: "published"
 date: "2026-11-26T21:21:52.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # Hardware AI agents: Safety boundaries and architectural isolation

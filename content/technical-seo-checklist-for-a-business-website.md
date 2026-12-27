@@ -10,7 +10,7 @@ status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-29"
 date: "2026-11-28T19:05:16.000Z"
-updated: "2026-12-02T11:58:42.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # Technical SEO Services: Checklist for a Business Website

@@ -8,7 +8,7 @@ tags: ["Ecommerce", "Headless Shopify", "Web Architecture", "Engineering"]
 featuredImage: "/assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover.jpg"
 status: "published"
 date: "2026-11-26T15:32:50.000Z"
-updated: "2026-12-19T00:55:00.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # Decoupled Commerce Architecture: A Plain Guide
@@ -77,7 +77,7 @@ Decoupled commerce focuses on a lean, static front end communicating directly wi
 | **Initial TTFB** | 300ms to 800ms | 200ms to 600ms | Under 100ms (Edge CDN) |
 | **Hosting Complexity** | Managed entirely by vendor | Multiple servers and cache tiers | Static edge CDN with serverless APIs |
 | **Build Timeline** | 4 to 8 weeks | 12 to 24 weeks | 4 to 8 weeks |
-| **Typical Investment** | Get a quote after discovery | ₹8,00,000+ ($12,000+) | Get a quote after discovery |
+| **Typical Investment** | Get a quote after discovery | Get a quote after discovery | Get a quote after discovery |
 | **Developer Autonomy** | Constrained by theme engine | Complete, but heavy coordination | Complete autonomy over presentation |
 
 ---
