@@ -97,7 +97,7 @@
     { id: 'start', words: ['start a project', 'start project', 'new project', 'hire', 'quote', 'estimate', 'proposal', 'work with you', 'get started', 'book', 'brief', 'scope', 'need a website', 'build a website', 'build an app', 'want a website'],
       answer: 'Good. Tell me a little about it in the form below and it goes to the team with this conversation. If you prefer, WhatsApp or email work just as well.', form: true },
     { id: 'pricing', words: ['price', 'pricing', 'cost', 'costs', 'budget', 'how much', 'rate', 'rates', 'fees', 'charges', 'charge', 'expensive', 'cheap', 'affordable', 'inr', 'rupees', 'dollars', 'usd'],
-      answer: 'Most custom builds fall between **₹1,50,000 and ₹5,00,000** for Indian startups and growing brands, or between **$2,500 and $10,000** for international founders.\n\nThe final figure depends on scope, interactive complexity and integrations such as headless Shopify, custom APIs or AI automation. Work is billed against fixed milestones, so the price of each stage is agreed before it starts.',
+      answer: 'Essential website care and local SEO is **₹10,000/month**. Growth with SEO, website updates and content is **₹20,000/month**. New builds and other custom projects are quoted separately after discovery, by agreed milestone. See [pricing](/pricing).',
       chips: ['Start a project', 'How long does it take?', 'What do you build?'] },
     { id: 'timeline', words: ['how long', 'timeline', 'time line', 'weeks', 'months', 'deadline', 'turnaround', 'when can', 'how fast', 'how quickly', 'duration', 'launch date'],
       answer: 'A marketing website usually takes **4 to 8 weeks** from discovery to launch. Web applications and larger builds are scoped after discovery, because their timeline depends on the data and integrations involved.',
@@ -298,7 +298,7 @@
         ['Custom website', 'Web application', 'Shopify store', 'Mobile app', 'AI automation', 'AI search or SEO', 'Hacked site cleanup', 'Not sure yet'].map(function (o) { return '<option>' + o + '</option>'; }).join('') +
       '</select></div>' +
       '<div class="kc-field"><label for="' + id + 'b">Budget</label><select id="' + id + 'b" name="budget">' +
-        ['Not sure yet', 'Under ₹1,50,000 or $2,500', '₹1,50,000 to ₹5,00,000 or $2,500 to $10,000', 'Above ₹5,00,000 or $10,000'].map(function (o) { return '<option>' + o + '</option>'; }).join('') +
+        ['Not sure yet', 'Essential, ₹10,000/month', 'Growth, ₹20,000/month', 'Custom project, get a quote'].map(function (o) { return '<option>' + o + '</option>'; }).join('') +
       '</select></div>' +
       '<div class="kc-field"><label for="' + id + 'm">Anything else? (optional)</label><textarea id="' + id + 'm" name="message" rows="2"></textarea></div>' +
       '<p class="kc-form__error" role="alert" hidden></p>' +

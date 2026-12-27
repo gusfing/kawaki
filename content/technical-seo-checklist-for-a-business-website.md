@@ -163,7 +163,7 @@ Our technical workflow follows structured, transparent phases:
 4. **Verification and Regression Testing:** Every change is verified using automated CI/CD audits, Lighthouse tests, and schema validators before pushing to production.
 5. **Ongoing Monitoring:** We track search performance, crawl behavior, and Core Web Vitals to catch regressions before they impact rankings.
 
-For new development projects, our typical build timeline spans 4 to 8 weeks, with milestone-based delivery and transparent pricing. Custom development projects typically range from ₹1,50,000 to ₹5,00,000 for Indian businesses, or $2,500 to $10,000 USD for international clients. Review our transparent [pricing](/pricing) model for complete details.
+For new development projects, our typical build timeline spans 4 to 8 weeks, with milestone-based delivery and transparent pricing. New development projects are quoted after discovery. Review our transparent [pricing](/pricing) model for complete details.
 
 ---
 
@@ -182,4 +182,4 @@ The most frequent issues include redirect chains that waste crawl budget, slow C
 Google explicitly incorporates Core Web Vitals (Largest Contentful Paint, Interaction to Next Paint, and Cumulative Layout Shift) as a page experience signal. While content relevance remains paramount, when multiple pages offer comparable quality, superior performance and responsiveness directly give fast websites a competitive ranking advantage.
 
 ### How much do technical SEO services cost?
-Technical SEO services vary based on codebase size and complexity. Routine monthly maintenance and monitoring retainers typically range from ₹25,000 to ₹75,000 per month, while comprehensive technical remediation projects and custom web refactors generally range from ₹1,50,000 to ₹5,00,000 for Indian businesses, or $2,500 to $10,000 USD internationally, billed on structured project milestones.
+Technical SEO services vary based on codebase size and complexity. Kawaki offers an Essential website care and local SEO plan for ₹10,000/month and Growth support with SEO, website updates and content for ₹20,000/month. Comprehensive technical remediation or custom refactors are quoted separately by milestone.

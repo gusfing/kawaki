@@ -169,7 +169,7 @@ Custom automation workflows vary based on the number of systems involved and the
 - **Simple standalone workflows** (such as lead capture, data formatting, and routing to a CRM): Typically built within 1 to 2 weeks.
 - **Multi-system integrations** (such as invoice extraction, inventory sync, custom database verification, and WhatsApp business communication): Typically require 2 to 4 weeks of engineering, testing, and deployment.
 
-At Kawaki Studios, our complete custom web and software builds range from ₹1,50,000 to ₹5,00,000 for domestic businesses, or $2,500 to $10,000 for clients abroad, billed by verified milestone. Specific automation integrations built alongside web platforms sit at the accessible end of that spectrum. Check our transparent [pricing](/pricing) page for full details.
+At Kawaki Studios, custom web and software builds and automation integrations are quoted after discovery and billed by agreed milestone. Check our transparent [pricing](/pricing) page for full details.
 
 ### Ongoing API token costs
 Unlike traditional software that charges large recurring subscription fees per employee, AI models charge by consumption (measured in tokens, or fractions of a word). 

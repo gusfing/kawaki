@@ -50,7 +50,7 @@ Infrastructure bills hit differently depending on whether you price your product
 
 For a US startup charging `$79 to $299/month`, a `$20/month` Pro deployment seat or `$25/month` add-on vanishes inside two subscriptions. For an Indian founder building from New Delhi, Bengaluru, or Pune and selling domestic SaaS plans at `₹999 to ₹2,999/month`, stacking four dollar-denominated tools creates two extra headaches: monthly FX markup on international cards and recurring-payment mandates that can pause services unexpectedly if a card authorization fails.
 
-From Kawaki Studios' remote engineering practice in New Delhi, founders on either budget track benefit from matching infrastructure complexity to validated revenue rather than pre-optimizing early. When a team hires us for a custom build, full marketing and product scopes typically cost ₹1,50,000 to ₹5,00,000 in India or $2,500 to $10,000 abroad across a 4 to 8 week window for standard builds, while full SaaS products sit at the top of that range or higher. Keeping raw third-party SaaS bills low frees capital for core engineering, distribution, and [AI SaaS MVP development](/solutions/ai-saas-mvp-development).
+From Kawaki Studios' remote engineering practice in New Delhi, founders on either budget track benefit from matching infrastructure complexity to validated revenue rather than pre-optimizing early. When a team hires us for a custom build, marketing and product scopes are quoted after discovery. A typical marketing website takes 4 to 8 weeks, while a full SaaS product needs a separate project plan. Keeping raw third-party SaaS bills low frees capital for core engineering, distribution, and [AI SaaS MVP development](/solutions/ai-saas-mvp-development).
 
 ## Choosing Your Low-Cost Stack: Free Tier vs. Paid PaaS vs. VPS
 
@@ -138,4 +138,4 @@ Yes, with normal guardrails. Clerk's free Hobby tier covers up to 50,000 Monthly
 
 ### How much does a professionally engineered SaaS MVP cost at Kawaki Studios?
 
-Most custom website and software builds at Kawaki Studios range from ₹1,50,000 to ₹5,00,000 in India or $2,500 to $10,000 abroad, with SaaS web applications typically sitting at the top of that range or higher depending on integrations, role permissions, and workflow scope. Projects are scoped cleanly and billed by milestone.
+Custom websites and software builds at Kawaki Studios are quoted after discovery, depending on integrations, role permissions and workflow scope. Projects are scoped cleanly and billed by milestone.

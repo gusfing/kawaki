@@ -163,7 +163,7 @@ function cityHubCopy(entry, profile) {
     ],
     faqs: [
       { q: `Do you have an office in ${city}?`, a: office(city, 'website and web app') },
-      { q: `How much does a website cost for ${article} ${city} business?`, a: `Most of our custom builds fall between ₹1,50,000 and ₹5,00,000, or $2,500 to $10,000 for clients abroad. For ${city} projects, as everywhere, each milestone is priced before work on it starts.` },
+      { q: `How much does a website cost for ${article} ${city} business?`, a: `For ${city} projects, we quote a new website after reviewing its scope. Each milestone is priced before work starts. Website care and local SEO plans start at ₹10,000/month and are separate from a new build.` },
       { q: `Which services do you offer in ${city}?`, a: `Custom websites, web applications, Shopify stores, mobile apps, AI automation, technical SEO and hacked site recovery. The pages below cover the ones ${city} clients ask about most.` },
       { q: `How do we start a project from ${city}?`, a: `Send a short brief through the contact page or on WhatsApp. We reply the same day with questions or a time for a call, and ${article} ${city} project starts with a discovery call.` }
     ]

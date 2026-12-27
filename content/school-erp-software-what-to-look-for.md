@@ -99,7 +99,7 @@ Standard off-the-shelf school management SaaS packages work smoothly when a sing
 Explore how we approach tailored web portals on our [school ERP development](/solutions/school-erp-development) and [web application development](/services/web-application-development) pages.
 
 ### Budget and timeline expectations
-For schools and education groups investing in custom web engineering, custom development builds at Kawaki Studios typically range from **₹1,50,000 to ₹5,00,000** in India, or **$2,500 to $10,000 USD** abroad, billed by milestone. Full multi-campus custom web applications with role-based permissions, fee ledgers, timetable engines, and legacy data migration typically sit at the top of that range or above, scoped explicitly during discovery before sprint work begins. Review our transparent [pricing overview](/pricing) for how milestones work.
+For schools and education groups investing in custom web engineering, development is quoted after discovery and billed by milestone. Multi-campus applications with role-based permissions, fee ledgers, timetable engines and legacy data migration are scoped before sprint work begins. Review our transparent [pricing overview](/pricing) for how milestones work.
 
 ---
 

@@ -15,8 +15,8 @@
     "start": "node scripts/start-all.js",
     "backend": "cd admin-dashboard/backend && npx tsx src/index.ts",
     "build:admin": "cd admin-dashboard/frontend && npm run build && node -e \"const fs = require('fs'); fs.cpSync('dist', '../../public/admin', { recursive: true });\"",
-    "build": "node scripts/minify-assets.js && node scripts/build-blog.js && node scripts/build-rss.js && node scripts/build-seo-pages.js && node scripts/build-directory.js && node scripts/build-sitemap.js && node scripts/stamp-assets.js && node scripts/check-writing.js && node scripts/audit-seo-pages.js && node scripts/audit-seo-content-quality.js && node scripts/audit-blog-links.js && node scripts/validate-sitemap.js && node scripts/build-for-vercel.js",
-    "vercel-build": "node scripts/minify-assets.js && node scripts/build-blog.js && node scripts/build-rss.js && node scripts/build-seo-pages.js && node scripts/build-directory.js && node scripts/build-sitemap.js && node scripts/stamp-assets.js && node scripts/check-writing.js && node scripts/audit-seo-pages.js && node scripts/audit-seo-content-quality.js && node scripts/audit-blog-links.js && node scripts/validate-sitemap.js && node scripts/build-for-vercel.js",
+    "build": "node scripts/minify-assets.js && npm run build:core && node scripts/build-blog.js && node scripts/build-rss.js && node scripts/build-seo-pages.js && node scripts/build-directory.js && node scripts/build-sitemap.js && node scripts/stamp-assets.js && node scripts/check-writing.js && node scripts/audit-seo-pages.js && node scripts/audit-seo-content-quality.js && node scripts/audit-blog-links.js && node scripts/validate-sitemap.js && node scripts/build-for-vercel.js",
+    "vercel-build": "node scripts/minify-assets.js && npm run build:core && node scripts/build-blog.js && node scripts/build-rss.js && node scripts/build-seo-pages.js && node scripts/build-directory.js && node scripts/build-sitemap.js && node scripts/stamp-assets.js && node scripts/check-writing.js && node scripts/audit-seo-pages.js && node scripts/audit-seo-content-quality.js && node scripts/audit-blog-links.js && node scripts/validate-sitemap.js && node scripts/build-for-vercel.js",
     "audit:blog-links": "node scripts/audit-blog-links.js",
     "rapid-index": "node scripts/rapid-index.js",
     "ping:cascade": "node scripts/ping-cascade.js",
@@ -37,7 +37,8 @@
     "content:images": "node scripts/trend-seo/generate-images.js",
     "content:qa-draft": "node scripts/trend-seo/qa-draft.js",
     "bridge:chrome": "node tools/chrome-bridge/server.js",
-    "chrome:cli": "node tools/chrome-bridge/cli.js"
+    "chrome:cli": "node tools/chrome-bridge/cli.js",
+    "build:core": "python3 -I templates/home/assemble.py && node scripts/build-inner.js && node scripts/build-services.js && node scripts/build-case-studies.js"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

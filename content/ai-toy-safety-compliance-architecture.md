@@ -184,9 +184,9 @@ Budgeting for custom digital engineering requires realistic expectations regardi
 
 | Project Scope | Typical Investment Range | Development Timeline | Key Deliverables |
 | :--- | :--- | :--- | :--- |
-| **Boutique Web Platform** | ₹1,50,000 to ₹3,00,000<br>($2,500 to $4,500 USD) | 4 to 8 weeks | Custom static architecture, responsive CSS, contact funnels, Schema markup |
-| **High-Intent Platform** | ₹3,00,000 to ₹5,00,000<br>($4,500 to $8,000 USD) | 4 to 8 weeks | Multi-page funnels, CMS integration, fast search indexing, interactive tools |
-| **Custom Web Application** | ₹5,00,000 and above<br>($8,000 to $10,000+ USD) | Milestone-based | User authentication, relational database, custom REST APIs, role permissions |
+| **Boutique Web Platform** | Get a quote after discovery | 4 to 8 weeks | Custom static architecture, responsive CSS, contact funnels, Schema markup |
+| **High-Intent Platform** | Get a quote after discovery | 4 to 8 weeks | Multi-page funnels, CMS integration, fast search indexing, interactive tools |
+| **Custom Web Application** | Get a quote after discovery | Milestone-based | User authentication, relational database, custom REST APIs, role permissions |
 
 Review our complete breakdown of investment tiers on our [Pricing Guide](/pricing).
 
