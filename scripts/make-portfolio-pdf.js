@@ -163,7 +163,7 @@ pages.push(page(contactPage, 'contact', `
     </div>
     <div>
       <p class="mono lbl">How it works</p>
-      <p class="small">Most custom builds cost ₹1,50,000 to ₹5,00,000, or $2,500 to $10,000 for clients outside India, billed by milestone. A typical marketing site takes 4 to 8 weeks. Web applications are scoped in discovery and sit at the top of that range or above.</p>
+      <p class="small">New custom websites and web apps are quoted after discovery and billed by milestone. A typical marketing site takes 4 to 8 weeks. Website care and local SEO plans start at ₹10,000/month; growth plans are ₹20,000/month.</p>
       <p class="small">Every milestone arrives on a staging link, and the repository is handed over at the end.</p>
     </div>
   </div>

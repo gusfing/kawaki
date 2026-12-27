@@ -10,7 +10,7 @@ status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-25"
 date: "2026-11-25T11:27:41.000Z"
-updated: "2026-12-02T11:58:42.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # Website Maintenance Services: What They Include
@@ -147,7 +147,7 @@ Typical industry costs vary depending on platform complexity and service levels:
 - **Basic Informational Sites:** Routine maintenance for standard company sites typically ranges from ₹5,000 to ₹15,000 per month in India ($100 to $300 monthly for international businesses). This covers core security updates, weekly backups, uptime tracking, and minimal content adjustments.
 - **Dynamic Web Apps and E-commerce:** Custom web applications, high-volume Shopify stores, or platforms with complex database workflows require deeper engineering oversight, usually ranging from ₹20,000 to ₹50,000 per month ($400 to $1,000 monthly abroad). This includes staging verification, database performance tuning, and guaranteed response windows.
 
-At Kawaki Studios, our full builds typically range from ₹1,50,000 to ₹5,00,000 ($2,500 to $10,000 abroad), and our maintenance agreements are structured around transparent sprint milestones and scheduled checkups.
+At Kawaki Studios, Essential website care and local SEO is ₹10,000/month; Growth with SEO, website updates and content is ₹20,000/month. A new custom build is quoted separately after discovery. See [pricing](/pricing).
 
 ---
 

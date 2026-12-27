@@ -42,7 +42,7 @@ svc = [f'<li><a class="row svc" href="{href}"><h3 class="row__name">{name}</h3><
 
 faq = [
     ("How much does a custom website or web application cost?",
-     "Most custom builds fall between \u20b91,50,000 and \u20b95,00,000 for Indian startups and growing brands, or between $2,500 and $10,000 for international founders. The final figure depends on scope, interactive complexity and integrations such as headless Shopify, custom APIs or AI automation. Work is billed against fixed milestones, so the price of each stage is agreed before it starts."),
+     "Essential website care and local SEO is ₹10,000/month. Growth, with SEO, website updates and content, is ₹20,000/month. A new website, application or custom project is quoted separately by milestone after discovery."),
     ("What is a web application?",
      "A web application is a website that does the work of software: people sign in, enter data and get results back, all in the browser with nothing to install. School portals, booking systems, course platforms and internal dashboards are all web applications. NextSchool ERP and NursePass are two that we built."),
     ("Can you fix a hacked WordPress site?",

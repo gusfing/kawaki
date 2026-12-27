@@ -25,6 +25,8 @@ const EXT = '<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focu
 const row = (href, name, desc) => `<li><a class="row svc" href="${href}"><h3 class="row__name">${S.esc(name)}</h3><span class="svc__desc">${S.esc(desc)}</span>${S.ROW_GO}</a></li>`;
 
 const SERVICE_CATALOG = {
+    'woocommerce-development': { href: '/woocommerce-development', name: 'WooCommerce development', desc: 'Custom stores, catalogue management and mobile product discovery.' },
+    'website-performance-optimization': { href: '/services/website-performance-optimization', name: 'Website performance optimization', desc: 'Measure and improve rendering, images and template performance.' },
     'custom-web-development': {
         href: '/services/custom-web-development',
         name: 'Custom web development',
@@ -62,7 +64,7 @@ const CASE_SERVICE_MAP = {
     'decor-lab': ['custom-web-development'],
     'urbanland': ['custom-web-development'],
     'fintech-roi-calculator': ['custom-web-development'],
-    'bazzaro': ['shopify-development', 'shopify-seo'],
+    'bazzaro': ['woocommerce-development', 'website-performance-optimization'],
     'nextschool-erp': ['web-application-development'],
     'nursepass': ['web-application-development'],
     'pixza': ['web-application-development', 'ai-saas-mvp-development'],

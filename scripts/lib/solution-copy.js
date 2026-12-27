@@ -96,8 +96,8 @@ const S = {
     faqs: [['Where should our videos be hosted?', 'On a video host or CDN suited to streaming, not on the website server. The media production website then loads each video at the right size for the screen.'], ['Can we add new projects ourselves?', 'Yes. Projects are added through a simple editor, and the media production site lays them out automatically.']]
   },
   'fashion-ecommerce-development': {
-    h1: 'Fashion ecommerce development', meta: 'Fashion ecommerce development from Kawaki Studios: Shopify stores built around photography, collections and size details, as with BAZZARO.',
-    overview: 'Fashion ecommerce development at Kawaki Studios starts with the photography and the collections, then makes buying easy: clear sizes, quick browsing and a short path to checkout. BAZZARO\'s custom Shopify storefront is one we built.',
+    h1: 'Fashion ecommerce development', meta: 'Fashion ecommerce development from Kawaki Studios: Online stores built around photography, collections and product details, as with BAZZARO.',
+    overview: 'Fashion ecommerce development at Kawaki Studios starts with the photography and the collections, then makes buying easy: clear sizes, quick browsing and a short path to checkout. BAZZARO\'s Next.js storefront with WooCommerce is one we built.',
     cards: [C('Photography leads', 'Layouts that let the product images carry the store.'), C('Collections that browse well', 'Filters and drops that are quick on a phone.'), C('Sizes answered', 'Measurements and materials before shoppers have to ask.')],
     challengeTitle: 'What fashion stores need',
     challenge: 'Fashion shoppers browse visually, on phones, and leave when sizes or materials are unclear. A fashion ecommerce store should feel like a lookbook while answering the practical questions that stop a purchase.',
@@ -142,7 +142,7 @@ function solutionCopy(entry) {
     archTitle: 'How the project runs',
     archDesc: `Four stages, with every milestone of the ${nm} project on a staging link you can open and review.`,
     processSteps: c.steps || HEALTH_STEPS,
-    faqs: c.faqs.map(([q, a]) => ({ q, a })).concat([{ q: `How much does ${nm} cost?`, a: `Most of our custom builds fall between ₹1,50,000 and ₹5,00,000, or $2,500 to $10,000 abroad. For ${nm}, the exact figure follows discovery, and each milestone is priced before it starts.` }])
+    faqs: c.faqs.map(([q, a]) => ({ q, a })).concat([{ q: `How much does ${nm} cost?`, a: `For ${nm}, the quote follows discovery, and each milestone is priced before it starts. New projects are separate from our monthly website care plans.` }])
   };
 }
 const solutionH1 = entry => (S[entry.kawakiUrl.replace('/solutions/', '')] || {}).h1;

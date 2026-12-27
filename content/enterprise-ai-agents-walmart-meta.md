@@ -9,7 +9,7 @@ tags: ["AI Agents", "Engineering", "Architecture", "Guides"]
 featuredImage: "/assets/images/blog/enterprise-ai-agents-walmart-meta-cover.jpg"
 status: "published"
 date: "2026-11-26T21:21:52.000Z"
-updated: "2026-12-01T13:15:02.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # Enterprise AI agents: Walmart and Meta catalog integration
@@ -118,9 +118,9 @@ Here is how typical project budgets break down at Kawaki Studios:
 
 | Project Tier | Investment Range | Typical Timeline | Core Deliverables |
 | :--- | :--- | :--- | :--- |
-| **Boutique Marketing Site** | ₹1,50,000 to ₹3,00,000 ($2,500 to $4,500 USD) | 4 to 8 weeks | Custom static architecture, responsive styling, contact forms, Schema markup |
-| **High Intent Business Platform** | ₹3,00,000 to ₹5,00,000 ($4,500 to $8,000 USD) | 4 to 8 weeks | Multi-page service funnels, automated sitemaps, rapid indexing hooks, analytics |
-| **Full Stack Web Application** | ₹5,00,000+ ($8,000 to $10,000+ USD) | Milestone-based | User authentication, SQLite or PostgreSQL backend, REST APIs, custom workflows |
+| **Boutique Marketing Site** | Get a quote after discovery | 4 to 8 weeks | Custom static architecture, responsive styling, contact forms, Schema markup |
+| **High Intent Business Platform** | Get a quote after discovery | 4 to 8 weeks | Multi-page service funnels, automated sitemaps, rapid indexing hooks, analytics |
+| **Full Stack Web Application** | Get a quote after discovery | Milestone-based | User authentication, SQLite or PostgreSQL backend, REST APIs, custom workflows |
 
 You can explore our transparent pricing model in detail on our [Pricing Guide](/pricing).
 

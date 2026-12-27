@@ -431,6 +431,8 @@
       'ai-search-optimization': 'AI search or SEO', 'wordpress-malware-removal': 'Hacked site cleanup'
     };
     if (fromLink && SERVICE[fromLink]) get('service').value = SERVICE[fromLink];
+    var selectedPlan = { essential: 'Essential', growth: 'Growth', custom: 'Custom' }[new URLSearchParams(location.search).get('plan')];
+    if (selectedPlan && get('budget')) get('budget').value = selectedPlan;
     var status = $('[data-brief-status]', brief);
     var label = $('[data-brief-label]', brief);
     var fail = function (msg, field) {

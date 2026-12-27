@@ -10,7 +10,7 @@ status: "published"
 author: "Kunal Sharma"
 scheduledDate: "2026-11-05"
 date: "2026-11-26T11:08:51.000Z"
-updated: "2026-12-19T00:55:00.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # Shopify Migration Checklist: Data, URLs, Redirects and Testing
@@ -115,7 +115,7 @@ The primary reason Shopify stores slow down over time is the unmonitored install
 - Defer non-critical analytics tags, chat widgets, and marketing pixels so they do not block main-thread DOM rendering during initial page load.
 
 ### Pricing and Investment Expectations
-At Kawaki Studios, our custom development builds typically range from ₹1,50,000 to ₹5,00,000 in India, or $2,500 to $10,000 for overseas clients. Full-scale web applications sit at the top of that range or above, billed by clear milestone deliverables. A typical custom build takes 4 to 8 weeks from architectural design to deployment.
+At Kawaki Studios, new development builds and replatforming projects are quoted after discovery, billed by agreed milestone deliverables. A typical custom build takes 4 to 8 weeks from architectural design to deployment.
 
 You can inspect our transparent pricing structure on our [Pricing Guide](/pricing).
 
@@ -192,4 +192,4 @@ Legacy blogs often live under paths such as `/articles/post-slug`, `/2024/05/pos
 
 A successful Shopify migration is an engineering discipline that balances data precision with organic search continuity. By auditing catalog attributes early, mapping 1-to-1 redirect rules, and auditing checkout webhooks before launch, your store can transition smoothly without sacrificing revenue.
 
-If you are planning an upcoming store replatforming, explore our [Shopify Development Services](/services/shopify-development), see how we built the [BAZZARO Shopify store](/case-studies/bazzaro), review our [website redesign SEO checklist](/blog/website-redesign-checklist-keep-your-rankings) or reach out directly through our [Contact Page](/contact) to review your store architecture.
+If you are planning an upcoming store replatforming, explore our [Shopify Development Services](/services/shopify-development), see how we built the [BAZZARO ecommerce store](/case-studies/bazzaro), review our [website redesign SEO checklist](/blog/website-redesign-checklist-keep-your-rankings) or reach out directly through our [Contact Page](/contact) to review your store architecture.

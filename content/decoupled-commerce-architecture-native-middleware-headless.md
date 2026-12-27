@@ -8,7 +8,7 @@ tags: ["Ecommerce", "Headless Shopify", "Web Architecture", "Engineering"]
 featuredImage: "/assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover.jpg"
 status: "published"
 date: "2026-11-26T15:32:50.000Z"
-updated: "2026-12-19T00:55:00.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # Decoupled Commerce Architecture: A Plain Guide
@@ -77,7 +77,7 @@ Decoupled commerce focuses on a lean, static front end communicating directly wi
 | **Initial TTFB** | 300ms to 800ms | 200ms to 600ms | Under 100ms (Edge CDN) |
 | **Hosting Complexity** | Managed entirely by vendor | Multiple servers and cache tiers | Static edge CDN with serverless APIs |
 | **Build Timeline** | 4 to 8 weeks | 12 to 24 weeks | 4 to 8 weeks |
-| **Typical Investment** | ₹1,50,000 to ₹3,00,000 ($2,500 to $4,500) | ₹8,00,000+ ($12,000+) | ₹3,00,000 to ₹5,00,000 ($4,500 to $8,000) |
+| **Typical Investment** | Get a quote after discovery | Get a quote after discovery | Get a quote after discovery |
 | **Developer Autonomy** | Constrained by theme engine | Complete, but heavy coordination | Complete autonomy over presentation |
 
 ---
@@ -152,9 +152,9 @@ Budgeting for a decoupled commerce architecture requires clarity. Because decoup
 
 At Kawaki Studios, our projects operate on transparent, milestone-based pricing:
 
-* **Custom Native Shopify Theme:** ₹1,50,000 to ₹3,00,000 ($2,500 to $4,500 USD). Ideal for brands needing distinct visual identity, fast page loads, and simple administration. Typical timeline: 4 to 8 weeks.
-* **Custom Decoupled Storefront:** ₹3,00,000 to ₹5,00,000 ($4,500 to $8,000 USD). Ideal for brands demanding sub-100ms edge speeds, custom lookbooks, or multi-platform integration. Typical timeline: 4 to 8 weeks.
-* **Complex Multi-Platform Web Applications:** Starting at ₹5,00,000 ($8,00,000 to $10,000+ USD) for custom B2B ordering portals or custom database integrations.
+* **Custom Native Shopify Theme:** Get a quote after discovery. Ideal for brands needing distinct visual identity, fast page loads, and simple administration. Typical timeline: 4 to 8 weeks.
+* **Custom Decoupled Storefront:** Get a quote after discovery. Ideal for brands demanding sub-100ms edge speeds, custom lookbooks, or multi-platform integration. Typical timeline: 4 to 8 weeks.
+* **Complex Multi-Platform Web Applications:** Get a quote after discovery for custom B2B ordering portals or custom database integrations.
 
 Review our complete fee schedule on our [Pricing Guide](/pricing).
 

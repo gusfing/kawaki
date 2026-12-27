@@ -190,7 +190,7 @@ const OVERRIDES = {
     faqs: [
       { q: 'What should a website maintenance agreement include?', a: 'A clear agreement states which stack components are covered, response windows for outages versus small edits, backup frequency and storage location, staging rules, and how unused hours or extra work are handled.' },
       { q: 'Do you maintain Next.js apps as well as WordPress sites?', a: 'Yes. We run patch workflows for Next.js and Node.js applications as well as custom WordPress and Shopify stores.' },
-      { q: 'How are website maintenance packages priced?', a: 'Maintenance retainers are scoped after reviewing your codebase, hosting setup, and monthly change volume, billed monthly with no long lock-in contracts.' }
+      { q: 'How are website maintenance packages priced?', a: 'Essential is ₹10,000/month for website care and local SEO; Growth is ₹20,000/month for SEO, website updates and content. Exact scope is agreed after review.' }
     ]
   },
 
@@ -624,6 +624,7 @@ const OVERRIDES = {
     faqs: [
       { q: 'Can a studio with one office rank in other cities?', a: 'Yes, by clearly serving clients remotely where appropriate and building genuinely useful city or industry pages, without fabricating fake physical branch addresses.' },
       { q: 'How is local SEO different from Google Business Profile optimization?', a: 'Google Business Profile optimization focuses specifically on your Maps listing; local SEO also fixes your website location architecture, internal links, schema, and regional search pages.' },
+      { q: 'Do you offer monthly local SEO support?', a: 'Yes. Essential combines website care and local SEO for ₹10,000/month. Growth covers SEO, website updates and content for ₹20,000/month. Scope is agreed for your business.' },
       { q: 'Do you guarantee top-3 Google Maps pack placement?', a: 'No. Map rankings depend heavily on searcher proximity and real customer review velocity alongside technical alignment.' }
     ]
   },
@@ -653,7 +654,7 @@ const OVERRIDES = {
       S(4, 'Launch and handoff', 'Redirects, sitemap, and performance checks verified before transferring ownership.')
     ],
     faqs: [
-      { q: 'How much does web development cost at Kawaki Studios?', a: 'Most custom websites fall between ₹1,50,000 and ₹5,00,000 in India, or $2,500 to $10,000 for clients abroad. Web applications with sign-in and custom backends sit at the top of that range or above.' },
+      { q: 'How much does web development cost at Kawaki Studios?', a: 'New custom websites and web apps are quoted separately after discovery, according to content, user roles and integrations. Each milestone is agreed before work starts.' },
       { q: 'How long does a typical marketing website take?', a: 'A standard custom marketing website typically takes 4 to 8 weeks from discovery to launch; larger web applications are scoped after discovery.' },
       { q: 'Who owns the source code after launch?', a: 'You receive the full Git repository, design files, and setup documentation once the final milestone is settled, with no recurring license lock-in.' }
     ]
@@ -685,7 +686,7 @@ const OVERRIDES = {
     ],
     faqs: [
       { q: 'Should our store use Shopify Liquid or headless Next.js?', a: 'Most D2C brands are better served by a clean custom Liquid theme, which is faster to launch and easier to edit. Headless makes sense only when custom UX, multi-market routing, or ERP complexity hits Liquid limits.' },
-      { q: 'What does an ecommerce build cost?', a: 'Most custom storefronts sit within our ₹1,50,000 to ₹5,00,000 ($2,500 to $10,000 abroad) build range, with complex headless or multi-system builds at the top of that range or above.' },
+      { q: 'What does an ecommerce build cost?', a: 'Custom storefronts are quoted after catalogue and integration review. More complex headless or multi-system builds are scoped by milestone.' },
       { q: 'Can you migrate our existing products, customers, and URLs?', a: 'Yes. We export catalogues cleanly, build 301/308 redirect maps for every old collection and product URL, and verify test orders before launch.' }
     ]
   },
@@ -748,7 +749,7 @@ const OVERRIDES = {
     faqs: [
       { q: 'Should we fix our WooCommerce site or migrate to Shopify?', a: 'Keep WooCommerce if you need custom WordPress content workflows or complex PHP/checkout customization; move to Shopify if plugin maintenance and hosting overhead outweigh those benefits.' },
       { q: 'Can you clean up and speed up an existing slow WooCommerce store?', a: 'Yes. We audit slow database queries, autoloaded options, and heavy theme scripts on staging before applying targeted fixes.' },
-      { q: 'How much does a custom WooCommerce build cost?', a: 'Custom builds typically sit in our ₹1,50,000 to ₹5,00,000 ($2,500 to $10,000 abroad) range depending on catalogue structure and external integrations.' }
+      { q: 'How much does a custom WooCommerce build cost?', a: 'Custom WooCommerce builds are quoted by catalogue structure, content and external integrations after discovery.' }
     ]
   }
 };

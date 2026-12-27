@@ -64,7 +64,7 @@ Run that same evaluation suite every time you swap model versions, adjust chunki
 
 ## How pricing works and what actually moves the cost
 
-Every chatbot project is quoted per scope, because a single-channel FAQ widget plugged into 40 markdown pages is a very different build from a multi-channel assistant connected to internal order databases and WhatsApp webhooks. On our [pricing](/pricing) page, most custom builds at Kawaki Studios fall in the ₹1,50,000 to ₹5,00,000 range in India, or $2,500 to $10,000 for international clients, billed by milestone. Complex web apps and multi-tool assistants sit at the top of that range or above depending on integrations and compliance requirements.
+Every chatbot project is quoted per scope, because a single-channel FAQ widget plugged into 40 markdown pages is a very different build from a multi-channel assistant connected to internal order databases and WhatsApp webhooks. At Kawaki Studios, custom builds are quoted by milestone after discovery. Complex web apps and multi-tool assistants depend on integrations and compliance requirements; see our [pricing](/pricing) page.
 
 Here are the four variables that push a quote up or down:
 

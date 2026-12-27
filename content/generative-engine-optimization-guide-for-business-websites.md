@@ -8,7 +8,7 @@ tags: ["GEO", "AI Search", "Technical SEO", "Engineering"]
 featuredImage: "/assets/images/blog/generative-engine-optimization-guide-for-business-websites-cover.jpg"
 status: "published"
 date: "2026-11-26T15:33:05.000Z"
-updated: "2026-11-27T11:52:22.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # Generative Engine Optimization: A Plain Guide
@@ -133,9 +133,9 @@ Optimizing web infrastructure for generative search requires careful technical e
 
 At Kawaki Studios, our work is billed on clear milestones with fixed pricing:
 
-* **Technical and AI Visibility Audit:** ₹1,50,000 to ₹2,50,000 ($2,500 to $4,000 USD). A comprehensive review of crawlability, entity schema architecture, content groundability, and competitive citation gaps. Typical timeline: 2 to 3 weeks.
-* **Full Technical SEO and GEO Implementation:** ₹3,00,000 to ₹5,00,000 ($4,500 to $8,000 USD). Implementation of clean static templates, deep Schema.org structured data, performance optimization, and content restructuring. Typical timeline: 4 to 8 weeks.
-* **Custom Enterprise Web Applications:** Starting at ₹5,00,000 ($8,000 to $10,000+ USD) for custom client portals, custom product databases, or multi-platform architectures.
+* **Technical and AI Visibility Audit:** Get a quote after discovery. A comprehensive review of crawlability, entity schema architecture, content groundability, and competitive citation gaps. Typical timeline: 2 to 3 weeks.
+* **Full Technical SEO and GEO Implementation:** Get a quote after discovery. Implementation of clean static templates, deep Schema.org structured data, performance optimization, and content restructuring. Typical timeline: 4 to 8 weeks.
+* **Custom Enterprise Web Applications:** Get a quote after discovery for custom client portals, custom product databases, or multi-platform architectures.
 
 Review our complete pricing details on our [Pricing Guide](/pricing).
 

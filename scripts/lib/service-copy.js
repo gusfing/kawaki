@@ -196,7 +196,7 @@ const COPY = {
     arch: `Four stages. Every milestone of ${n} lands on a staging link you can open and review before anything goes live.`,
     steps: [STEP(1, 'Discovery', 'Goals, content and integrations written down before design starts.'), STEP(2, 'Design', 'Layouts and components designed and reviewed on real content.'), STEP(3, 'Build', 'Templates coded in milestones, each deployed to staging.'), STEP(4, 'Launch', 'Redirects, analytics and checks, then handoff of the repository.')],
     faqs: [
-      { q: `How much does ${n} cost?`, a: `Most of our builds fall between ₹1,50,000 and ₹5,00,000, or $2,500 to $10,000 for clients abroad. Where ${n} sits in that range depends on the templates, integrations and content work involved.` },
+      { q: `How much does ${n} cost?`, a: `We quote ${n} after reviewing the templates, integrations and content work involved. Each milestone is priced in writing; ongoing website care is a separate monthly plan.` },
       { q: `How long does ${n} take?`, a: `A typical site takes 4 to 8 weeks from discovery to launch. Larger ${n} projects are scheduled after discovery, once the integrations and content are known.` },
       { q: 'Will we be able to edit the site ourselves?', a: `Yes. ${N} includes an editing setup that suits your team, whether a headless CMS, WordPress or simple Markdown files, plus a short guide.` },
       { q: 'What happens to our current rankings?', a: `Every existing URL is mapped and redirected, titles and structured data are carried over, and the launch is checked in Search Console. ${N} is planned so rankings move with the site.` }

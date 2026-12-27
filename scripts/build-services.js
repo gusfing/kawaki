@@ -35,7 +35,8 @@ function caseItem(c, i) {
 function page(s) {
   const pagePath = `/services/${s.slug}`;
   const url = S.SITE + pagePath;
-  const words = s.name.split(' ');
+  const heading = s.h1 || s.name;
+  const words = heading.split(' ');
   const cut = Math.ceil(words.length / 2);
   const h1 = `<span class="hl">${e(words.slice(0, cut).join(' '))}</span>
                         <span class="hl">${e(words.slice(cut).join(' '))}<span class="glyph glyph--badge" aria-hidden="true">${S.ASTERISK}</span></span>`;
@@ -48,7 +49,7 @@ function page(s) {
             <div class="wrap">
                 ${S.crumbsHtml([['Services', '/services'], [s.name, pagePath]])}
                 <div class="phero__row grid">
-                    <h1 class="phero__title${s.name.length > 26 ? ' phero__title--long' : ''}" id="page-title">
+                    <h1 class="phero__title${heading.length > 26 ? ' phero__title--long' : ''}" id="page-title">
                         ${h1}
                     </h1>
                     <div class="phero__side">

@@ -8,6 +8,7 @@ tags: ["Engineering", "Web Development", "Guides"]
 featuredImage: "/assets/images/blog/how-to-outsource-web-development-to-india-cover.jpg"
 status: "published"
 date: "2026-11-27T11:43:42.000Z"
+updated: "2026-12-27T12:30:17.272Z"
 ---
 
 # How to Outsource Web Development to India
@@ -131,9 +132,9 @@ Here is a realistic breakdown of investment levels when partnering with a reputa
 
 | Project Scope | Typical Investment Range | Development Timeline | Key Deliverables |
 | :--- | :--- | :--- | :--- |
-| **Boutique Marketing Site** | ₹1,50,000 to ₹3,00,000<br>($2,500 to $4,500 USD) | 4 to 8 weeks | Custom static architecture, responsive CSS, contact funnels, Schema markup |
-| **High-Intent Platform** | ₹3,00,000 to ₹5,00,000<br>($4,500 to $8,000 USD) | 4 to 8 weeks | Multi-page funnels, CMS integration, fast search indexing, interactive tools |
-| **Custom Web Application** | ₹5,00,000 and above<br>($8,000 to $10,000+ USD) | Milestone-based | User authentication, relational database, custom REST APIs, role permissions |
+| **Boutique Marketing Site** | Get a quote after discovery | 4 to 8 weeks | Custom static architecture, responsive CSS, contact funnels, Schema markup |
+| **High-Intent Platform** | Get a quote after discovery | 4 to 8 weeks | Multi-page funnels, CMS integration, fast search indexing, interactive tools |
+| **Custom Web Application** | Get a quote after discovery | Milestone-based | User authentication, relational database, custom REST APIs, role permissions |
 
 Compare these figures to standard domestic rates in North America or Western Europe, where equivalent custom web applications routinely command $25,000 to $60,000. Outsourcing to an experienced Indian studio provides substantial capital efficiency while preserving first-rate technical execution.
 
