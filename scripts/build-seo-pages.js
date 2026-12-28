@@ -281,7 +281,10 @@ function generateDifferentiatedContent(entry) {
     archTitle,
     archDesc,
     processSteps,
-    faqs
+    faqs,
+    // Individual, SERP-reviewed registry entries can override their own editorial copy.
+    // Entries without an override keep the existing service/city content unchanged.
+    ...(entry.editorialCopy || {})
   };
 }
 
@@ -330,6 +333,11 @@ function getRelatedPages(entry) {
   const seen = new Set();
   picks = picks.filter(e => e.kawakiUrl !== currentUrl && !seen.has(e.kawakiUrl) && seen.add(e.kawakiUrl));
   const rel = picks.slice(0, 5).map(e => ({ title: e.h1 || e.title, url: e.kawakiUrl, badge: short(e) }));
+  for (const resource of entry.editorialLinks || []) {
+    if (resource.url !== currentUrl && /^\/[a-z0-9/-]+$/.test(resource.url) && !rel.some(r => r.url === resource.url)) {
+      rel.push(resource);
+    }
+  }
   rel.push({ title: 'Every page on the site', url: '/directory', badge: 'Services, cities, guides and case studies, in one index.' });
   return rel;
 }
