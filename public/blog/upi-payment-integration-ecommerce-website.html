@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content="Kawaki Blog Engine" />
+    <title>UPI Payment Integration for Ecommerce Websites: Checklist | Kawaki Studios</title>
+    <meta name="description" content="Learn how to integrate UPI into an Indian ecommerce website, choose mobile Intent and desktop QR, verify payments and test checkout failures." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://kawaki.co.in/blog/upi-payment-integration-ecommerce-website" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://kawaki.co.in/blog/upi-payment-integration-ecommerce-website" />
+    <meta property="og:title" content="UPI Payment Integration for Ecommerce Websites: Checklist | Kawaki Studios" />
+    <meta property="og:description" content="Learn how to integrate UPI into an Indian ecommerce website, choose mobile Intent and desktop QR, verify payments and test checkout failures." />
+    <meta property="og:site_name" content="Kawaki Studios" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://kawaki.co.in/assets/images/blog/upi-payment-integration-ecommerce-verified-flow.jpg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content="Illustrated UPI checkout with saved order, customer authorisation, gateway status, merchant verification and separate fulfilment or review outcomes" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@kawakistudios" />
+    <meta name="twitter:title" content="UPI Payment Integration for Ecommerce Websites: Checklist | Kawaki Studios" />
+    <meta name="twitter:description" content="Learn how to integrate UPI into an Indian ecommerce website, choose mobile Intent and desktop QR, verify payments and test checkout failures." />
+    <meta name="twitter:image" content="https://kawaki.co.in/assets/images/blog/upi-payment-integration-ecommerce-verified-flow.jpg" />
+    <meta name="twitter:image:alt" content="Illustrated UPI checkout with saved order, customer authorisation, gateway status, merchant verification and separate fulfilment or review outcomes" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://kawaki.co.in/blog/upi-payment-integration-ecommerce-website#article",
+          "headline": "UPI Payment Integration for Ecommerce Websites: Checklist",
+          "description": "Learn how to integrate UPI into an Indian ecommerce website, choose mobile Intent and desktop QR, verify payments and test checkout failures.",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://kawaki.co.in/assets/images/blog/upi-payment-integration-ecommerce-verified-flow.jpg",
+            "contentUrl": "https://kawaki.co.in/assets/images/blog/upi-payment-integration-ecommerce-verified-flow.jpg",
+            "width": 1376,
+            "height": 768,
+            "caption": "Kawaki Studios original diagram showing how a UPI transaction becomes a confirmed ecommerce order."
+          },
+          "citation": [
+            "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2302664&lang=1&reg=3",
+            "https://www.npci.org.in/what-we-do/upi/faqs",
+            "https://developers.google.com/pay/india/api/web/intro",
+            "https://razorpay.com/docs/payments/payment-methods/upi",
+            "https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps",
+            "https://razorpay.com/docs/webhooks"
+          ],
+          "inLanguage": "en",
+          "datePublished": "2026-12-28T03:12:00.000Z",
+          "dateModified": "2026-12-28T06:32:20.000Z",
+          "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [
+              "#page-title",
+              ".art__lede",
+              "#articleContent > p:first-of-type"
+            ]
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://kawaki.co.in/about#founder",
+            "name": "Kunal Sharma",
+            "url": "https://kawaki.co.in/about",
+            "jobTitle": "Founder",
+            "worksFor": {
+              "@type": "Organization",
+              "@id": "https://kawaki.co.in/#organization",
+              "name": "Kawaki Studios"
+            }
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://kawaki.co.in/#organization",
+            "name": "Kawaki Studios",
+            "url": "https://kawaki.co.in",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://kawaki.co.in/assets/images/kawaki-logo.png",
+              "width": 192,
+              "height": 192
+            }
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://kawaki.co.in/blog/upi-payment-integration-ecommerce-website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kawaki.co.in/blog/upi-payment-integration-ecommerce-website#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://kawaki.co.in"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://kawaki.co.in/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "UPI Payment Integration for Ecommerce Websites: Checklist",
+              "item": "https://kawaki.co.in/blog/upi-payment-integration-ecommerce-website"
+            }
+          ]
+        },
+        {
+          "@id": "https://kawaki.co.in/blog/upi-payment-integration-ecommerce-website#faq",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How can UPI be used in ecommerce?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "An Indian ecommerce merchant can accept UPI through an eligible bank or payment provider integration. The customer authorises payment using the provider-supported flow, and the merchant verifies the corresponding payment against its order before confirming it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I add UPI to a website without a custom API integration?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A compatible, maintained ecommerce plugin or hosted checkout may support UPI without custom payment interface development. Verify business onboarding, available UPI flows and order-status synchronisation for your platform before choosing that route."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is a UPI screenshot enough to mark an order paid?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It does not establish that the correct merchant has received the correct amount for the correct order. Check the transaction against authenticated current provider or bank records before fulfilment."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if payment is deducted but the customer sees a pending order?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Keep the order pending until its status is reconciled through the provider's documented interfaces. Provide the customer with the existing order reference and a secure support route; avoid an unnecessary second attempt before checking the first."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between UPI Intent and dynamic QR?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Intent passes the customer to an eligible payment app on a supported device. Dynamic QR presents transaction-specific payment details that the customer can scan with a supported app. Available methods depend on provider and device eligibility."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <meta name="theme-color" content="#23003F" />
+    <link rel="preload" href="/assets/fonts/bricolage-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/bricolage-text.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/site.css?v=449b4f536c" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script>(function(){try{var d=document.documentElement;if(/bot|crawl|spider|slurp|inspectiontool|headless/i.test(navigator.userAgent))return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(sessionStorage.getItem('kw_pl'))return;sessionStorage.setItem('kw_pl','1');d.classList.add('pl-on');}catch(e){}})();</script>
+    <script>
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "yyqy7vt939");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXBT5LVH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0PLHXYHXD"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-X0PLHXYHXD');
+    </script>
+</head>
+<body class="inner">
+    <div class="pl" aria-hidden="true">
+        <div class="pl__mark"><span class="pl__badge"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 6v28M8 13l24 14M8 27l24-14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span class="pl__word">Kawaki Studios</span></div>
+        <p class="pl__meta">Web engineering studio, New Delhi</p>
+    </div>
+    <script>(function(){var d=document.documentElement;if(!d.classList.contains('pl-on'))return;var t0=Date.now(),done=false;function end(){if(done)return;done=true;setTimeout(function(){d.classList.add('pl-out');try{document.dispatchEvent(new Event('kawaki:intro-done'));}catch(e){}setTimeout(function(){d.classList.remove('pl-on','pl-out');},750);},Math.max(0,900-(Date.now()-t0)));}if(document.readyState==='complete')end();else{addEventListener('load',end,{once:true});setTimeout(end,1200);}})();</script>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="pathbar" aria-hidden="true"><span></span></div>
+
+    <header class="nav-wrapper" id="globalNav">
+        <nav aria-label="Primary">
+            <a href="/" class="nav-left" aria-label="Kawaki Studios, home"><span class="logo" aria-hidden="true"></span></a>
+            <a class="nav-center draw" href="mailto:hello@kawaki.co.in">hello@kawaki.co.in</a>
+            <a class="nav-cta btn btn--sm" href="/contact">Start a project<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <button type="button" class="nav-right" id="menuToggleBtn" aria-expanded="false" aria-controls="fullscreenMenu" aria-label="Open menu">
+                <span id="menu-toggle-text">MENU</span>
+                <span id="menu-toggle-icon" aria-hidden="true"><span class="bar bar-top"></span><span class="bar bar-bottom"></span></span>
+            </button>
+        </nav>
+    </header>
+
+    <div class="fullscreen-menu" id="fullscreenMenu" style="display: none; opacity: 0; pointer-events: none;">
+        <div class="menu-overlay-layer"></div>
+        <div class="menu-overlay-layer"></div>
+        <div class="menu-content-wrapper">
+            <span class="span-menu">kawaki</span>
+            <div class="menu-layout">
+                <nav class="menu-col menu-col-left" aria-label="Site">
+                    <div class="main-menu-links" id="mainMenuPrimary">
+                        <ul>
+                            <li data-img="/assets/images/kawaki-home-preview.jpg" data-tag="Home" data-desc="Studio overview and recent work">
+                                <a href="/"><span class="menu-text">Home</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/lms-ecosystem/hero.webp" data-tag="About" data-desc="Who builds your project, and how">
+                                <a href="/about"><span class="menu-text">About</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/bazzaro/hero.webp" data-tag="Services" data-desc="Websites, web apps, Shopify, automation, security">
+                                <a href="/services" id="menuServicesTrigger" class="menu-services-trigger" aria-haspopup="true" aria-expanded="false">
+                                    <span class="menu-text">Services</span>
+                                    <span class="menu-expand-badge" aria-hidden="true">+</span>
+                                </a>
+                            </li>
+                            <li data-img="/assets/images/kawaki-home-preview.jpg" data-tag="Pricing" data-desc="Website care and growth plans">
+                                <a href="/pricing"><span class="menu-text">Pricing</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/nursepass/hero.webp" data-tag="Work" data-desc="Case studies with the full write-up">
+                                <a href="/case-studies"><span class="menu-text">Work</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Journal" data-desc="Notes on engineering, Shopify and AI">
+                                <a href="/blog" aria-current="page"><span class="menu-text">Journal</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/decor-lab/hero.webp" data-tag="Contact" data-desc="Book a 15 minute call">
+                                <a href="/contact"><span class="menu-text">Contact</span></a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="main-menu-services" id="mainMenuServices" style="display: none; opacity: 0;">
+                        <div class="menu-services-topbar">
+                            <button type="button" class="menu-services-back-btn" id="menuServicesBackBtn">
+                                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3.5M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span>Back</span>
+                            </button>
+                            <span class="menu-services-header-title">Services</span>
+                            <a href="/services" class="menu-services-hub-link">All services</a>
+                        </div>
+                        <div class="menu-services-grid">
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Web and commerce</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/kala-design/hero.webp" data-tag="Custom web development" data-desc="Hand-built company and marketing sites"><a href="/services/custom-web-development">Custom web development</a></li>
+                                    <li data-img="/assets/images/case-studies/lms-ecosystem/hero.webp" data-tag="Web applications" data-desc="Portals, dashboards and internal tools"><a href="/services/web-application-development">Web application development</a></li>
+                                    <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Shopify" data-desc="Custom themes and headless storefronts"><a href="/services/shopify-development">Shopify development</a></li>
+                                    <li data-img="/assets/images/case-studies/decor-lab/hero.webp" data-tag="WordPress" data-desc="Lean custom themes"><a href="/services/wordpress-development">WordPress development</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">AI and search</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/pixza/hero.webp" data-tag="AI automation" data-desc="n8n and Make.com workflows"><a href="/services/ai-automation">AI automation</a></li>
+                                    <li data-img="/assets/images/case-studies/kova/hero.webp" data-tag="AI search" data-desc="Being read and cited by AI search tools"><a href="/services/ai-search-optimization">AI search optimization</a></li>
+                                    <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Technical SEO" data-desc="Architecture, URLs and schema"><a href="/technical-seo">Technical SEO</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Security</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/spa-salon/hero.webp" data-tag="Malware removal" data-desc="Hacked WordPress cleanup"><a href="/services/wordpress-malware-removal">WordPress malware removal</a></li>
+                                    <li data-img="/assets/images/case-studies/nursepass/hero.webp" data-tag="Hardening" data-desc="Closing the way in"><a href="/services/website-security-hardening">Website security hardening</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Mobile</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/iptv/hero.webp" data-tag="Mobile apps" data-desc="Flutter, React Native, Swift, Kotlin"><a href="/services/mobile-app-development">Mobile app development</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+                <div class="menu-col menu-col-right">
+                    <div class="menu-preview-card" id="menuPreviewCard" aria-hidden="true">
+                        <div class="menu-preview-img-box">
+                            <img id="menuPreviewImg" src="/assets/images/kawaki-home-preview.jpg" alt="" width="800" height="500" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="menu-preview-meta">
+                            <span class="menu-preview-badge" id="menuPreviewTag">Home</span>
+                            <span class="menu-preview-desc" id="menuPreviewDesc">Studio overview and recent work</span>
+                        </div>
+                    </div>
+                    <div class="menu-info-block">
+                        <a href="/contact" class="menu-cta-button btn">Start a project<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a href="mailto:hello@kawaki.co.in" class="menu-email-link">hello@kawaki.co.in</a>
+                    </div>
+                    <div class="menu-socials-strip">
+                        <span class="socials-title">Follow</span>
+                        <a href="https://instagram.com/kawaki.agency" target="_blank" rel="noopener">Instagram</a>
+                        <a href="https://linkedin.com/company/kawaki-studios" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://twitter.com/kawakistudios" target="_blank" rel="noopener">X (Twitter)</a>
+                        <a href="https://github.com/gusfing/kawaki" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="main" tabindex="-1">
+        <article class="art" aria-labelledby="page-title">
+            <header class="art__head wrap">
+                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">UPI Payment Integration for Ecommerce Websites: Checklist</span></li></ol>
+                <p class="art__meta"><span class="art__cat">Ecommerce</span><span>10 min read</span><span>Published <time datetime="2026-12-28">28 Dec 2026</time></span></p>
+                <h1 class="art__title" id="page-title">UPI Payment Integration for Ecommerce Websites: Checklist</h1>
+                <p class="art__lede">Learn how to integrate UPI into an Indian ecommerce website, choose mobile Intent and desktop QR, verify payments and test checkout failures.</p>
+                <p class="art__by">By <a href="/about">Kunal Sharma</a></p>
+            </header>
+            <figure class="art__figure wrap">
+                <div class="art__frame"><img src="/assets/images/blog/upi-payment-integration-ecommerce-verified-flow.webp" srcset="/assets/images/blog/upi-payment-integration-ecommerce-verified-flow-720.webp 720w, /assets/images/blog/upi-payment-integration-ecommerce-verified-flow.webp 1376w" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px" alt="Illustrated UPI checkout with saved order, customer authorisation, gateway status, merchant verification and separate fulfilment or review outcomes" width="1376" height="768" fetchpriority="high" decoding="async" /></div>
+                <figcaption class="art__meta">Kawaki Studios original diagram showing how a UPI transaction becomes a confirmed ecommerce order.</figcaption>
+            </figure>
+            <div class="art__layout wrap grid">
+                <aside class="art__aside" aria-label="On this page">
+                    <p class="art__label">On this page</p>
+                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-upi-payment-integration-for-ecommerce-websites-choose-a-method">UPI payment integration for ecommerce websites: choose a method</a></li><li class="art__toc-l2"><a href="#h-set-up-merchant-upi-checkout-in-six-steps">Set up merchant UPI checkout in six steps</a></li><li class="art__toc-l3"><a href="#h-1-establish-the-business-account">1. Establish the business account</a></li><li class="art__toc-l3"><a href="#h-2-create-a-trusted-checkout-order">2. Create a trusted checkout order</a></li><li class="art__toc-l3"><a href="#h-3-make-the-upi-customer-journey-appropriate-to-the-device">3. Make the UPI customer journey appropriate to the device</a></li><li class="art__toc-l3"><a href="#h-4-verify-the-payment-independently">4. Verify the payment independently</a></li><li class="art__toc-l3"><a href="#h-5-handle-repeated-delayed-and-missing-notifications">5. Handle repeated, delayed and missing notifications</a></li><li class="art__toc-l3"><a href="#h-6-give-the-customer-accurate-status-and-support">6. Give the customer accurate status and support</a></li><li class="art__toc-l2"><a href="#h-the-merchant-s-upi-payment-go-live-checklist">The merchant's UPI payment go-live checklist</a></li><li class="art__toc-l2"><a href="#h-measure-checkout-against-confirmed-payments-not-button-clicks">Measure checkout against confirmed payments, not button clicks</a></li><li class="art__toc-l2"><a href="#h-frequently-asked-questions">Frequently asked questions</a></li><li class="art__toc-l3"><a href="#h-how-can-upi-be-used-in-ecommerce">How can UPI be used in ecommerce?</a></li><li class="art__toc-l3"><a href="#h-can-i-add-upi-to-a-website-without-a-custom-api-integration">Can I add UPI to a website without a custom API integration?</a></li><li class="art__toc-l3"><a href="#h-is-a-upi-screenshot-enough-to-mark-an-order-paid">Is a UPI screenshot enough to mark an order paid?</a></li><li class="art__toc-l3"><a href="#h-what-if-payment-is-deducted-but-the-customer-sees-a-pending-order">What if payment is deducted but the customer sees a pending order?</a></li><li class="art__toc-l3"><a href="#h-what-is-the-difference-between-upi-intent-and-dynamic-qr">What is the difference between UPI Intent and dynamic QR?</a></li></ol>
+                    <p class="art__label">Share</p>
+                    <p class="art__share"><a href="https://twitter.com/intent/tweet?text=UPI%20Payment%20Integration%20for%20Ecommerce%20Websites%3A%20Checklist&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fupi-payment-integration-ecommerce-website" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fupi-payment-integration-ecommerce-website" target="_blank" rel="noopener">Share on LinkedIn</a></p>
+                </aside>
+                <div class="art__body prose" id="articleContent">
+                    <p>To integrate UPI payments into an ecommerce website, onboard your business with a payment provider or bank that supports merchant UPI, connect its approved checkout integration to your server, and offer UPI app handoff or dynamic QR where supported. Then verify the payment status, expected order, amount and currency on your server before releasing the order for fulfilment. Test failed, interrupted and duplicate notifications as thoroughly as successful checkout.</p>
+<p>That last step is the difference between accepting a payment and operating a reliable online store. A customer may leave the payment application, lose connectivity or return to a checkout page before the merchant receives confirmation. Your website needs an honest answer at each stage, even when the outcome is not yet known.</p>
+<p>The <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2302664&amp;lang=1&amp;reg=3">Government of India's August 2026 overview</a> explains how the Unified Payments Interface (UPI) connects financial institutions and payment applications. This guide focuses on the merchant's side of that journey: checkout design, order verification and practical acceptance tests, not personal money transfers or banking advice.</p>
+<h2 id="h-upi-payment-integration-for-ecommerce-websites-choose-a-method">UPI payment integration for ecommerce websites: choose a method</h2>
+<p>Start with the type of online shop you actually operate. Most merchants do not need a custom payment screen. They need a workable checkout that consistently reports the real status of each order.</p>
+<table>
+<thead>
+<tr>
+<th>Integration</th>
+<th>Suitable for</th>
+<th>What to verify</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Maintained platform plugin</td>
+<td>WooCommerce or an existing storefront with a supported plugin</td>
+<td>Platform and plugin version compatibility, payment status updating the order, refund sync</td>
+</tr>
+<tr>
+<td>Provider-hosted or standard checkout</td>
+<td>Custom stores and small teams wanting less payment-interface maintenance</td>
+<td>Secure server-created payment order, supported UPI modes, verified result</td>
+</tr>
+<tr>
+<td>Custom API integration</td>
+<td>Stores with a genuine need for specialist order or fulfilment workflows</td>
+<td>Exact provider contract, device-specific flows, authenticated reconciliation and exception handling</td>
+</tr>
+</tbody></table>
+<p>A static printed QR may serve a physical counter. For a website automatically allocating stock, issuing invoices and shipping parcels, choose an eligible payment flow that lets the merchant relate each payment to an expected order. A general merchant QR does not, on its own, establish that link.</p>
+<p>If you are comparing providers, ask which channels work in Android browsers, iPhone browsers, desktop browsers and in-app webviews; how to access payment status, refunds, settlements and support; and which fees and taxes apply to your actual account and service. Do not assume that UPI means every provider service is free or that every merchant is automatically eligible.</p>
+<h2 id="h-set-up-merchant-upi-checkout-in-six-steps">Set up merchant UPI checkout in six steps</h2>
+<h3 id="h-1-establish-the-business-account">1. Establish the business account</h3>
+<p>Complete the official onboarding requirements with your provider or bank. Confirm that merchant UPI is enabled for your business and that the correct domain, payout details, permitted payment modes and test credentials are configured. Google's <a href="https://developers.google.com/pay/india/api/web/intro">India merchant web integration documentation</a> specifically calls for verified merchant setup, payment-status interfaces and unique transaction identifiers.</p>
+<p>Keep the payment-account ownership with the business. Give developers the appropriate scoped access and separate test and live configuration. Do not distribute bank credentials or unrestricted secret keys over messages.</p>
+<h3 id="h-2-create-a-trusted-checkout-order">2. Create a trusted checkout order</h3>
+<p>The customer chooses products and enters delivery details. At this point, the merchant's server should calculate the payable amount based on the actual products, discounts, shipping and applicable taxes. Record a persistent order ID and the currency and total expected at the time of checkout.</p>
+<p>Use the provider's supported server integration to create a corresponding payment order. Record the relationship between your order ID and the provider's reference. The browser should not be allowed to decide what the shop is owed or silently change the order total.</p>
+<p>For example, if a basket contains an item priced at ₹799 plus a disclosed ₹99 shipping charge, the expected total is ₹898. Store that precise value as 89,800 paise if your provider uses the smallest currency unit. A payment of ₹799 is not payment in full for that example. This is illustrative arithmetic, not a quoted provider fee or shop policy.</p>
+<h3 id="h-3-make-the-upi-customer-journey-appropriate-to-the-device">3. Make the UPI customer journey appropriate to the device</h3>
+<p>On a supported mobile device, UPI Intent can hand off the payment to an eligible UPI application. For desktop checkout, a provider-generated dynamic QR can let a customer authorise the corresponding payment on a separate phone. Confirm the available flows with your own gateway rather than assuming every operating system or browser behaves alike.</p>
+<p>Provider rules also change. <a href="https://razorpay.com/docs/payments/payment-methods/upi">Razorpay's UPI payment-method documentation</a> describes a migration away from its legacy Collect flow except for documented exceptions. New or existing stores should check their own gateway's current instructions and channel eligibility; don't rebuild a deprecated manual UPI ID form based on an old tutorial.</p>
+<p>Keep the total and order reference visible before payment, provide a route back to the checkout, and do not ask customers to enter their UPI PIN or forward bank OTPs to your site or support team. <a href="https://www.npci.org.in/what-we-do/upi/faqs">NPCI's UPI guidance</a> explains the purpose and private nature of the UPI PIN. Any required authentication belongs in the customer's supported payment experience.</p>
+<h3 id="h-4-verify-the-payment-independently">4. Verify the payment independently</h3>
+<p>A successful-looking redirect is useful for guiding the customer back, not an instruction to ship goods. The backend should validate the provider's documented payment-result authentication and check current status against the expected order, merchant account, amount and currency.</p>
+<p>For example, <a href="https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps">Razorpay's standard checkout guide</a> describes server-side signature validation and using payment-status interfaces for confirmation. If the provider distinguishes authorisation from capture, follow its documented capture and fulfilment policy.</p>
+<p>A useful internal order transition is pending to verified paid only when all required checks agree. Payment that cannot be matched or is still unresolved goes to review. Neither path should erase the original transaction record.</p>
+<figure>
+<img src="/assets/images/blog/upi-payment-integration-ecommerce-verified-flow.webp" srcset="/assets/images/blog/upi-payment-integration-ecommerce-verified-flow-720.webp 720w, /assets/images/blog/upi-payment-integration-ecommerce-verified-flow.webp 1440w" sizes="(max-width: 760px) 100vw, 760px" width="1440" height="810" loading="lazy" decoding="async" alt="Flow from store order to UPI app or QR to gateway status and merchant verification, followed by one fulfilment or investigation of unresolved status." />
+<figcaption>Kawaki Studios diagram: customer authorisation is followed by merchant-side verification before an order can be released.</figcaption>
+</figure><h3 id="h-5-handle-repeated-delayed-and-missing-notifications">5. Handle repeated, delayed and missing notifications</h3>
+<p>Payment webhooks are server-to-server notifications, not the browser's return page. Implement the authentication scheme the provider documents, keep the webhook secret server-side, and validate the payload before acting.</p>
+<p><a href="https://razorpay.com/docs/webhooks">Razorpay's webhook guidance</a> covers asynchronous event notification, duplicate payloads and querying provider APIs when immediate status is needed. A store should record the provider's event reference and processing result, and guard the order transition against repeated processing. The same event arriving twice must not send a second parcel, duplicate an invoice or repeatedly reduce stock.</p>
+<p>Also account for events arriving in a different order from the triggering actions. If the notification is ambiguous or absent, look up the current provider status rather than treating a timeout as either successful payment or a definite failure.</p>
+<h3 id="h-6-give-the-customer-accurate-status-and-support">6. Give the customer accurate status and support</h3>
+<p>Make checkout copy specific. "We are checking your payment" is better than "Payment failed" while a transaction remains unresolved. Give the customer a way to return to the same order and check its status without sharing sensitive payment information.</p>
+<p>Avoid repeatedly opening new payment sessions on a pending order without checking the prior attempt. If a customer reports that their account was debited but the order hasn't advanced, match the merchant order and provider reference, investigate through the gateway, and follow the relevant dispute or refund process. NPCI also offers official <a href="https://www.npci.org.in/product/myupi.html">UPI support information</a> for consumers seeking help.</p>
+<h2 id="h-the-merchant-s-upi-payment-go-live-checklist">The merchant's UPI payment go-live checklist</h2>
+<p>Ask your developer to demonstrate these cases in the payment provider's test mode or supported staging process. Capture the expected status, actual status and resulting actions. Passing a simulated browser journey alone is not proof of live payment readiness.</p>
+<table>
+<thead>
+<tr>
+<th>Test situation</th>
+<th>The store should demonstrate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Correct order paid</td>
+<td>Expected amount and currency verified; exactly one paid order</td>
+</tr>
+<tr>
+<td>Customer cancels</td>
+<td>No dispatch or paid-order status</td>
+</tr>
+<tr>
+<td>Payment app closes without returning</td>
+<td>Order remains recoverable; current provider status can still be checked</td>
+</tr>
+<tr>
+<td>Payment result cannot be authenticated</td>
+<td>No paid transition; safe investigation</td>
+</tr>
+<tr>
+<td>Amount or order does not match</td>
+<td>Hold for review; no automatic fulfilment</td>
+</tr>
+<tr>
+<td>Duplicate verified event</td>
+<td>Only one stock deduction and fulfilment instruction</td>
+</tr>
+<tr>
+<td>Delayed or out-of-order event</td>
+<td>Latest verified payment status retained</td>
+</tr>
+<tr>
+<td>Refund initiated</td>
+<td>Refund reference and status tied to the original payment; no claim of customer receipt before confirmation</td>
+</tr>
+<tr>
+<td>Desktop payment and mobile app return</td>
+<td>Both supported paths tested using compatible devices</td>
+</tr>
+<tr>
+<td>Support issue</td>
+<td>Staff can trace the order and payment without requesting PINs or secret credentials</td>
+</tr>
+</tbody></table>
+<p>This checklist is an acceptance plan, not a certification. If your business uses an unusual settlement model or regulated merchant category, confirm its requirements directly with your provider.</p>
+<h2 id="h-measure-checkout-against-confirmed-payments-not-button-clicks">Measure checkout against confirmed payments, not button clicks</h2>
+<p>After a carefully controlled launch, keep three counts over the same date range: valid payment attempts, server-verified paid orders and unresolved attempts. Compare paid orders to eligible attempts as a conversion measure, but distinguish customer cancellations, genuine failures and unknown status. Never present pending attempts as settled revenue.</p>
+<p>Track checkout error reasons and median time from payment initiation to verified confirmation. Review these together with customer support issues and duplicate-order incidents. You may learn the main bottleneck is a stale plugin, unavailable payment mode or confusing return path rather than the appearance of the Pay button. Establish your own baseline before claiming that a redesign increased sales.</p>
+<p>For implementation planning, see Kawaki's <a href="/ecommerce-development">ecommerce development services</a>, <a href="/woocommerce-development">WooCommerce development</a>, <a href="/blog/website-launch-qa-checklist-before-going-live">website launch QA checklist</a> and <a href="/blog/bank-cyber-attacks-website-security-checklist">website security checklist</a>. The right payment integration fits the rest of the order and support system, not just the checkout layout.</p>
+<h2 id="h-frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="h-how-can-upi-be-used-in-ecommerce">How can UPI be used in ecommerce?</h3>
+<p>An Indian ecommerce merchant can accept UPI through an eligible bank or payment provider integration. The customer authorises payment using the provider-supported flow, and the merchant verifies the corresponding payment against its order before confirming it.</p>
+<h3 id="h-can-i-add-upi-to-a-website-without-a-custom-api-integration">Can I add UPI to a website without a custom API integration?</h3>
+<p>A compatible, maintained ecommerce plugin or hosted checkout may support UPI without custom payment interface development. Verify business onboarding, available UPI flows and order-status synchronisation for your platform before choosing that route.</p>
+<h3 id="h-is-a-upi-screenshot-enough-to-mark-an-order-paid">Is a UPI screenshot enough to mark an order paid?</h3>
+<p>No. It does not establish that the correct merchant has received the correct amount for the correct order. Check the transaction against authenticated current provider or bank records before fulfilment.</p>
+<h3 id="h-what-if-payment-is-deducted-but-the-customer-sees-a-pending-order">What if payment is deducted but the customer sees a pending order?</h3>
+<p>Keep the order pending until its status is reconciled through the provider's documented interfaces. Provide the customer with the existing order reference and a secure support route; avoid an unnecessary second attempt before checking the first.</p>
+<h3 id="h-what-is-the-difference-between-upi-intent-and-dynamic-qr">What is the difference between UPI Intent and dynamic QR?</h3>
+<p>Intent passes the customer to an eligible payment app on a supported device. Dynamic QR presents transaction-specific payment details that the customer can scan with a supported app. Available methods depend on provider and device eligibility.</p>
+
+                    <ul class="art__tags" aria-label="Topics"><li>Ecommerce</li><li>Engineering</li><li>Website Security</li></ul>
+                    <div class="art__author"><p class="art__label">Written by</p><p><strong><a href="/about">Kunal Sharma</a></strong> founded Kawaki Studios in New Delhi and leads its engineering. He writes about the systems the studio designs and builds for clients.</p></div>
+                </div>
+            </div>
+        </article>
+
+        <section class="sec sec--line wrap related" aria-labelledby="next-title" style="margin-top: 0; padding-bottom: var(--space-sec);">
+            <div class="sec-head grid">
+                <h2 class="h2" id="next-title" data-reveal>Keep reading</h2>
+                <div class="sec-head__aside"><a class="draw" href="/blog">All articles<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+            <ul class="bcards">
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/bank-cyber-attacks-website-security-checklist">
+                        <span class="bimg"><img src="/assets/images/blog/bank-cyber-attacks-website-security-checklist-bank-photo-cover.webp" srcset="/assets/images/blog/bank-cyber-attacks-website-security-checklist-bank-photo-cover-720.webp 720w, /assets/images/blog/bank-cyber-attacks-website-security-checklist-bank-photo-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Website Security</span><span>14 min read</span><span>Published <time datetime="2026-12-27">27 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">Bank Cyber Attacks: Website Security Checklist</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/decoupled-commerce-architecture-native-middleware-headless">
+                        <span class="bimg"><img src="/assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover.webp" srcset="/assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover-720.webp 720w, /assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Ecommerce</span><span>12 min read</span><span>Published <time datetime="2026-11-26">26 Nov 2026</time></span><span>Edited <time datetime="2026-12-27">27 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">Decoupled Commerce Architecture: A Plain Guide</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/website-launch-qa-checklist-before-going-live">
+                        <span class="bimg"><img src="/assets/images/blog/website-launch-qa-checklist-before-going-live-cover.webp" srcset="/assets/images/blog/website-launch-qa-checklist-before-going-live-cover-720.webp 720w, /assets/images/blog/website-launch-qa-checklist-before-going-live-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Web Development</span><span>10 min read</span><span>Published <time datetime="2026-11-17">17 Nov 2026</time></span><span>Edited <time datetime="2026-12-01">1 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">Website Launch QA Checklist: What to Test Before Going Live (50-Point Engineering Audit)</h3>
+                    </a>
+                </li>
+            </ul>
+            <ul class="rows" style="margin-top: clamp(48px, 6vw, 80px);">
+                <li><a class="row svc" href="/services/shopify-development"><h3 class="row__name">Shopify Development</h3><span class="svc__desc">The service behind this article</span><svg class="row__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            </ul>
+        </section>
+
+        <section class="finale" id="contact" aria-labelledby="finale-title">
+            <div class="wrap">
+                <div class="grid">
+                    <h2 class="h2 finale__title" id="finale-title">Tell us what you&rsquo;re building.</h2>
+                </div>
+                <ul class="channels">
+                    <li><a class="channel" href="https://wa.me/917678123943?text=Hi%20Kunal%2C%20I%20would%20like%20to%20discuss%20a%20web%20project%20with%20Kawaki%20Studios" target="_blank" rel="noopener"><span class="channel__label">WhatsApp</span><span class="channel__value num">+91 76781 23943</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                    <li><a class="channel" href="mailto:hello@kawaki.co.in"><span class="channel__label">Email</span><span class="channel__value">hello@kawaki.co.in</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                    <li><a class="channel" href="/contact"><span class="channel__label">Call</span><span class="channel__value">Book 15 minutes</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                </ul>
+                <p class="finale__hours">Studio hours are Monday to Sunday, 10:00 to 19:00 IST. In New Delhi it is <time id="studioTime">now</time>.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-foot wrap">
+        <div class="foot-grid grid">
+            <div class="foot-col">
+                <p class="foot-h">Studio</p>
+                <a href="/about">About</a>
+                <a href="/case-studies">Work</a>
+                <a href="/services">Services</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/locations">Locations</a>
+                <a href="/blog">Journal</a>
+                <a href="/contact">Contact</a>
+                <a href="/directory">Directory</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Contact</p>
+                <a href="mailto:hello@kawaki.co.in">hello@kawaki.co.in</a>
+                <a href="tel:+917678123943">+91 76781 23943</a>
+                <a href="https://wa.me/917678123943" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="https://maps.google.com/maps?cid=8378945977778123387" target="_blank" rel="noopener">Google Maps</a>
+                <a href="https://search.google.com/local/writereview?placeid=ChIJFV-Kjwsq6UMRezKnJfn-R3Q" target="_blank" rel="noopener">Review us on Google</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Follow</p>
+                <a href="https://instagram.com/kawaki.agency" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://linkedin.com/company/kawaki-studios" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://twitter.com/kawakistudios" target="_blank" rel="noopener">X (Twitter)</a>
+                <a href="https://github.com/gusfing/kawaki" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Studio address</p>
+                <p>Kawaki Studios<br />New Delhi, India</p>
+                <p>Serving New Delhi, Gurugram, Noida, Faridabad &amp; Ghaziabad</p>
+                <p>Monday to Sunday<br />10:00 to 19:00 IST</p>
+            </div>
+        </div>
+        <span class="foot-mark" aria-hidden="true"></span>
+        <div class="foot-bottom">
+            <p>&copy; 2026 Kawaki Studios</p>
+            <ul class="foot-legal">
+                <li><a href="/privacy-policy">Privacy policy</a></li>
+                <li><a href="/terms-of-service">Terms of service</a></li>
+                <li><a href="/sitemap.xml">Sitemap</a></li>
+                <li><a href="/llms.txt">llms.txt</a></li>
+            </ul>
+            <button type="button" class="footer-back-to-top" id="backToTop">Back to top<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13V3.5M4 7.5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+    </footer>
+
+    <script src="/assets/js/vendor/gsap-3.15.0.min.js" defer></script>
+    <script src="/assets/js/vendor/ScrollTrigger-3.15.0.min.js" defer></script>
+    <script src="/assets/js/vendor/lenis-1.3.25.min.js" defer></script>
+    <script src="/assets/js/main.js?v=20260902_luxury_v6" defer></script>
+    <script src="/assets/js/chatbot.js?v=c085e909be" data-css-v="caaf10d078" defer></script>
+    <script src="/assets/js/site.js?v=7d8e138573" defer></script>
+    <script src="/assets/js/exit-popup.js?v=29074d7c01" defer></script>
+</body>
+</html>
