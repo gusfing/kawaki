@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content="Kawaki Blog Engine" />
-    <title>Decoupled vs Native &amp; Middleware Commerce | Kawaki Studios</title>
-    <meta name="description" content="Compare native, middleware, and decoupled commerce architecture: when to separate your storefront from your backend, trade-offs, and real costs." />
+    <title>Decoupled Commerce Architecture Compared | Kawaki Studios</title>
+    <meta name="description" content="Compare native, middleware and headless commerce. Learn which architecture fits your catalogue, checkout, integrations and migration budget." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://kawaki.co.in/blog/decoupled-commerce-architecture-native-middleware-headless" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://kawaki.co.in/blog/decoupled-commerce-architecture-native-middleware-headless" />
-    <meta property="og:title" content="Decoupled vs Native &amp; Middleware Commerce | Kawaki Studios" />
-    <meta property="og:description" content="Compare native, middleware, and decoupled commerce architecture: when to separate your storefront from your backend, trade-offs, and real costs." />
+    <meta property="og:title" content="Decoupled Commerce Architecture Compared | Kawaki Studios" />
+    <meta property="og:description" content="Compare native, middleware and headless commerce. Learn which architecture fits your catalogue, checkout, integrations and migration budget." />
     <meta property="og:site_name" content="Kawaki Studios" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:image" content="https://kawaki.co.in/assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover.jpg" />
@@ -19,8 +19,8 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@kawakistudios" />
-    <meta name="twitter:title" content="Decoupled vs Native &amp; Middleware Commerce | Kawaki Studios" />
-    <meta name="twitter:description" content="Compare native, middleware, and decoupled commerce architecture: when to separate your storefront from your backend, trade-offs, and real costs." />
+    <meta name="twitter:title" content="Decoupled Commerce Architecture Compared | Kawaki Studios" />
+    <meta name="twitter:description" content="Compare native, middleware and headless commerce. Learn which architecture fits your catalogue, checkout, integrations and migration budget." />
     <meta name="twitter:image" content="https://kawaki.co.in/assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover.jpg" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -33,12 +33,16 @@
         {
           "@type": "BlogPosting",
           "@id": "https://kawaki.co.in/blog/decoupled-commerce-architecture-native-middleware-headless#article",
-          "headline": "Decoupled Commerce Architecture: A Plain Guide",
-          "description": "Compare native, middleware, and decoupled commerce architecture: when to separate your storefront from your backend, trade-offs, and real costs.",
+          "headline": "Decoupled Commerce Architecture: Three Models Compared",
+          "description": "Compare native, middleware and headless commerce. Learn which architecture fits your catalogue, checkout, integrations and migration budget.",
           "image": "https://kawaki.co.in/assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover.jpg",
+          "citation": [
+            "https://learn.microsoft.com/en-us/dynamics365/guidance/reference-architectures/composable-commerce-architecture",
+            "https://shopify.dev/docs/api/storefront/latest/queries/cart"
+          ],
           "inLanguage": "en",
           "datePublished": "2026-11-26T15:32:50.000Z",
-          "dateModified": "2026-12-27T12:30:17.272Z",
+          "dateModified": "2026-12-27T21:40:00.000Z",
           "speakable": {
             "@type": "SpeakableSpecification",
             "cssSelector": [
@@ -95,7 +99,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Decoupled vs Native & Middleware Commerce",
+              "name": "Decoupled Commerce Architecture Compared",
               "item": "https://kawaki.co.in/blog/decoupled-commerce-architecture-native-middleware-headless"
             }
           ]
@@ -109,7 +113,7 @@
               "name": "Does decoupled commerce hurt search engine rankings?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. When built properly, decoupled commerce architecture improves organic search visibility. Fast edge-rendered HTML documents deliver superior Core Web Vitals, which Google rewards. Furthermore, server-generated JSON-LD structured data ensures search crawlers extract product prices, availability, and reviews accurately."
+                "text": "It does not automatically improve or hurt rankings. Preserve valuable URLs, server-render crawlable product content, include accurate canonical and structured data, map redirects where URLs change and check mobile performance. Search rankings and rich-result appearance are not guaranteed."
               }
             },
             {
@@ -117,7 +121,7 @@
               "name": "Can our team still use Shopify's admin dashboard to fulfill orders?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Decoupling affects only the public customer storefront. Your internal team continues to process orders, manage inventory, print shipping labels, and issue refunds inside the standard Shopify admin interface exactly as before."
+                "text": "Yes, when Shopify remains the system of record and the new storefront uses its supported cart and checkout workflow. Your internal team can continue managing orders, inventory and fulfillment in Shopify. Verify the workflow in staging before launch."
               }
             },
             {
@@ -125,7 +129,7 @@
               "name": "How does checkout work in a decoupled setup?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The customer browses products and manages their cart on the fast decoupled front end. When they click checkout, the application passes the cart ID to Shopify's secure checkout domain. Once payment completes, the customer redirects back to an order confirmation screen on your custom domain."
+                "text": "The customer browses products and manages their cart on the fast decoupled front end. When they click checkout, the application uses the cart's checkoutUrl returned by Shopify to redirect them to the hosted checkout. Confirm the order and payment status through the backend rather than treating a browser redirect alone as proof of a completed sale."
               }
             },
             {
@@ -133,7 +137,7 @@
               "name": "Can non-technical marketing staff update banners and promotions?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. We integrate lightweight content models using Markdown or headless CMS tools. Marketing staff can edit homepage announcements, promotional copy, and banner imagery through an intuitive interface without touching codebase files."
+                "text": "Yes, if the project includes a content-editing interface and publishing workflow. Some simpler stores use Markdown managed through a repository; a CMS or custom editor can be more suitable when a marketing team needs to edit frequently without changing code."
               }
             },
             {
@@ -141,7 +145,7 @@
               "name": "What happens if an API service experiences temporary downtime?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Because decoupled storefronts generate static HTML documents at the edge, public marketing and product pages remain online and readable even if backend APIs experience momentary latency. Product details and brand imagery continue loading directly from cache."
+                "text": "Cached public marketing or catalogue pages may keep rendering during a backend outage, depending on your hosting and cache policy. Live cart, stock and checkout operations may still fail. Display an explicit error and preserve the customer's cart where feasible instead of showing an unverified order success."
               }
             },
             {
@@ -157,7 +161,7 @@
               "name": "Should you use an inventory system's native commerce, middleware, or decoupled architecture?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Start with native commerce when one storefront and standard checkout cover what you sell, because it removes extra servers and sync code. Add middleware when your storefront works well on its own platform (such as Shopify) but inventory, pricing, or B2B order rules live in an external ERP or inventory database. Choose a decoupled storefront only when theme speed limits, custom configurators, or multi-region editorial layouts block conversion and you have engineering support to maintain both layers."
+                "text": "Start with native commerce when one storefront and standard checkout cover what you sell, because it removes extra servers and sync code. Add middleware when your storefront works well on its own platform (such as Shopify) but inventory, pricing, or B2B order rules live in an external ERP or inventory database. Choose a decoupled storefront when theme limits, custom configurators or multi-region editorial layouts prevent required features and you have engineering support to maintain both layers."
               }
             },
             {
@@ -329,30 +333,29 @@
     <main id="main" tabindex="-1">
         <article class="art" aria-labelledby="page-title">
             <header class="art__head wrap">
-                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Decoupled vs Native &amp; Middleware Commerce</span></li></ol>
-                <p class="art__meta"><span class="art__cat">Ecommerce</span><span>12 min read</span><span>Published <time datetime="2026-11-26">26 Nov 2026</time></span><span>Edited <time datetime="2026-12-27">27 Dec 2026</time></span></p>
-                <h1 class="art__title" id="page-title">Decoupled Commerce Architecture: A Plain Guide</h1>
-                <p class="art__lede">Compare native, middleware, and decoupled commerce architecture: when to separate your storefront from your backend, trade-offs, and real costs.</p>
+                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Decoupled Commerce Architecture Compared</span></li></ol>
+                <p class="art__meta"><span class="art__cat">Ecommerce</span><span>14 min read</span><span>Published <time datetime="2026-11-26">26 Nov 2026</time></span><span>Edited <time datetime="2026-12-28">28 Dec 2026</time></span></p>
+                <h1 class="art__title" id="page-title">Decoupled Commerce Architecture: Three Models Compared</h1>
+                <p class="art__lede">Compare native, middleware and headless commerce. Learn which architecture fits your catalogue, checkout, integrations and migration budget.</p>
                 <p class="art__by">By <a href="/about">Kunal Sharma</a></p>
             </header>
             <figure class="art__figure wrap">
-                <div class="art__frame"><img src="/assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover.webp" srcset="/assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover-720.webp 720w, /assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover.webp 1376w" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px" alt="Decoupled Commerce Architecture: A Plain Guide" width="1376" height="768" fetchpriority="high" decoding="async" /></div>
+                <div class="art__frame"><img src="/assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover.webp" srcset="/assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover-720.webp 720w, /assets/images/blog/decoupled-commerce-architecture-native-middleware-headless-cover.webp 1376w" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px" alt="Decoupled Commerce Architecture: Three Models Compared" width="1376" height="768" fetchpriority="high" decoding="async" /></div>
                 
             </figure>
             <div class="art__layout wrap grid">
                 <aside class="art__aside" aria-label="On this page">
                     <p class="art__label">On this page</p>
-                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-1-what-is-decoupled-commerce-architecture">1. What Is Decoupled Commerce Architecture?</a></li><li class="art__toc-l2"><a href="#h-2-comparing-the-three-models-native-vs-middleware-vs-decoupled">2. Comparing the Three Models: Native vs Middleware vs Decoupled</a></li><li class="art__toc-l3"><a href="#h-model-1-native-commerce-architecture">Model 1: Native Commerce Architecture</a></li><li class="art__toc-l3"><a href="#h-model-2-middleware-commerce-architecture">Model 2: Middleware Commerce Architecture</a></li><li class="art__toc-l3"><a href="#h-model-3-decoupled-commerce-architecture">Model 3: Decoupled Commerce Architecture</a></li><li class="art__toc-l3"><a href="#h-architectural-comparison-summary">Architectural Comparison Summary</a></li><li class="art__toc-l2"><a href="#h-3-when-does-decoupling-make-business-sense">3. When Does Decoupling Make Business Sense?</a></li><li class="art__toc-l3"><a href="#h-1-the-brand-demands-content-led-storytelling">1. The Brand Demands Content-Led Storytelling</a></li><li class="art__toc-l3"><a href="#h-2-mobile-page-speeds-degrade-under-app-script-accumulation">2. Mobile Page Speeds Degrade Under App Script Accumulation</a></li><li class="art__toc-l3"><a href="#h-3-multi-channel-or-multi-regional-distribution">3. Multi-Channel or Multi-Regional Distribution</a></li><li class="art__toc-l2"><a href="#h-4-technical-trade-offs-and-common-pitfalls">4. Technical Trade-Offs and Common Pitfalls</a></li><li class="art__toc-l3"><a href="#h-the-app-store-ecosystem-trade-off">The App Store Ecosystem Trade-Off</a></li><li class="art__toc-l3"><a href="#h-cart-and-checkout-continuity">Cart and Checkout Continuity</a></li><li class="art__toc-l3"><a href="#h-analytics-and-event-tracking-complexity">Analytics and Event Tracking Complexity</a></li><li class="art__toc-l2"><a href="#h-5-implementation-sequence-building-a-clean-decoupled-store">5. Implementation Sequence: Building a Clean Decoupled Store</a></li><li class="art__toc-l3"><a href="#h-step-1-catalogue-and-integration-audit">Step 1: Catalogue and Integration Audit</a></li><li class="art__toc-l3"><a href="#h-step-2-front-end-design-system-and-data-schema">Step 2: Front End Design System and Data Schema</a></li><li class="art__toc-l3"><a href="#h-step-3-api-integration-and-edge-static-rendering">Step 3: API Integration and Edge Static Rendering</a></li><li class="art__toc-l3"><a href="#h-step-4-staging-review-seo-migration-and-rollout">Step 4: Staging Review, SEO Migration, and Rollout</a></li><li class="art__toc-l2"><a href="#h-6-real-costs-and-timelines">6. Real Costs and Timelines</a></li><li class="art__toc-l2"><a href="#h-7-frequently-asked-questions">7. Frequently Asked Questions</a></li><li class="art__toc-l3"><a href="#h-does-decoupled-commerce-hurt-search-engine-rankings">Does decoupled commerce hurt search engine rankings?</a></li><li class="art__toc-l3"><a href="#h-can-our-team-still-use-shopify-s-admin-dashboard-to-fulfill-orders">Can our team still use Shopify's admin dashboard to fulfill orders?</a></li><li class="art__toc-l3"><a href="#h-how-does-checkout-work-in-a-decoupled-setup">How does checkout work in a decoupled setup?</a></li><li class="art__toc-l3"><a href="#h-can-non-technical-marketing-staff-update-banners-and-promotions">Can non-technical marketing staff update banners and promotions?</a></li><li class="art__toc-l3"><a href="#h-what-happens-if-an-api-service-experiences-temporary-downtime">What happens if an API service experiences temporary downtime?</a></li><li class="art__toc-l3"><a href="#h-what-is-the-difference-between-native-middleware-and-decoupled-commerce-architecture">What is the difference between native, middleware, and decoupled commerce architecture?</a></li><li class="art__toc-l3"><a href="#h-should-you-use-an-inventory-system-s-native-commerce-middleware-or-decoupled-architecture">Should you use an inventory system's native commerce, middleware, or decoupled architecture?</a></li><li class="art__toc-l3"><a href="#h-how-does-separating-the-storefront-from-the-commerce-backend-work">How does separating the storefront from the commerce backend work?</a></li><li class="art__toc-l2"><a href="#h-conclusion">Conclusion</a></li></ol>
+                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-1-what-is-decoupled-commerce-architecture">1. What is decoupled commerce architecture?</a></li><li class="art__toc-l2"><a href="#h-2-comparing-the-three-models-native-vs-middleware-vs-decoupled">2. Comparing the Three Models: Native vs Middleware vs Decoupled</a></li><li class="art__toc-l3"><a href="#h-model-1-native-commerce-architecture">Model 1: Native Commerce Architecture</a></li><li class="art__toc-l3"><a href="#h-model-2-middleware-commerce-architecture">Model 2: Middleware Commerce Architecture</a></li><li class="art__toc-l3"><a href="#h-model-3-decoupled-commerce-architecture">Model 3: Decoupled Commerce Architecture</a></li><li class="art__toc-l3"><a href="#h-architectural-comparison-summary">Architectural Comparison Summary</a></li><li class="art__toc-l3"><a href="#h-before-choosing-an-architecture-map-each-customer-journey">Before choosing an architecture, map each customer journey</a></li><li class="art__toc-l2"><a href="#h-3-when-does-decoupling-make-business-sense">3. When does decoupling make business sense?</a></li><li class="art__toc-l3"><a href="#h-1-the-brand-demands-content-led-storytelling">1. The Brand Demands Content-Led Storytelling</a></li><li class="art__toc-l3"><a href="#h-2-mobile-page-speeds-degrade-under-app-script-accumulation">2. Mobile Page Speeds Degrade Under App Script Accumulation</a></li><li class="art__toc-l3"><a href="#h-3-multi-channel-or-multi-regional-distribution">3. Multi-Channel or Multi-Regional Distribution</a></li><li class="art__toc-l2"><a href="#h-4-technical-trade-offs-and-common-pitfalls">4. Technical Trade-Offs and Common Pitfalls</a></li><li class="art__toc-l3"><a href="#h-the-app-store-ecosystem-trade-off">The App Store Ecosystem Trade-Off</a></li><li class="art__toc-l3"><a href="#h-cart-and-checkout-continuity">Cart and Checkout Continuity</a></li><li class="art__toc-l3"><a href="#h-analytics-and-event-tracking-complexity">Analytics and Event Tracking Complexity</a></li><li class="art__toc-l2"><a href="#h-5-implementation-sequence-building-a-clean-decoupled-store">5. Implementation Sequence: Building a Clean Decoupled Store</a></li><li class="art__toc-l3"><a href="#h-step-1-catalogue-and-integration-audit">Step 1: Catalogue and Integration Audit</a></li><li class="art__toc-l3"><a href="#h-step-2-front-end-design-system-and-data-schema">Step 2: Front End Design System and Data Schema</a></li><li class="art__toc-l3"><a href="#h-step-3-api-integration-and-edge-static-rendering">Step 3: API Integration and Edge Static Rendering</a></li><li class="art__toc-l3"><a href="#h-step-4-staging-review-seo-migration-and-rollout">Step 4: Staging Review, SEO Migration, and Rollout</a></li><li class="art__toc-l2"><a href="#h-6-real-costs-and-timelines">6. Real Costs and Timelines</a></li><li class="art__toc-l2"><a href="#h-7-frequently-asked-questions">7. Frequently Asked Questions</a></li><li class="art__toc-l3"><a href="#h-does-decoupled-commerce-hurt-search-engine-rankings">Does decoupled commerce hurt search engine rankings?</a></li><li class="art__toc-l3"><a href="#h-can-our-team-still-use-shopify-s-admin-dashboard-to-fulfill-orders">Can our team still use Shopify's admin dashboard to fulfill orders?</a></li><li class="art__toc-l3"><a href="#h-how-does-checkout-work-in-a-decoupled-setup">How does checkout work in a decoupled setup?</a></li><li class="art__toc-l3"><a href="#h-can-non-technical-marketing-staff-update-banners-and-promotions">Can non-technical marketing staff update banners and promotions?</a></li><li class="art__toc-l3"><a href="#h-what-happens-if-an-api-service-experiences-temporary-downtime">What happens if an API service experiences temporary downtime?</a></li><li class="art__toc-l3"><a href="#h-what-is-the-difference-between-native-middleware-and-decoupled-commerce-architecture">What is the difference between native, middleware, and decoupled commerce architecture?</a></li><li class="art__toc-l3"><a href="#h-should-you-use-an-inventory-system-s-native-commerce-middleware-or-decoupled-architecture">Should you use an inventory system's native commerce, middleware, or decoupled architecture?</a></li><li class="art__toc-l3"><a href="#h-how-does-separating-the-storefront-from-the-commerce-backend-work">How does separating the storefront from the commerce backend work?</a></li><li class="art__toc-l2"><a href="#h-conclusion">Conclusion</a></li></ol>
                     <p class="art__label">Share</p>
-                    <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Decoupled%20Commerce%20Architecture%3A%20A%20Plain%20Guide&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fdecoupled-commerce-architecture-native-middleware-headless" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fdecoupled-commerce-architecture-native-middleware-headless" target="_blank" rel="noopener">Share on LinkedIn</a></p>
+                    <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Decoupled%20Commerce%20Architecture%3A%20Three%20Models%20Compared&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fdecoupled-commerce-architecture-native-middleware-headless" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fdecoupled-commerce-architecture-native-middleware-headless" target="_blank" rel="noopener">Share on LinkedIn</a></p>
                 </aside>
                 <div class="art__body prose" id="articleContent">
-                    <p>Online merchants often face a difficult architectural crossroads as their product catalogues grow. The single, unified store setup that launched the brand begins to feel rigid. Marketing teams want to experiment with custom editorial landing pages, while engineering teams struggle against platform theme limitations, slow mobile page loads, and third party app conflicts.</p>
-<p>When evaluating how to scale online operations, engineering leaders frequently compare three distinct structural models: native commerce, middleware commerce, and decoupled commerce architecture. Understanding the operational differences between these models prevents expensive platform migrations that fail to deliver meaningful business returns.</p>
-<p>At <a href="/about">Kawaki Studios</a>, our development team in New Delhi works directly with founders and technical leaders. We build custom web applications, performant storefronts, and clean APIs using lightweight static HTML, TypeScript, Next.js, and modern CSS variables. In this technical guide, we break down what decoupled commerce architecture actually entails, compare it against native and middleware setups, and outline how growing brands can build maintainable storefronts without excessive agency overhead.</p>
-<p>Review our storefront build options and technical capabilities on our <a href="/services/shopify-development">Shopify Development Agency</a> page.</p>
+                    <p>Decoupled commerce architecture separates the storefront your customers use from the system that manages products, prices, orders and checkout. Choose it when an independent storefront solves a specific merchandising, content or sales-channel problem. A native theme often fits a simpler store; middleware makes sense when several systems need to exchange business data.</p>
+<p>These models are not mutually exclusive. A headless storefront may still use middleware. A composable platform can go further and replace individual commerce capabilities. Microsoft's <a href="https://learn.microsoft.com/en-us/dynamics365/guidance/reference-architectures/composable-commerce-architecture">commerce architecture comparison</a> distinguishes the presentation and business logic layers.</p>
+<p>At <a href="/about">Kawaki Studios</a>, our engineering team in New Delhi works with founders to define the right storefront architecture and the operational work it creates. Review our <a href="/services/shopify-development">Shopify development services</a> if your store needs a platform or storefront review.</p>
 <hr />
-<h2 id="h-1-what-is-decoupled-commerce-architecture">1. What Is Decoupled Commerce Architecture?</h2>
+<h2 id="h-1-what-is-decoupled-commerce-architecture">1. What is decoupled commerce architecture?</h2>
 <p>In traditional ecommerce software, the presentation layer (the storefront templates, HTML, CSS, and layout scripts) and the commerce engine (the product database, cart management, checkout pipeline, customer accounts, and order processing) exist as a single monolithic application.</p>
 <p>In a <strong>decoupled commerce architecture</strong>, these two responsibilities are separated into independent systems connected through application programming interfaces (APIs):</p>
 <ol>
@@ -360,7 +363,7 @@
 <li><strong>The Commerce Backend:</strong> A specialized commerce engine, such as Shopify or a custom database, that manages checkout, inventory quantities, tax calculation, customer records, and order fulfillment.</li>
 <li><strong>The API Contract:</strong> A secure communication channel (such as the Shopify Storefront API or REST webhooks) that passes catalog data to the front end and forwards customer shopping carts to the secure checkout engine.</li>
 </ol>
-<p>By separating the user interface from backend transaction logic, engineering teams gain complete freedom over design layouts and performance optimization without disturbing payment gateways or merchant back-office workflows.</p>
+<p>By separating the user interface from backend transaction logic, engineering teams can control storefront layout and delivery independently, while protecting existing payment and back-office workflows through explicitly tested integration contracts.</p>
 <hr />
 <h2 id="h-2-comparing-the-three-models-native-vs-middleware-vs-decoupled">2. Comparing the Three Models: Native vs Middleware vs Decoupled</h2>
 <p>When evaluating modern ecommerce systems, technical teams encounter three primary architectural patterns. Each pattern represents a distinct balance between implementation speed, operational complexity, and long-term flexibility. For founders weighing theme constraints against custom front ends, our <a href="/blog/shopify-liquid-vs-headless">Shopify Liquid vs Headless Shopify</a> guide breaks down the financial trade-offs, while our <a href="/blog/headless-shopify-development-guide">Headless Shopify Development Guide</a> covers API rate limits.</p>
@@ -379,10 +382,10 @@
 <li><strong>Key Limitations:</strong> Substantial ongoing infrastructure overhead, complex caching invalidation rules, increased points of failure, and higher engineering maintenance costs.</li>
 </ul>
 <h3 id="h-model-3-decoupled-commerce-architecture">Model 3: Decoupled Commerce Architecture</h3>
-<p>Decoupled commerce focuses on a lean, static front end communicating directly with platform APIs or static content caches, bypassing heavy intermediary server stacks.</p>
+<p>A decoupled or headless approach separates storefront rendering from commerce logic. The front end may call platform APIs directly, use a carefully scoped middleware service when needed, or render cached catalogue data.</p>
 <ul>
-<li><strong>How It Works:</strong> Content and product details are pre-rendered into static HTML during continuous integration builds or fetched on demand via edge functions. Transactions hand off to the platform's hosted, PCI-compliant checkout.</li>
-<li><strong>Core Advantages:</strong> Sub-100ms page delivery directly from global edge caches, total freedom from theme constraints, superior Core Web Vitals, and resilience against server crashes during flash sales.</li>
+<li><strong>How It Works:</strong> Content and product details are pre-rendered into static HTML during continuous integration builds or fetched on demand via edge functions. Transactions can hand off to the platform's hosted checkout instead of collecting card data on the storefront.</li>
+<li><strong>Core Advantages:</strong> Independent presentation and asset delivery give teams more control over rendering, content and caching. Cached public catalogue pages may remain available during a backend outage, subject to cache and infrastructure design; live purchases still depend on commerce services.</li>
 <li><strong>Key Limitations:</strong> Requires custom front end development, eliminates automatic point-and-click plugin installation, and demands structured staging workflows for marketing updates.</li>
 </ul>
 <p><img src="/assets/images/blog/decoupled-commerce-architecture-diagram.webp" alt="Architecture comparison between native monolithic Liquid and decoupled storefront" /></p>
@@ -398,16 +401,16 @@
 </tr>
 </thead>
 <tbody><tr>
-<td align="left"><strong>Typical Page Weight</strong></td>
-<td align="left">1.5 MB to 4.5 MB</td>
-<td align="left">500 KB to 1.5 MB</td>
-<td align="left">Under 300 KB compressed</td>
+<td align="left"><strong>Page weight</strong></td>
+<td align="left">Depends on theme and app scripts</td>
+<td align="left">Depends on front end and integrations</td>
+<td align="left">Depends on assets, hydration and script budgets</td>
 </tr>
 <tr>
-<td align="left"><strong>Initial TTFB</strong></td>
-<td align="left">300ms to 800ms</td>
-<td align="left">200ms to 600ms</td>
-<td align="left">Under 100ms (Edge CDN)</td>
+<td align="left"><strong>Response time</strong></td>
+<td align="left">Depends on theme and platform</td>
+<td align="left">Depends on network hops and middleware</td>
+<td align="left">Cached public pages can reduce origin work; uncached requests still depend on APIs</td>
 </tr>
 <tr>
 <td align="left"><strong>Hosting Complexity</strong></td>
@@ -416,10 +419,10 @@
 <td align="left">Static edge CDN with serverless APIs</td>
 </tr>
 <tr>
-<td align="left"><strong>Build Timeline</strong></td>
-<td align="left">4 to 8 weeks</td>
-<td align="left">12 to 24 weeks</td>
-<td align="left">4 to 8 weeks</td>
+<td align="left"><strong>Build effort</strong></td>
+<td align="left">Theme and integration scope</td>
+<td align="left">Data contracts and sync workload</td>
+<td align="left">Storefront, checkout handoff and ongoing integration work</td>
 </tr>
 <tr>
 <td align="left"><strong>Typical Investment</strong></td>
@@ -428,19 +431,50 @@
 <td align="left">Get a quote after discovery</td>
 </tr>
 <tr>
-<td align="left"><strong>Developer Autonomy</strong></td>
-<td align="left">Constrained by theme engine</td>
-<td align="left">Complete, but heavy coordination</td>
-<td align="left">Complete autonomy over presentation</td>
+<td align="left"><strong>Developer control</strong></td>
+<td align="left">Theme engine constraints</td>
+<td align="left">Shared coordination across systems</td>
+<td align="left">Independent presentation with API contracts</td>
 </tr>
 </tbody></table>
+<h3 id="h-before-choosing-an-architecture-map-each-customer-journey">Before choosing an architecture, map each customer journey</h3>
+<p>Architecture labels are less useful than knowing who owns every step in a shopping session. Put the following decisions in the brief before comparing suppliers:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Journey</th>
+<th align="left">Decide and test before launch</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Product page</td>
+<td align="left">Map the authoritative product and variant IDs, pricing source, inventory policy and cache update path. Test how a price change reaches an existing product URL.</td>
+</tr>
+<tr>
+<td align="left">Cart</td>
+<td align="left">Preserve the cart session, recheck quantities and totals through the backend, and show errors rather than displaying an unconfirmed success.</td>
+</tr>
+<tr>
+<td align="left">Checkout</td>
+<td align="left">Use the platform-supported checkout, verify the final order and payment status, and keep customer data out of public caches.</td>
+</tr>
+<tr>
+<td align="left">Content and search</td>
+<td align="left">Identify who can edit landing pages; preserve canonical product URLs, redirects and matching product data; test analytics and crawlability in staging.</td>
+</tr>
+<tr>
+<td align="left">Service outage</td>
+<td align="left">Simulate stale catalogue data, an unavailable variant, a failed cart update and an unavailable checkout. Write down what the customer should see in each case.</td>
+</tr>
+</tbody></table>
+<p>An engineering proposal should identify the responsible system for each row and the acceptance test that proves the journey works. When comparing performance, record the current theme's real user metrics and test the candidate against those same routes. A change in architecture alone does not prove faster pages or increased sales.</p>
 <hr />
-<h2 id="h-3-when-does-decoupling-make-business-sense">3. When Does Decoupling Make Business Sense?</h2>
-<p>Decoupling is not an automatic requirement for every retail brand. Many successful businesses run entirely on well-crafted native Shopify themes. Moving to a decoupled commerce architecture delivers measurable return on investment under specific operational conditions:</p>
+<h2 id="h-3-when-does-decoupling-make-business-sense">3. When does decoupling make business sense?</h2>
+<p>Decoupling is not an automatic requirement for every retail brand. Many successful businesses run entirely on well-crafted native Shopify themes. Moving to a decoupled commerce architecture may be worth the additional engineering effort under specific operational conditions:</p>
 <h3 id="h-1-the-brand-demands-content-led-storytelling">1. The Brand Demands Content-Led Storytelling</h3>
-<p>When commerce revolves around editorial lookbooks, artist collaborations, or extensive design narratives, standard ecommerce themes often feel limiting. For instance, in our work with <a href="/case-studies/bazzaro">BAZZARO</a>, an everyday accessories and craft brand, the digital storefront needed to feel like a high-fashion lookbook while maintaining steady sales. Decoupling allowed custom typography, interactive product views, and fluid transitions that generic templates cannot sustain.</p>
+<p>When commerce revolves around editorial lookbooks, artist collaborations, or extensive design narratives, standard ecommerce themes often feel limiting. For instance, in our work with <a href="/case-studies/bazzaro">BAZZARO</a>, our jewellery and accessories brand, the storefront uses Next.js with WooCommerce behind it. A separate front end gives us control over presentation without moving the commerce engine. The case study explains the system, not a claim of increased sales.</p>
 <h3 id="h-2-mobile-page-speeds-degrade-under-app-script-accumulation">2. Mobile Page Speeds Degrade Under App Script Accumulation</h3>
-<p>As stores grow, marketing teams routinely install specialized apps for reviews, pop-ups, upsells, currency conversion, and search filtering. In native themes, each app injects uncoordinated JavaScript bundles into the critical rendering path. Over time, Google Lighthouse scores drop below 50, and mobile conversion rates decline. Decoupled front ends allow developers to replace bloated third-party client scripts with clean serverless API calls, restoring 95+ performance scores.</p>
+<p>As stores grow, marketing teams routinely install specialized apps for reviews, pop-ups, upsells, currency conversion, and search filtering. Some theme integrations load scripts early or on every route, increasing network and main-thread work. A decoupled front end can replace selected browser integrations with server-side calls, but it can also reproduce the same performance problem if the new storefront ships too much code. Compare representative mobile routes before assuming a move will improve performance.</p>
 <h3 id="h-3-multi-channel-or-multi-regional-distribution">3. Multi-Channel or Multi-Regional Distribution</h3>
 <p>Brands distributing through multiple touchpoints (mobile applications, interactive retail displays, and regional web domains) benefit immensely from unified commerce logic. A single product catalog managed in Shopify can power a Next.js web application and a native mobile application simultaneously without duplicating inventory databases.</p>
 <hr />
@@ -449,12 +483,12 @@
 <h3 id="h-the-app-store-ecosystem-trade-off">The App Store Ecosystem Trade-Off</h3>
 <p>In a native platform, marketing teams can install a review widget or countdown timer with a single click in an administrative app store. In a decoupled setup, third-party apps cannot inject scripts directly into your templates. Every new feature must be integrated through an API endpoint or custom front end component. While this discipline protects site speed, it requires developer involvement for features that non-technical teams previously configured alone.</p>
 <h3 id="h-cart-and-checkout-continuity">Cart and Checkout Continuity</h3>
-<p>A common beginner mistake in headless builds is attempting to rewrite the checkout funnel from scratch. Building custom checkout interfaces introduces severe PCI-DSS compliance requirements, fraud liabilities, and payment gateway maintenance. The established standard is maintaining a decoupled front end while passing cart tokens to Shopify's native, hosted checkout. This preserves complete security compliance while providing a fluid user experience.</p>
+<p>A common beginner mistake in headless builds is attempting to rewrite the checkout funnel from scratch. Building custom checkout interfaces introduces severe PCI-DSS compliance requirements, fraud liabilities, and payment gateway maintenance. When using Shopify, its <a href="https://shopify.dev/docs/api/storefront/latest/queries/cart">Storefront Cart API</a> provides the <code>checkoutUrl</code> for redirecting the buyer to Shopify checkout. Let the commerce platform own checkout and confirm the resulting order via the supported backend workflow. Hosted checkout can reduce the payment data your front end handles, but does not remove all security, privacy or compliance responsibilities.</p>
 <h3 id="h-analytics-and-event-tracking-complexity">Analytics and Event Tracking Complexity</h3>
-<p>In native stores, analytics pixels and Google Tag Manager containers load automatically across all templates. In a decoupled single-page application or static site, page transitions do not trigger traditional browser reloads. Developers must implement explicit client-side route change listeners to fire page view events and conversion webhooks reliably. Delivering fast catalog transitions also requires disciplined edge rendering, using <a href="/services/website-performance-optimization">Website Performance Optimization</a> techniques covered in our <a href="/blog/nextjs-performance-architecture">Next.js Performance Architecture Guide</a>.</p>
+<p>In native stores, platform-managed analytics may already be installed in the theme. In a decoupled single-page application or static site, page transitions do not trigger traditional browser reloads. Developers must implement explicit client-side route change listeners to fire page view events and conversion webhooks reliably. Delivering fast catalog transitions also requires disciplined edge rendering, using <a href="/services/website-performance-optimization">Website Performance Optimization</a> techniques covered in our <a href="/blog/nextjs-performance-architecture">Next.js Performance Architecture Guide</a>.</p>
 <hr />
 <h2 id="h-5-implementation-sequence-building-a-clean-decoupled-store">5. Implementation Sequence: Building a Clean Decoupled Store</h2>
-<p>At Kawaki Studios, our team follows a phased implementation approach to ensure that ecommerce migrations launch on schedule without lost rankings or broken customer carts:</p>
+<p>Our phased implementation approach aims to reduce avoidable delivery, search visibility and cart risks during a storefront migration:</p>
 <pre><code>[Phase 1: Catalog Audit] -&gt; [Phase 2: Data Schema] -&gt; [Phase 3: Front End Build] -&gt; [Phase 4: Launch &amp; Verification]
 </code></pre>
 <h3 id="h-step-1-catalogue-and-integration-audit">Step 1: Catalogue and Integration Audit</h3>
@@ -462,41 +496,41 @@
 <h3 id="h-step-2-front-end-design-system-and-data-schema">Step 2: Front End Design System and Data Schema</h3>
 <p>Design responsive layouts using native CSS variables and modular components. Set up type-safe interfaces in TypeScript to model products, variant selections, pricing formats, and image dimensions.</p>
 <h3 id="h-step-3-api-integration-and-edge-static-rendering">Step 3: API Integration and Edge Static Rendering</h3>
-<p>Connect the front end application to the commerce Storefront API. Configure incremental static regeneration or automated build webhooks: whenever a product price or inventory count updates in the admin dashboard, the edge cache invalidates and rebuilds the relevant product page in seconds.</p>
+<p>Connect the front end application to the commerce Storefront API. Configure incremental static regeneration or automated build webhooks: when product data changes, trigger the relevant cache invalidation or refresh and verify how quickly each affected product page actually updates. Recheck price and stock at the point of purchase.</p>
 <h3 id="h-step-4-staging-review-seo-migration-and-rollout">Step 4: Staging Review, SEO Migration, and Rollout</h3>
-<p>Verify 301 redirects for every legacy URL, audit Schema.org product structured data, test checkout handoffs across multiple currencies, and verify Core Web Vitals before domain DNS switches to production. Follow our <a href="/blog/shopify-migration-checklist-data-urls-redirects">Shopify Migration Checklist</a> for step-by-step validation.</p>
+<p>Verify 301 redirects for every changed legacy URL, audit Schema.org product structured data, test checkout handoffs across multiple currencies, and verify Core Web Vitals before production rollout. Follow our <a href="/blog/shopify-migration-checklist-data-urls-redirects">Shopify Migration Checklist</a> for step-by-step validation.</p>
 <p>Review how we manage complete redesigns on our <a href="/services/website-redesign">Website Redesign Services</a> page.</p>
 <hr />
 <h2 id="h-6-real-costs-and-timelines">6. Real Costs and Timelines</h2>
 <p>Budgeting for a decoupled commerce architecture requires clarity. Because decoupled development involves custom engineering rather than assembling pre-made theme packs, investments reflect direct developer time.</p>
 <p>At Kawaki Studios, our projects operate on transparent, milestone-based pricing:</p>
 <ul>
-<li><strong>Custom Native Shopify Theme:</strong> Get a quote after discovery. Ideal for brands needing distinct visual identity, fast page loads, and simple administration. Typical timeline: 4 to 8 weeks.</li>
-<li><strong>Custom Decoupled Storefront:</strong> Get a quote after discovery. Ideal for brands demanding sub-100ms edge speeds, custom lookbooks, or multi-platform integration. Typical timeline: 4 to 8 weeks.</li>
+<li><strong>Custom Native Shopify Theme:</strong> Get a quote after discovery. Ideal for brands needing distinct visual identity, fast page loads, and simple administration. Timeline scoped after review of theme, catalogue and integration requirements.</li>
+<li><strong>Custom Decoupled Storefront:</strong> Get a quote after discovery. Ideal for brands needing custom lookbooks, independent presentation, or multiple sales channels. Timeline scoped after discovery of storefront, checkout and integration requirements.</li>
 <li><strong>Complex Multi-Platform Web Applications:</strong> Get a quote after discovery for custom B2B ordering portals or custom database integrations.</li>
 </ul>
 <p>Review our complete fee schedule on our <a href="/pricing">Pricing Guide</a>.</p>
 <hr />
 <h2 id="h-7-frequently-asked-questions">7. Frequently Asked Questions</h2>
 <h3 id="h-does-decoupled-commerce-hurt-search-engine-rankings">Does decoupled commerce hurt search engine rankings?</h3>
-<p>No. When built properly, decoupled commerce architecture improves organic search visibility. Fast edge-rendered HTML documents deliver superior Core Web Vitals, which Google rewards. Furthermore, server-generated JSON-LD structured data ensures search crawlers extract product prices, availability, and reviews accurately.</p>
+<p>It does not automatically improve or hurt rankings. Preserve valuable URLs, server-render crawlable product content, include accurate canonical and structured data, map redirects where URLs change and check mobile performance. Search rankings and rich-result appearance are not guaranteed.</p>
 <h3 id="h-can-our-team-still-use-shopify-s-admin-dashboard-to-fulfill-orders">Can our team still use Shopify's admin dashboard to fulfill orders?</h3>
-<p>Yes. Decoupling affects only the public customer storefront. Your internal team continues to process orders, manage inventory, print shipping labels, and issue refunds inside the standard Shopify admin interface exactly as before.</p>
+<p>Yes, when Shopify remains the system of record and the new storefront uses its supported cart and checkout workflow. Your internal team can continue managing orders, inventory and fulfillment in Shopify. Verify the workflow in staging before launch.</p>
 <h3 id="h-how-does-checkout-work-in-a-decoupled-setup">How does checkout work in a decoupled setup?</h3>
-<p>The customer browses products and manages their cart on the fast decoupled front end. When they click checkout, the application passes the cart ID to Shopify's secure checkout domain. Once payment completes, the customer redirects back to an order confirmation screen on your custom domain.</p>
+<p>The customer browses products and manages their cart on the fast decoupled front end. When they click checkout, the application uses the cart's <code>checkoutUrl</code> returned by Shopify to redirect them to the hosted checkout. Confirm the order and payment status through the backend rather than treating a browser redirect alone as proof of a completed sale.</p>
 <h3 id="h-can-non-technical-marketing-staff-update-banners-and-promotions">Can non-technical marketing staff update banners and promotions?</h3>
-<p>Yes. We integrate lightweight content models using Markdown or headless CMS tools. Marketing staff can edit homepage announcements, promotional copy, and banner imagery through an intuitive interface without touching codebase files.</p>
+<p>Yes, if the project includes a content-editing interface and publishing workflow. Some simpler stores use Markdown managed through a repository; a CMS or custom editor can be more suitable when a marketing team needs to edit frequently without changing code.</p>
 <h3 id="h-what-happens-if-an-api-service-experiences-temporary-downtime">What happens if an API service experiences temporary downtime?</h3>
-<p>Because decoupled storefronts generate static HTML documents at the edge, public marketing and product pages remain online and readable even if backend APIs experience momentary latency. Product details and brand imagery continue loading directly from cache.</p>
+<p>Cached public marketing or catalogue pages may keep rendering during a backend outage, depending on your hosting and cache policy. Live cart, stock and checkout operations may still fail. Display an explicit error and preserve the customer's cart where feasible instead of showing an unverified order success.</p>
 <h3 id="h-what-is-the-difference-between-native-middleware-and-decoupled-commerce-architecture">What is the difference between native, middleware, and decoupled commerce architecture?</h3>
 <p>Native commerce keeps your catalog, pricing rules, checkout, and storefront inside one platform (such as Shopify Liquid or an inventory suite's built-in storefront). Middleware adds a synchronization layer that moves orders, stock counts, and customer records between your storefront and ERP or warehouse tools via REST and webhook APIs. Decoupled commerce replaces the storefront template layer with a separate front-end application that pulls product data over APIs while leaving checkout, taxes, and fulfillment on the commerce backend.</p>
 <h3 id="h-should-you-use-an-inventory-system-s-native-commerce-middleware-or-decoupled-architecture">Should you use an inventory system's native commerce, middleware, or decoupled architecture?</h3>
-<p>Start with native commerce when one storefront and standard checkout cover what you sell, because it removes extra servers and sync code. Add middleware when your storefront works well on its own platform (such as Shopify) but inventory, pricing, or B2B order rules live in an external ERP or inventory database. Choose a decoupled storefront only when theme speed limits, custom configurators, or multi-region editorial layouts block conversion and you have engineering support to maintain both layers.</p>
+<p>Start with native commerce when one storefront and standard checkout cover what you sell, because it removes extra servers and sync code. Add middleware when your storefront works well on its own platform (such as Shopify) but inventory, pricing, or B2B order rules live in an external ERP or inventory database. Choose a decoupled storefront when theme limits, custom configurators or multi-region editorial layouts prevent required features and you have engineering support to maintain both layers.</p>
 <h3 id="h-how-does-separating-the-storefront-from-the-commerce-backend-work">How does separating the storefront from the commerce backend work?</h3>
 <p>Your front-end application renders product pages from cached catalog data at build time or on request, tracks the visitor's cart via Storefront API calls, and redirects to the commerce backend's hosted checkout to capture payment and record the order. Inventory deduction, tax calculation, and fulfillment still run inside the commerce backend.</p>
 <hr />
 <h2 id="h-conclusion">Conclusion</h2>
-<p>Choosing between native themes, middleware layers, and a decoupled commerce architecture depends on your brand's growth phase and technical priorities. For stores struggling with theme constraints, sluggish mobile speeds, and app script bloat, decoupling provides a durable path toward speed, design freedom, and complete codebase ownership.</p>
+<p>Choosing between native themes, middleware layers, and a decoupled commerce architecture depends on your brand's growth phase and technical priorities. For stores struggling with theme constraints, sluggish mobile speeds, and app script bloat, decoupling may provide more control over frontend design and rendering. Compare the lifetime effort of keeping catalogue, checkout and editorial integrations healthy before deciding.</p>
 <p>If your team is evaluating a storefront redesign or considering decoupled architecture, contact our engineering team through our <a href="/contact">Contact Page</a> or explore our past work across our <a href="/case-studies">Case Studies</a>.</p>
 
                     <ul class="art__tags" aria-label="Topics"><li>Ecommerce</li><li>Headless Shopify</li><li>Web Architecture</li><li>Engineering</li></ul>
@@ -512,24 +546,24 @@
             </div>
             <ul class="bcards">
                 <li class="bcard">
-                    <a class="bcard__link" href="/blog/openai-api-for-business-automation">
-                        <span class="bimg"><img src="/assets/images/blog/openai-api-for-business-automation-cover.webp" srcset="/assets/images/blog/openai-api-for-business-automation-cover-720.webp 720w, /assets/images/blog/openai-api-for-business-automation-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
-                        <span class="bcard__meta"><span>Artificial Intelligence</span><span>11 min read</span><span>Published <time datetime="2026-12-28">28 Dec 2026</time></span></span>
-                        <h3 class="bcard__title">OpenAI API for Business Automation: Seven Steps</h3>
+                    <a class="bcard__link" href="/blog/shopify-liquid-vs-headless">
+                        <span class="bimg"><img src="/assets/images/blog/shopify-liquid-vs-headless-cover.webp" srcset="/assets/images/blog/shopify-liquid-vs-headless-cover-720.webp 720w, /assets/images/blog/shopify-liquid-vs-headless-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Shopify</span><span>37 min read</span><span>Published <time datetime="2026-09-28">28 Sep 2026</time></span></span>
+                        <h3 class="bcard__title">Shopify Liquid vs Headless Shopify: A Practical Decision Framework for Growing Stores</h3>
                     </a>
                 </li>
                 <li class="bcard">
-                    <a class="bcard__link" href="/blog/google-search-console-mcp-read-only-seo-reporting">
-                        <span class="bimg"><img src="/assets/images/blog/google-search-console-mcp-read-only-workflow.webp" srcset="/assets/images/blog/google-search-console-mcp-read-only-workflow-720.webp 720w, /assets/images/blog/google-search-console-mcp-read-only-workflow.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
-                        <span class="bcard__meta"><span>Technical SEO</span><span>10 min read</span><span>Published <time datetime="2026-12-28">28 Dec 2026</time></span></span>
-                        <h3 class="bcard__title">Google Search Console MCP: A Read-Only SEO Reporting Guide</h3>
+                    <a class="bcard__link" href="/blog/headless-shopify-development-guide">
+                        <span class="bimg"><img src="/assets/images/blog/headless-shopify-development-guide-cover.webp" srcset="/assets/images/blog/headless-shopify-development-guide-cover-720.webp 720w, /assets/images/blog/headless-shopify-development-guide-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Commerce</span><span>6 min read</span><span>Published <time datetime="2026-09-02">2 Sep 2026</time></span><span>Edited <time datetime="2026-09-05">5 Sep 2026</time></span></span>
+                        <h3 class="bcard__title">Headless Shopify Development: Architecture, Speed and Trade-offs</h3>
                     </a>
                 </li>
                 <li class="bcard">
-                    <a class="bcard__link" href="/blog/upi-payment-integration-ecommerce-website">
-                        <span class="bimg"><img src="/assets/images/blog/upi-payment-integration-ecommerce-verified-flow.webp" srcset="/assets/images/blog/upi-payment-integration-ecommerce-verified-flow-720.webp 720w, /assets/images/blog/upi-payment-integration-ecommerce-verified-flow.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
-                        <span class="bcard__meta"><span>Ecommerce</span><span>10 min read</span><span>Published <time datetime="2026-12-28">28 Dec 2026</time></span></span>
-                        <h3 class="bcard__title">UPI Payment Integration for Ecommerce Websites: Checklist</h3>
+                    <a class="bcard__link" href="/blog/shopify-migration-checklist-data-urls-redirects">
+                        <span class="bimg"><img src="/assets/images/blog/shopify-migration-checklist-data-urls-redirects-cover.webp" srcset="/assets/images/blog/shopify-migration-checklist-data-urls-redirects-cover-720.webp 720w, /assets/images/blog/shopify-migration-checklist-data-urls-redirects-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Shopify</span><span>10 min read</span><span>Published <time datetime="2026-11-26">26 Nov 2026</time></span><span>Edited <time datetime="2026-12-27">27 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">Shopify Migration Checklist: Data, URLs, Redirects and Testing</h3>
                     </a>
                 </li>
             </ul>

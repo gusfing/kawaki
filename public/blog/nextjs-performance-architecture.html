@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content="Kawaki Blog Engine" />
-    <title>Next.js Performance Architecture Guide | Kawaki Studios</title>
-    <meta name="description" content="An architectural guide to Next.js performance. Learn how rendering models, JavaScript bundle budgets, next/image, next/font, and caching affect Core Web Vitals." />
+    <title>Next.js Performance Architecture &amp; Web Vitals | Kawaki Studios</title>
+    <meta name="description" content="Design faster Next.js apps with Server Components, caching, image optimization and Core Web Vitals. Includes a route-level verification checklist." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://kawaki.co.in/blog/nextjs-performance-architecture" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://kawaki.co.in/blog/nextjs-performance-architecture" />
-    <meta property="og:title" content="Next.js Performance Architecture Guide | Kawaki Studios" />
-    <meta property="og:description" content="An architectural guide to Next.js performance. Learn how rendering models, JavaScript bundle budgets, next/image, next/font, and caching affect Core Web Vitals." />
+    <meta property="og:title" content="Next.js Performance Architecture &amp; Web Vitals | Kawaki Studios" />
+    <meta property="og:description" content="Design faster Next.js apps with Server Components, caching, image optimization and Core Web Vitals. Includes a route-level verification checklist." />
     <meta property="og:site_name" content="Kawaki Studios" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:image" content="https://kawaki.co.in/assets/images/blog/nextjs-performance-architecture-cover.jpg" />
@@ -19,8 +19,8 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@kawakistudios" />
-    <meta name="twitter:title" content="Next.js Performance Architecture Guide | Kawaki Studios" />
-    <meta name="twitter:description" content="An architectural guide to Next.js performance. Learn how rendering models, JavaScript bundle budgets, next/image, next/font, and caching affect Core Web Vitals." />
+    <meta name="twitter:title" content="Next.js Performance Architecture &amp; Web Vitals | Kawaki Studios" />
+    <meta name="twitter:description" content="Design faster Next.js apps with Server Components, caching, image optimization and Core Web Vitals. Includes a route-level verification checklist." />
     <meta name="twitter:image" content="https://kawaki.co.in/assets/images/blog/nextjs-performance-architecture-cover.jpg" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -33,12 +33,18 @@
         {
           "@type": "BlogPosting",
           "@id": "https://kawaki.co.in/blog/nextjs-performance-architecture#article",
-          "headline": "Next.js Performance Architecture: Rendering, JavaScript, Images, and Core Web Vitals",
-          "description": "An architectural guide to Next.js performance. Learn how rendering models, JavaScript bundle budgets, next/image, next/font, and caching affect Core Web Vitals.",
+          "headline": "Next.js Performance Architecture and Core Web Vitals",
+          "description": "Design faster Next.js apps with Server Components, caching, image optimization and Core Web Vitals. Includes a route-level verification checklist.",
           "image": "https://kawaki.co.in/assets/images/blog/nextjs-performance-architecture-cover.jpg",
+          "citation": [
+            "https://nextjs.org/docs/app/guides/production-checklist",
+            "https://nextjs.org/docs/app/api-reference/components/image",
+            "https://nextjs.org/docs/app/api-reference/components/script",
+            "https://web.dev/articles/vitals"
+          ],
           "inLanguage": "en",
           "datePublished": "2026-09-21T20:29:59.000Z",
-          "dateModified": "2026-09-21T20:29:59.000Z",
+          "dateModified": "2026-12-27T21:40:00.000Z",
           "speakable": {
             "@type": "SpeakableSpecification",
             "cssSelector": [
@@ -95,7 +101,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Next.js Performance Architecture Guide",
+              "name": "Next.js Performance Architecture & Web Vitals",
               "item": "https://kawaki.co.in/blog/nextjs-performance-architecture"
             }
           ]
@@ -117,7 +123,7 @@
               "name": "What is the most common reason websites fail Largest Contentful Paint (LCP)?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The most frequent cause is unoptimized above-the-fold media, such as high-resolution hero images lacking modern compression (AVIF/WebP), missing explicit sizes attributes, or failing to use the priority attribute on the next/image component. Another common contributor is slow server Time to First Byte (TTFB) on un-cached dynamic routes."
+                "text": "Common causes include oversized or late-discovered above-the-fold media, incorrect responsive sizes, slow server responses, and rendering delayed by JavaScript or styles. Use the LCP breakdown to locate the delay first, and then choose an appropriate image-loading hint for your Next.js version."
               }
             },
             {
@@ -125,7 +131,7 @@
               "name": "How does next/font prevent Cumulative Layout Shift (CLS)?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "next/font downloads Google Fonts at build time and self-hosts them locally. It automatically calculates CSS font-override properties (size-adjust, ascent-override, descent-override) for the system fallback font. When the custom font file loads, it occupies the exact same dimensions as the fallback font, preventing text reflow and eliminating layout shifts (0.00 CLS)."
+                "text": "next/font downloads Google Fonts at build time and self-hosts them locally. It automatically calculates CSS font-override properties (size-adjust, ascent-override, descent-override) for the system fallback font. Fallback adjustment can reduce typography-driven layout changes, but it does not guarantee identical line breaks or zero CLS across the page."
               }
             },
             {
@@ -165,7 +171,7 @@
               "name": "How should third-party tracking scripts be loaded to protect performance?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Load non-critical third-party scripts using next/script with strategy=\"lazyOnload\" so they execute during browser idle time, or offload them to a web worker using strategy=\"worker\". This prevents third-party analytics and chat widgets from competing with critical resources or blocking the main thread. ---"
+                "text": "Consider next/script with strategy=\"lazyOnload\" for non-critical third-party scripts, then measure their effect on interactions. The experimental worker strategy does not support the App Router; check the Script component docs for your installed version. ---"
               }
             }
           ]
@@ -329,34 +335,29 @@
     <main id="main" tabindex="-1">
         <article class="art" aria-labelledby="page-title">
             <header class="art__head wrap">
-                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Next.js Performance Architecture Guide</span></li></ol>
-                <p class="art__meta"><span class="art__cat">Next.js</span><span>22 min read</span><span>Published <time datetime="2026-09-22">22 Sep 2026</time></span></p>
-                <h1 class="art__title" id="page-title">Next.js Performance Architecture: Rendering, JavaScript, Images, and Core Web Vitals</h1>
-                <p class="art__lede">An architectural guide to Next.js performance. Learn how rendering models, JavaScript bundle budgets, next/image, next/font, and caching affect Core Web Vitals.</p>
+                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Next.js Performance Architecture &amp; Web Vitals</span></li></ol>
+                <p class="art__meta"><span class="art__cat">Next.js</span><span>23 min read</span><span>Published <time datetime="2026-09-22">22 Sep 2026</time></span><span>Edited <time datetime="2026-12-28">28 Dec 2026</time></span></p>
+                <h1 class="art__title" id="page-title">Next.js Performance Architecture and Core Web Vitals</h1>
+                <p class="art__lede">Design faster Next.js apps with Server Components, caching, image optimization and Core Web Vitals. Includes a route-level verification checklist.</p>
                 <p class="art__by">By <a href="/about">Kunal Sharma</a></p>
             </header>
             <figure class="art__figure wrap">
-                <div class="art__frame"><img src="/assets/images/blog/nextjs-performance-architecture-cover.webp" srcset="/assets/images/blog/nextjs-performance-architecture-cover-720.webp 720w, /assets/images/blog/nextjs-performance-architecture-cover.webp 1376w" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px" alt="Next.js Performance Architecture: Rendering, JavaScript, Images, and Core Web Vitals" width="1376" height="768" fetchpriority="high" decoding="async" /></div>
+                <div class="art__frame"><img src="/assets/images/blog/nextjs-performance-architecture-cover.webp" srcset="/assets/images/blog/nextjs-performance-architecture-cover-720.webp 720w, /assets/images/blog/nextjs-performance-architecture-cover.webp 1376w" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px" alt="Next.js Performance Architecture and Core Web Vitals" width="1376" height="768" fetchpriority="high" decoding="async" /></div>
                 
             </figure>
             <div class="art__layout wrap grid">
                 <aside class="art__aside" aria-label="On this page">
                     <p class="art__label">On this page</p>
-                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-1-the-performance-geometry-of-next-js">1. The Performance Geometry of Next.js</a></li><li class="art__toc-l2"><a href="#h-2-rendering-paradigms-amp-execution-budgets">2. Rendering Paradigms &amp; Execution Budgets</a></li><li class="art__toc-l3"><a href="#h-the-modern-rendering-spectrum">The Modern Rendering Spectrum</a></li><li class="art__toc-l3"><a href="#h-execution-budgets-by-metric">Execution Budgets by Metric:</a></li><li class="art__toc-l2"><a href="#h-3-javascript-payload-amp-hydration-economics">3. JavaScript Payload &amp; Hydration Economics</a></li><li class="art__toc-l3"><a href="#h-how-server-components-reduce-client-javascript">How Server Components Reduce Client JavaScript</a></li><li class="art__toc-l3"><a href="#h-isolating-server-dependencies-with-server-only">Isolating Server Dependencies with server-only</a></li><li class="art__toc-l3"><a href="#h-deferring-interactive-leaves-with-next-dynamic">Deferring Interactive Leaves with next/dynamic</a></li><li class="art__toc-l2"><a href="#h-4-package-imports-amp-barrel-file-optimization">4. Package Imports &amp; Barrel File Optimization</a></li><li class="art__toc-l3"><a href="#h-configuring-optimizepackageimports">Configuring optimizePackageImports</a></li><li class="art__toc-l2"><a href="#h-5-advanced-image-architecture-next-image">5. Advanced Image Architecture (next/image)</a></li><li class="art__toc-l3"><a href="#h-1-modern-format-negotiation-avif-amp-webp">1. Modern Format Negotiation (AVIF &amp; WebP)</a></li><li class="art__toc-l3"><a href="#h-2-sizing-and-the-critical-sizes-attribute">2. Sizing and the Critical sizes Attribute</a></li><li class="art__toc-l3"><a href="#h-3-the-priority-attribute-for-lcp">3. The priority Attribute for LCP</a></li><li class="art__toc-l2"><a href="#h-6-font-optimization-amp-zero-shift-typography-next-font">6. Font Optimization &amp; Zero-Shift Typography (next/font)</a></li><li class="art__toc-l3"><a href="#h-documented-capabilities-of-next-font">Documented Capabilities of next/font:</a></li><li class="art__toc-l2"><a href="#h-7-mastering-largest-contentful-paint-lcp">7. Mastering Largest Contentful Paint (LCP)</a></li><li class="art__toc-l3"><a href="#h-the-4-sub-parts-of-lcp">The 4 Sub-Parts of LCP:</a></li><li class="art__toc-l3"><a href="#h-lcp-engineering-checklist">LCP Engineering Checklist:</a></li><li class="art__toc-l2"><a href="#h-8-interaction-to-next-paint-inp-engineering">8. Interaction to Next Paint (INP) Engineering</a></li><li class="art__toc-l3"><a href="#h-breaking-up-long-tasks-gt-50ms">Breaking Up Long Tasks (&gt;50ms)</a></li><li class="art__toc-l3"><a href="#h-yielding-execution-with-scheduler-yield">Yielding Execution with scheduler.yield()</a></li><li class="art__toc-l3"><a href="#h-pushing-state-to-leaf-components">Pushing State to Leaf Components</a></li><li class="art__toc-l2"><a href="#h-9-cumulative-layout-shift-cls-prevention">9. Cumulative Layout Shift (CLS) Prevention</a></li><li class="art__toc-l3"><a href="#h-key-architectural-rules-for-zero-cls">Key Architectural Rules for Zero CLS:</a></li><li class="art__toc-l2"><a href="#h-10-server-caching-amp-edge-delivery-architecture">10. Server Caching &amp; Edge Delivery Architecture</a></li><li class="art__toc-l3"><a href="#h-the-modern-next-js-caching-architecture">The Modern Next.js Caching Architecture:</a></li><li class="art__toc-l2"><a href="#h-11-third-party-script-management-next-script">11. Third-Party Script Management (next/script)</a></li><li class="art__toc-l3"><a href="#h-loading-strategy-decision-guide">Loading Strategy Decision Guide:</a></li><li class="art__toc-l2"><a href="#h-12-a-practical-production-architecture">12. A Practical Production Architecture</a></li><li class="art__toc-l2"><a href="#h-13-next-js-performance-decision-matrix">13. Next.js Performance Decision Matrix</a></li><li class="art__toc-l2"><a href="#h-14-common-performance-anti-patterns">14. Common Performance Anti-Patterns</a></li><li class="art__toc-l2"><a href="#h-15-frequently-asked-questions-faq">15. Frequently Asked Questions (FAQ)</a></li><li class="art__toc-l3"><a href="#h-how-do-server-components-improve-core-web-vitals">How do Server Components improve Core Web Vitals?</a></li><li class="art__toc-l3"><a href="#h-what-is-the-most-common-reason-websites-fail-largest-contentful-paint-lcp">What is the most common reason websites fail Largest Contentful Paint (LCP)?</a></li><li class="art__toc-l3"><a href="#h-how-does-next-font-prevent-cumulative-layout-shift-cls">How does next/font prevent Cumulative Layout Shift (CLS)?</a></li><li class="art__toc-l3"><a href="#h-why-did-google-replace-first-input-delay-fid-with-interaction-to-next-paint-inp">Why did Google replace First Input Delay (FID) with Interaction to Next Paint (INP)?</a></li><li class="art__toc-l3"><a href="#h-when-should-i-use-next-dynamic-instead-of-a-regular-import">When should I use next/dynamic instead of a regular import?</a></li><li class="art__toc-l3"><a href="#h-does-edge-delivery-guarantee-sub-50ms-ttfb">Does edge delivery guarantee sub-50ms TTFB?</a></li><li class="art__toc-l3"><a href="#h-what-is-the-difference-between-partial-prerendering-ppr-and-traditional-ssr">What is the difference between Partial Prerendering (PPR) and traditional SSR?</a></li><li class="art__toc-l3"><a href="#h-how-should-third-party-tracking-scripts-be-loaded-to-protect-performance">How should third-party tracking scripts be loaded to protect performance?</a></li><li class="art__toc-l2"><a href="#h-engineering-high-performance-web-platforms">Engineering High-Performance Web Platforms</a></li></ol>
+                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-1-next-js-performance-architecture-where-work-happens">1. Next.js performance architecture: where work happens</a></li><li class="art__toc-l2"><a href="#h-2-rendering-paradigms-amp-execution-budgets">2. Rendering Paradigms &amp; Execution Budgets</a></li><li class="art__toc-l3"><a href="#h-the-modern-rendering-spectrum">The Modern Rendering Spectrum</a></li><li class="art__toc-l3"><a href="#h-execution-budgets-by-metric">Execution Budgets by Metric:</a></li><li class="art__toc-l2"><a href="#h-3-javascript-payload-amp-hydration-economics">3. JavaScript Payload &amp; Hydration Economics</a></li><li class="art__toc-l3"><a href="#h-how-server-components-reduce-client-javascript">How Server Components Reduce Client JavaScript</a></li><li class="art__toc-l3"><a href="#h-isolating-server-dependencies-with-server-only">Isolating Server Dependencies with server-only</a></li><li class="art__toc-l3"><a href="#h-deferring-interactive-leaves-with-next-dynamic">Deferring Interactive Leaves with next/dynamic</a></li><li class="art__toc-l2"><a href="#h-4-package-imports-amp-barrel-file-optimization">4. Package Imports &amp; Barrel File Optimization</a></li><li class="art__toc-l3"><a href="#h-configuring-optimizepackageimports">Configuring optimizePackageImports</a></li><li class="art__toc-l2"><a href="#h-5-advanced-image-architecture-next-image">5. Advanced Image Architecture (next/image)</a></li><li class="art__toc-l3"><a href="#h-1-modern-format-negotiation-avif-amp-webp">1. Modern Format Negotiation (AVIF &amp; WebP)</a></li><li class="art__toc-l3"><a href="#h-2-sizing-and-the-critical-sizes-attribute">2. Sizing and the Critical sizes Attribute</a></li><li class="art__toc-l3"><a href="#h-3-preloading-a-known-lcp-image">3. Preloading a known LCP image</a></li><li class="art__toc-l2"><a href="#h-6-font-optimization-and-stable-typography-next-font">6. Font optimization and stable typography (next/font)</a></li><li class="art__toc-l3"><a href="#h-documented-capabilities-of-next-font">Documented Capabilities of next/font:</a></li><li class="art__toc-l2"><a href="#h-7-mastering-largest-contentful-paint-lcp">7. Mastering Largest Contentful Paint (LCP)</a></li><li class="art__toc-l3"><a href="#h-the-4-sub-parts-of-lcp">The 4 Sub-Parts of LCP:</a></li><li class="art__toc-l3"><a href="#h-lcp-engineering-checklist">LCP Engineering Checklist:</a></li><li class="art__toc-l2"><a href="#h-8-interaction-to-next-paint-inp-engineering">8. Interaction to Next Paint (INP) Engineering</a></li><li class="art__toc-l3"><a href="#h-breaking-up-long-tasks-gt-50ms">Breaking Up Long Tasks (&gt;50ms)</a></li><li class="art__toc-l3"><a href="#h-yielding-execution-with-scheduler-yield">Yielding Execution with scheduler.yield()</a></li><li class="art__toc-l3"><a href="#h-pushing-state-to-leaf-components">Pushing State to Leaf Components</a></li><li class="art__toc-l2"><a href="#h-9-cumulative-layout-shift-cls-prevention">9. Cumulative Layout Shift (CLS) Prevention</a></li><li class="art__toc-l3"><a href="#h-key-architectural-rules-for-zero-cls">Key Architectural Rules for Zero CLS:</a></li><li class="art__toc-l2"><a href="#h-10-server-caching-amp-edge-delivery-architecture">10. Server Caching &amp; Edge Delivery Architecture</a></li><li class="art__toc-l3"><a href="#h-the-modern-next-js-caching-architecture">The Modern Next.js Caching Architecture:</a></li><li class="art__toc-l2"><a href="#h-11-third-party-script-management-next-script">11. Third-Party Script Management (next/script)</a></li><li class="art__toc-l3"><a href="#h-loading-strategy-decision-guide">Loading Strategy Decision Guide:</a></li><li class="art__toc-l2"><a href="#h-12-a-practical-production-architecture">12. A Practical Production Architecture</a></li><li class="art__toc-l2"><a href="#h-13-next-js-performance-decision-matrix">13. Next.js Performance Decision Matrix</a></li><li class="art__toc-l3"><a href="#h-a-route-level-production-verification-checklist">A route-level production verification checklist</a></li><li class="art__toc-l2"><a href="#h-14-common-performance-anti-patterns">14. Common performance anti-patterns</a></li><li class="art__toc-l2"><a href="#h-15-frequently-asked-questions-faq">15. Frequently Asked Questions (FAQ)</a></li><li class="art__toc-l3"><a href="#h-how-do-server-components-improve-core-web-vitals">How do Server Components improve Core Web Vitals?</a></li><li class="art__toc-l3"><a href="#h-what-is-the-most-common-reason-websites-fail-largest-contentful-paint-lcp">What is the most common reason websites fail Largest Contentful Paint (LCP)?</a></li><li class="art__toc-l3"><a href="#h-how-does-next-font-prevent-cumulative-layout-shift-cls">How does next/font prevent Cumulative Layout Shift (CLS)?</a></li><li class="art__toc-l3"><a href="#h-why-did-google-replace-first-input-delay-fid-with-interaction-to-next-paint-inp">Why did Google replace First Input Delay (FID) with Interaction to Next Paint (INP)?</a></li><li class="art__toc-l3"><a href="#h-when-should-i-use-next-dynamic-instead-of-a-regular-import">When should I use next/dynamic instead of a regular import?</a></li><li class="art__toc-l3"><a href="#h-does-edge-delivery-guarantee-sub-50ms-ttfb">Does edge delivery guarantee sub-50ms TTFB?</a></li><li class="art__toc-l3"><a href="#h-what-is-the-difference-between-partial-prerendering-ppr-and-traditional-ssr">What is the difference between Partial Prerendering (PPR) and traditional SSR?</a></li><li class="art__toc-l3"><a href="#h-how-should-third-party-tracking-scripts-be-loaded-to-protect-performance">How should third-party tracking scripts be loaded to protect performance?</a></li><li class="art__toc-l2"><a href="#h-engineering-high-performance-web-platforms">Engineering High-Performance Web Platforms</a></li></ol>
                     <p class="art__label">Share</p>
-                    <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Next.js%20Performance%20Architecture%3A%20Rendering%2C%20JavaScript%2C%20Images%2C%20and%20Core%20Web%20Vitals&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fnextjs-performance-architecture" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fnextjs-performance-architecture" target="_blank" rel="noopener">Share on LinkedIn</a></p>
+                    <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Next.js%20Performance%20Architecture%20and%20Core%20Web%20Vitals&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fnextjs-performance-architecture" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fnextjs-performance-architecture" target="_blank" rel="noopener">Share on LinkedIn</a></p>
                 </aside>
                 <div class="art__body prose" id="articleContent">
-                    <p>In modern full-stack web engineering, performance is rarely a matter of superficial polish. Minifying stylesheets, compressing JPEG banners, and deferring analytics tags are necessary maintenance tasks, but they cannot rescue an application whose underlying architecture is fundamentally flawed.</p>
-<p>In our first two architectural resources, we examined the foundational mechanics of the Next.js App Router:</p>
-<ol>
-<li><a href="/blog/nextjs-server-vs-client-components">Next.js Server vs Client Components</a> established that the component boundary is fundamentally a network serialization boundary.</li>
-<li><a href="/blog/nextjs-state-management-api-boundaries">State Management &amp; API Boundaries in Next.js</a> demonstrated how state ownership and data flow determine where computation occurs.</li>
-</ol>
-<p>This resource explains how Next.js architecture influences rendering, JavaScript delivery, asset loading, and Core Web Vitals.</p>
-<p>When engineering web platforms at <a href="/services/custom-web-development">Kawaki Studios</a>, we treat performance not as a post-launch audit checklist, but as a system of physical constraints: network bandwidth, device memory, CPU execution time, and browser layout engines. In this guide, we break down how to design Next.js architectures that systematically satisfy Google's <strong>Core Web Vitals</strong>, Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS), without sacrificing visual expressiveness or feature complexity.</p>
+                    <p>Next.js performance architecture is the set of decisions that determines how much work runs on the server, which HTML and assets reach the browser, and what JavaScript must execute before a user can interact. Start by selecting the rendering approach for each route, shrinking client component boundaries and comparing real user metrics for loading, responsiveness and layout stability.</p>
+<p>The three <a href="https://web.dev/articles/vitals">Core Web Vitals</a> to watch are Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS). Good thresholds are LCP at or below 2.5 seconds, INP at or below 200 milliseconds, and CLS at or below 0.1 at the 75th percentile, viewed separately for mobile and desktop visits. These are reference thresholds, not promised project outcomes.</p>
+<p>Our <a href="/blog/nextjs-server-vs-client-components">Server vs Client Components</a> and <a href="/blog/nextjs-state-management-api-boundaries">State Management and API Boundaries</a> resources explain the component and data-flow choices behind this guide. For teams planning a rebuild, see our <a href="/services/custom-web-development">custom web development services</a>.</p>
 <hr />
-<h2 id="h-1-the-performance-geometry-of-next-js">1. The Performance Geometry of Next.js</h2>
+<h2 id="h-1-next-js-performance-architecture-where-work-happens">1. Next.js performance architecture: where work happens</h2>
 <p>Too many engineering teams approach web performance through isolated metrics. They run a Lighthouse audit, see an amber LCP score, and arbitrarily add <code>fetchpriority="high"</code> to an image, only to find their Interaction to Next Paint (INP) regresses on mobile devices.</p>
 <p>Performance in Next.js is governed by a connected chain of dependencies:</p>
 <pre><code>┌─────────────────────────┐     ┌─────────────────────────┐     ┌─────────────────────────┐
@@ -448,7 +449,7 @@ export default function DashboardPage() {
 <li>Compiled into machine code.</li>
 <li>Executed on the browser's main thread to attach event listeners and initialize state stores (Hydration).</li>
 </ol>
-<p>On low-tier or mid-tier mobile devices, evaluating 300KB of JavaScript can freeze the main thread for 400ms to 800ms, creating severe responsiveness bottlenecks.</p>
+<p>On less powerful mobile devices, parsing and evaluating large JavaScript bundles can delay interactive readiness. Measure the main-thread tasks on the devices your users rely on; compressed bundle size alone does not tell you the interaction delay.</p>
 <h3 id="h-how-server-components-reduce-client-javascript">How Server Components Reduce Client JavaScript</h3>
 <p>React Server Components (RSC) fundamentally alter this equation. <strong>Server Components themselves are never sent to the browser</strong>. Their code, internal logic, and dependencies execute exclusively on the server, emitting only lightweight HTML and serialized JSON data.</p>
 <figure class="article-diagram-wrapper" style="margin:2.5rem 0">
@@ -523,10 +524,10 @@ export default nextConfig;
 <p>This setting instructs the Next.js compiler (Turbopack or Webpack) to transform barrel imports into direct, file-level imports automatically at compile time, eliminating dead code paths and shrinking bundle sizes.</p>
 <hr />
 <h2 id="h-5-advanced-image-architecture-next-image">5. Advanced Image Architecture (<code>next/image</code>)</h2>
-<p>Images frequently account for over 60% of total page weight. An unoptimized banner image is the most common reason websites fail the <strong>Largest Contentful Paint (LCP)</strong> audit.</p>
-<p>Next.js provides the <code>next/image</code> component, which automates format negotiation, responsive resizing, and layout space reservation (<a href="https://nextjs.org/docs/app/building-your-application/optimizing/images">Next.js Documentation</a>).</p>
+<p>Images can account for a large share of page weight. An oversized banner or an image discovered late by the browser can delay <strong>Largest Contentful Paint (LCP)</strong>.</p>
+<p>Next.js provides the <code>next/image</code> component, which automates format negotiation, responsive resizing, and layout space reservation (<a href="https://nextjs.org/docs/app/api-reference/components/image">Next.js Documentation</a>).</p>
 <h3 id="h-1-modern-format-negotiation-avif-amp-webp">1. Modern Format Negotiation (AVIF &amp; WebP)</h3>
-<p>The Next.js image optimization pipeline automatically converts uploaded images into AVIF (when supported by the browser) or WebP. AVIF typically achieves 20% to 40% higher compression efficiency than WebP without visible perceptual degradation.</p>
+<p>The image optimization pipeline can serve configured formats based on browser support. AVIF may reduce transfer size compared with WebP for a given image and quality target, but measure the actual image quality, encoded size and decode time before selecting the format.</p>
 <p>Ensure your <code>next.config.mjs</code> enables AVIF format generation:</p>
 <pre><code class="language-js">// next.config.mjs
 const nextConfig = {
@@ -556,32 +557,26 @@ export function ProductCardImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 </code></pre>
-<h3 id="h-3-the-priority-attribute-for-lcp">3. The <code>priority</code> Attribute for LCP</h3>
-<p>If an image is the primary visual candidate above the fold (e.g., a hero banner or product detail photo), add the <code>priority</code> attribute:</p>
+<h3 id="h-3-preloading-a-known-lcp-image">3. Preloading a known LCP image</h3>
+<p>For Next.js 16, the image documentation deprecates <code>priority</code> and introduces <code>preload</code>. For a known LCP image that should be discovered early, such as a hero banner, set <code>preload</code> with accurately sized source images:</p>
 <pre><code class="language-tsx">&lt;Image
   src="/assets/hero-showcase.webp"
   alt="Editorial Flagship Architecture"
   width={1200}
   height={675}
-  priority
+  preload
   sizes="(max-width: 1024px) 100vw, 1200px"
 /&gt;
 </code></pre>
-<p>The <code>priority</code> attribute instructs Next.js to:</p>
-<ul>
-<li>Preload the image in the HTML document <code>&lt;head&gt;</code>.</li>
-<li>Automatically set <code>fetchpriority="high"</code> on the <code>&lt;img&gt;</code> element.</li>
-<li>Disable lazy loading so the browser requests the image immediately upon receiving the HTML stream.</li>
-</ul>
-<p><strong>Caution:</strong> Apply <code>priority</code> to only <strong>one</strong> image per page, the actual LCP candidate. Overusing <code>priority</code> causes network contention, delaying stylesheets and fonts.</p>
+<p>The <code>preload</code> attribute adds a preloading hint in the head. Where the image is already discoverable in the initial HTML, consider <code>loading="eager"</code> or an appropriate <code>fetchPriority</code> instead, following the <a href="https://nextjs.org/docs/app/api-reference/components/image">Image component documentation</a> for the installed version. Older Next.js releases use <code>priority</code>. Do not preload every banner or carousel variant; test the actual LCP element on mobile and desktop to avoid competing requests.</p>
 <hr />
-<h2 id="h-6-font-optimization-amp-zero-shift-typography-next-font">6. Font Optimization &amp; Zero-Shift Typography (<code>next/font</code>)</h2>
+<h2 id="h-6-font-optimization-and-stable-typography-next-font">6. Font optimization and stable typography (<code>next/font</code>)</h2>
 <p>Typography is a cornerstone of digital craft, but web fonts are historically responsible for severe Cumulative Layout Shift (CLS) and delayed First Contentful Paint (FCP).</p>
 <p>Next.js provides <code>next/font</code>, which optimizes Google Fonts and custom local typefaces at build time (<a href="https://nextjs.org/docs/app/building-your-application/optimizing/fonts">Next.js Documentation</a>).</p>
 <h3 id="h-documented-capabilities-of-next-font">Documented Capabilities of <code>next/font</code>:</h3>
 <ol>
-<li><strong>Self-Hosting Without Third-Party DNS Lookups:</strong> When importing Google Fonts via <code>next/font/google</code>, Next.js downloads the font files at build time and hosts them statically alongside your application assets. The browser never connects to Google servers, eliminating third-party DNS lookups, TLS negotiations, and privacy compliance concerns.</li>
-<li><strong>Zero-Shift Font Metric Fallbacks:</strong> <code>next/font</code> calculates exact CSS font overrides (<code>size-adjust</code>, <code>ascent-override</code>, <code>descent-override</code>) for the browser's system fallback font. When the custom web font loads and swaps in, the glyphs occupy the identical vertical and horizontal space, effectively eliminating font-induced layout shift (0.00 CLS).</li>
+<li><strong>Self-Hosting Without Third-Party DNS Lookups:</strong> When importing Google Fonts via <code>next/font/google</code>, Next.js downloads the font files at build time and hosts them statically alongside your application assets. The browser never connects to Google servers, avoiding direct browser requests to Google font servers during page use. The application still needs its own privacy review.</li>
+<li><strong>Font metric fallbacks:</strong> <code>next/font</code> can adjust fallback metrics to reduce layout shift as a custom font loads. Text wrapping and glyph dimensions may still differ, so test narrow viewports, translated content and representative headings. The site-wide CLS score depends on more than fonts.</li>
 <li><strong>Subsetting Character Sets:</strong> Specify the exact character subsets required (e.g., <code>subsets: ['latin']</code>) to avoid downloading thousands of unused glyphs.</li>
 </ol>
 <pre><code class="language-ts">// app/fonts.ts
@@ -621,7 +616,7 @@ export const playfair = Playfair_Display({
 <ul>
 <li> <strong>Eliminate Server Data Waterfalls:</strong> In Server Components, fetch database records in parallel using <code>Promise.all()</code> rather than awaiting queries sequentially.</li>
 <li> <strong>Avoid Client-Side Rendering for Above-the-Fold Content:</strong> Never place a loading spinner in place of your hero headline or main product image. Render the primary content in initial server HTML.</li>
-<li> <strong>Preload the LCP Asset:</strong> Use <code>priority</code> on <code>next/image</code> to ensure the browser discovers the image URL in the document <code>&lt;head&gt;</code> rather than waiting for CSS stylesheets to parse.</li>
+<li> <strong>Preload the LCP Asset:</strong> Use <code>preload</code> in Next.js 16 for a known critical image where it improves discovery time, or follow your installed version's <code>next/image</code> documentation for the appropriate loading hint.</li>
 <li> <strong>Configure CDN Caching:</strong> Serve static and cacheable route segments via an edge CDN so initial HTML delivery incurs minimal latency.</li>
 </ul>
 <hr />
@@ -708,7 +703,7 @@ export async function updateProductPrice(productId: string, newPrice: number) {
 <hr />
 <h2 id="h-11-third-party-script-management-next-script">11. Third-Party Script Management (<code>next/script</code>)</h2>
 <p>Third-party scripts, Google Tag Manager, analytics platforms, marketing pixels, and customer support chat widgets, are often the primary cause of main thread contention on production websites.</p>
-<p>Next.js provides the <code>next/script</code> component to manage script loading strategies cleanly (<a href="https://nextjs.org/docs/app/building-your-application/optimizing/scripts">Next.js Documentation</a>).</p>
+<p>Next.js provides the <code>next/script</code> component to manage script loading strategies cleanly (<a href="https://nextjs.org/docs/app/api-reference/components/script">Next.js Documentation</a>).</p>
 <h3 id="h-loading-strategy-decision-guide">Loading Strategy Decision Guide:</h3>
 <table>
 <thead>
@@ -735,8 +730,8 @@ export async function updateProductPrice(productId: string, newPrice: number) {
 </tr>
 <tr>
 <td align="left"><code>worker</code></td>
-<td align="left">Offloaded to a background web worker via Partytown.</td>
-<td align="left">Heavy third-party tracking scripts that would otherwise block the main thread.</td>
+<td align="left">Experimental web worker loading for supported Pages Router setups.</td>
+<td align="left">Not supported with the App Router; choose a supported loading strategy.</td>
 </tr>
 </tbody></table>
 <pre><code class="language-tsx">// app/layout.tsx (Third-Party Script Best Practice)
@@ -764,7 +759,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   );
 }
 </code></pre>
-<p>By deferring non-essential scripts with <code>lazyOnload</code>, you ensure that marketing widgets do not compete with critical hero images or fonts for mobile bandwidth.</p>
+<p>Deferring non-essential scripts with <code>lazyOnload</code> can reduce contention around initial rendering. Check their execution and effect on user interaction using browser performance traces; delayed scripts can still perform expensive work.</p>
 <hr />
 <h2 id="h-12-a-practical-production-architecture">12. A Practical Production Architecture</h2>
 <p>The diagram below illustrates a high-performance Next.js production architecture that unites modern rendering, caching, and asset optimization:</p>
@@ -791,7 +786,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 │  Browser Rendering Engine                              │
 │  - Displays static shell and hero text immediately     │
 │  - Preloads LCP image via &lt;link rel="preload"&gt;        │
-│  - Self-hosted fonts swap with 0.00 CLS               │
+│  - Self-hosted fonts use adjusted fallback metrics               │
 │  - Hydrates only isolated Client Component leaves      │
 │  - Executes deferred scripts during browser idle time  │
 └────────────────────────────────────────────────────────┘
@@ -813,11 +808,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 </tr>
 <tr>
 <td align="left"><strong>Rapid Hero Image Display</strong></td>
-<td align="left"><code>next/image</code> with <code>priority</code>, WebP/AVIF, explicit <code>sizes</code></td>
+<td align="left"><code>next/image</code> with a version-appropriate loading hint, WebP/AVIF and explicit <code>sizes</code></td>
 <td align="left"><strong>LCP</strong></td>
 </tr>
 <tr>
-<td align="left"><strong>Zero-Shift Typography</strong></td>
+<td align="left"><strong>Stable typography</strong></td>
 <td align="left"><code>next/font</code> with self-hosting &amp; automatic fallback metrics</td>
 <td align="left"><strong>CLS</strong></td>
 </tr>
@@ -838,7 +833,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 </tr>
 <tr>
 <td align="left"><strong>Marketing Tag Isolation</strong></td>
-<td align="left"><code>next/script</code> with <code>strategy="lazyOnload"</code> or <code>"worker"</code></td>
+<td align="left"><code>next/script</code> with <code>strategy="lazyOnload"</code> for non-critical scripts</td>
 <td align="left"><strong>LCP / INP</strong></td>
 </tr>
 <tr>
@@ -847,8 +842,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 <td align="left"><strong>Perceived Latency</strong></td>
 </tr>
 </tbody></table>
+<h3 id="h-a-route-level-production-verification-checklist">A route-level production verification checklist</h3>
+<p>Use the same set of pages and interactions when comparing a proposed architecture with your current build. A fast home page alone is not evidence that products, filters or the checkout work quickly.</p>
+<ol>
+<li>Record a representative route and its critical task: for example, load the homepage image, change a product filter, or open an account dashboard. Identify the likely LCP element and the interaction to test.</li>
+<li>Run <code>next build</code> and <code>next start</code> in a production-like environment. Repeat the same mobile viewport and network profile before and after a change so lab comparisons are meaningful.</li>
+<li>Use a bundle analyzer and the browser's Performance panel to identify client modules and long tasks. Fix unnecessary client JavaScript first, rather than adding unrelated configuration switches.</li>
+<li>Compare cold and warm responses. Check that cached public routes refresh after content changes and that personalised content never appears in another visitor's response or a public cache.</li>
+<li>Capture real-user Core Web Vitals when traffic permits, separating mobile and desktop. Record the 75th percentile alongside the lab results and compare it with the thresholds described above. A single Lighthouse run is not field evidence.</li>
+</ol>
+<p>This sequence is consistent with the <a href="https://nextjs.org/docs/app/guides/production-checklist">Next.js production checklist</a>. If the route is an independent storefront, the <a href="/blog/decoupled-commerce-architecture-native-middleware-headless">decoupled commerce architecture guide</a> covers the additional checks for catalogue freshness and checkout continuity.</p>
 <hr />
-<h2 id="h-14-common-performance-anti-patterns">14. Common Performance Anti-Patterns</h2>
+<h2 id="h-14-common-performance-anti-patterns">14. Common performance anti-patterns</h2>
 <p>Review your codebase against these five frequent architectural pitfalls:</p>
 <ol>
 <li><strong>Marking Route Layouts with <code>'use client'</code>:</strong> This forces your entire layout, navigation bar, and all nested children into the client bundle, bloating hydration overhead.</li>
@@ -862,9 +867,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 <h3 id="h-how-do-server-components-improve-core-web-vitals">How do Server Components improve Core Web Vitals?</h3>
 <p>Server Components can reduce the amount of JavaScript sent to and evaluated by the browser. By executing heavy dependencies (parsers, date utilities, database drivers) exclusively on the server, the browser has less JavaScript to download, parse, and hydrate. This frees up the main thread and directly improves <strong>Interaction to Next Paint (INP)</strong>.</p>
 <h3 id="h-what-is-the-most-common-reason-websites-fail-largest-contentful-paint-lcp">What is the most common reason websites fail Largest Contentful Paint (LCP)?</h3>
-<p>The most frequent cause is unoptimized above-the-fold media, such as high-resolution hero images lacking modern compression (AVIF/WebP), missing explicit <code>sizes</code> attributes, or failing to use the <code>priority</code> attribute on the <code>next/image</code> component. Another common contributor is slow server Time to First Byte (TTFB) on un-cached dynamic routes.</p>
+<p>Common causes include oversized or late-discovered above-the-fold media, incorrect responsive <code>sizes</code>, slow server responses, and rendering delayed by JavaScript or styles. Use the LCP breakdown to locate the delay first, and then choose an appropriate image-loading hint for your Next.js version.</p>
 <h3 id="h-how-does-next-font-prevent-cumulative-layout-shift-cls">How does <code>next/font</code> prevent Cumulative Layout Shift (CLS)?</h3>
-<p><code>next/font</code> downloads Google Fonts at build time and self-hosts them locally. It automatically calculates CSS font-override properties (<code>size-adjust</code>, <code>ascent-override</code>, <code>descent-override</code>) for the system fallback font. When the custom font file loads, it occupies the exact same dimensions as the fallback font, preventing text reflow and eliminating layout shifts (0.00 CLS).</p>
+<p><code>next/font</code> downloads Google Fonts at build time and self-hosts them locally. It automatically calculates CSS font-override properties (<code>size-adjust</code>, <code>ascent-override</code>, <code>descent-override</code>) for the system fallback font. Fallback adjustment can reduce typography-driven layout changes, but it does not guarantee identical line breaks or zero CLS across the page.</p>
 <h3 id="h-why-did-google-replace-first-input-delay-fid-with-interaction-to-next-paint-inp">Why did Google replace First Input Delay (FID) with Interaction to Next Paint (INP)?</h3>
 <p>FID only measured the initial delay of the very first click or tap on a page. INP evaluates all user interactions across the entire session, measuring the time from user input until the browser paints updated visual feedback. It provides a far more accurate assessment of real-world application responsiveness.</p>
 <h3 id="h-when-should-i-use-next-dynamic-instead-of-a-regular-import">When should I use <code>next/dynamic</code> instead of a regular import?</h3>
@@ -874,7 +879,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 <h3 id="h-what-is-the-difference-between-partial-prerendering-ppr-and-traditional-ssr">What is the difference between Partial Prerendering (PPR) and traditional SSR?</h3>
 <p>Traditional SSR requires the server to generate the entire page HTML dynamically before responding. Partial Prerendering (PPR) serves a prerendered static layout shell immediately from the edge cache, while streaming dynamic data holes concurrently over the same HTTP connection.</p>
 <h3 id="h-how-should-third-party-tracking-scripts-be-loaded-to-protect-performance">How should third-party tracking scripts be loaded to protect performance?</h3>
-<p>Load non-critical third-party scripts using <code>next/script</code> with <code>strategy="lazyOnload"</code> so they execute during browser idle time, or offload them to a web worker using <code>strategy="worker"</code>. This prevents third-party analytics and chat widgets from competing with critical resources or blocking the main thread.</p>
+<p>Consider <code>next/script</code> with <code>strategy="lazyOnload"</code> for non-critical third-party scripts, then measure their effect on interactions. The experimental <code>worker</code> strategy does not support the App Router; check the Script component docs for your installed version.</p>
 <hr />
 <h2 id="h-engineering-high-performance-web-platforms">Engineering High-Performance Web Platforms</h2>
 <p>High-performance web applications are the product of rigorous architectural decisions: establishing clean component boundaries, minimizing client bundle weights, and designing deterministic caching workflows.</p>
@@ -893,24 +898,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <ul class="bcards">
                 <li class="bcard">
-                    <a class="bcard__link" href="/blog/openai-api-for-business-automation">
-                        <span class="bimg"><img src="/assets/images/blog/openai-api-for-business-automation-cover.webp" srcset="/assets/images/blog/openai-api-for-business-automation-cover-720.webp 720w, /assets/images/blog/openai-api-for-business-automation-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
-                        <span class="bcard__meta"><span>Artificial Intelligence</span><span>11 min read</span><span>Published <time datetime="2026-12-28">28 Dec 2026</time></span></span>
-                        <h3 class="bcard__title">OpenAI API for Business Automation: Seven Steps</h3>
+                    <a class="bcard__link" href="/blog/nextjs-server-vs-client-components">
+                        <span class="bimg"><img src="/assets/images/blog/nextjs-server-vs-client-components-cover.webp" srcset="/assets/images/blog/nextjs-server-vs-client-components-cover-720.webp 720w, /assets/images/blog/nextjs-server-vs-client-components-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Next.js</span><span>16 min read</span><span>Published <time datetime="2026-09-18">18 Sep 2026</time></span><span>Edited <time datetime="2026-09-21">21 Sep 2026</time></span></span>
+                        <h3 class="bcard__title">Next.js Server vs Client Components: How to Design the Boundary</h3>
                     </a>
                 </li>
                 <li class="bcard">
-                    <a class="bcard__link" href="/blog/google-search-console-mcp-read-only-seo-reporting">
-                        <span class="bimg"><img src="/assets/images/blog/google-search-console-mcp-read-only-workflow.webp" srcset="/assets/images/blog/google-search-console-mcp-read-only-workflow-720.webp 720w, /assets/images/blog/google-search-console-mcp-read-only-workflow.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
-                        <span class="bcard__meta"><span>Technical SEO</span><span>10 min read</span><span>Published <time datetime="2026-12-28">28 Dec 2026</time></span></span>
-                        <h3 class="bcard__title">Google Search Console MCP: A Read-Only SEO Reporting Guide</h3>
+                    <a class="bcard__link" href="/blog/nextjs-state-management-api-boundaries">
+                        <span class="bimg"><img src="/assets/images/blog/nextjs-state-management-api-boundaries-cover.webp" srcset="/assets/images/blog/nextjs-state-management-api-boundaries-cover-720.webp 720w, /assets/images/blog/nextjs-state-management-api-boundaries-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Next.js</span><span>18 min read</span><span>Published <time datetime="2026-09-19">19 Sep 2026</time></span><span>Edited <time datetime="2026-09-22">22 Sep 2026</time></span></span>
+                        <h3 class="bcard__title">State Management & API Boundaries in Next.js: Designing Data Flow for Modern Web Applications</h3>
                     </a>
                 </li>
                 <li class="bcard">
-                    <a class="bcard__link" href="/blog/upi-payment-integration-ecommerce-website">
-                        <span class="bimg"><img src="/assets/images/blog/upi-payment-integration-ecommerce-verified-flow.webp" srcset="/assets/images/blog/upi-payment-integration-ecommerce-verified-flow-720.webp 720w, /assets/images/blog/upi-payment-integration-ecommerce-verified-flow.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
-                        <span class="bcard__meta"><span>Ecommerce</span><span>10 min read</span><span>Published <time datetime="2026-12-28">28 Dec 2026</time></span></span>
-                        <h3 class="bcard__title">UPI Payment Integration for Ecommerce Websites: Checklist</h3>
+                    <a class="bcard__link" href="/blog/technical-seo-checklist-for-a-business-website">
+                        <span class="bimg"><img src="/assets/images/blog/technical-seo-checklist-for-a-business-website-cover.webp" srcset="/assets/images/blog/technical-seo-checklist-for-a-business-website-cover-720.webp 720w, /assets/images/blog/technical-seo-checklist-for-a-business-website-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>SEO</span><span>12 min read</span><span>Published <time datetime="2026-11-29">29 Nov 2026</time></span><span>Edited <time datetime="2026-12-27">27 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">Technical SEO Services: Checklist for a Business Website</h3>
                     </a>
                 </li>
             </ul>
