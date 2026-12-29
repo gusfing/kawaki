@@ -1,4 +1,24 @@
-# The Japanese Keyword Hack: Forensic Root-Cause Analysis, Cloaking Detection, and HTTP 410 Remediation on WordPress
+---
+title: "How to recover from the Japanese keyword hack in WordPress"
+seoTitle: "Japanese Keyword Hack in WordPress: Cleanup & Recovery"
+slug: "japanese-keyword-hack-wordpress"
+primaryKeyword: "japanese keyword hack wordpress, japanese keyword hack removal, wordpress japanese spam pages, wordpress seo spam cleanup, wordpress cloaking detection, http 410 hacked spam pages, wordpress malware remediation"
+excerpt: "Recognize Japanese SEO spam, preserve evidence, clean your WordPress site and verify recovery before requesting Google review or removal."
+seoDescription: "Recognize Japanese SEO spam, preserve evidence, clean your WordPress site and verify recovery before requesting Google review or removal."
+featuredImage: "/assets/images/blog/japanese-keyword-hack-wordpress-cover.jpg"
+tags: ["WordPress Security", "Malware Removal", "SEO Spam", "Forensics"]
+status: "published"
+author: "Kunal Sharma"
+date: "2026-09-24T10:00:00Z"
+updated: "2026-12-29T00:40:00Z"
+id: "art_japanese_keyword_hack_09"
+---
+
+# How to recover from the Japanese keyword hack in WordPress
+
+If unexpected Japanese-language commercial pages appear under your domain in Google, treat them as a potential site compromise rather than an ordinary ranking issue. On a site you administer, note sample affected URLs and dates, preserve a backup and logs securely, then have the hosting or security administrator investigate the underlying issue before returning the site to normal use.
+
+Once recovery is complete, check that legitimate pages still return the expected content and canonicals, that removed spam URLs return an appropriate not-found response, and that the sitemap contains only intended pages. Use Search Console's Security Issues report and the appropriate review process if a warning is present. Removing URLs from search does not remove the cause of the compromise, and recrawling takes an uncertain amount of time. See [Google's recovery guidance](https://web.dev/articles/fix-the-japanese-keyword-hack) and [website maintenance and support](/blog/website-maintenance-services-what-they-include-and-cost).
 
 A business owner opens Google, searches for their company name, and discovers that their search results are filled with thousands of unfamiliar pages written in Japanese. The page titles promote counterfeit luxury watches, discount footwear, or unlicensed pharmaceuticals. Yet, when clicking the links directly or navigating to the homepage, the website appears completely normal.
 
@@ -16,6 +36,11 @@ This technical guide provides a forensic root-cause analysis of how the Japanese
 ## 1. What the Japanese Keyword Hack Is
 
 The Japanese Keyword Hack represents an automated, financially motivated cyber compromise aimed at search engine poisoning. Attackers do not compromise your WordPress installation to deface your brand or disrupt your operations; their primary objective is to quietly exploit your established domain authority, crawl budget, and organic trust to rank illicit e-commerce networks on search engines like Google and Bing.
+
+<figure class="article-diagram-wrapper" style="margin: 2.5rem 0;">
+  <img src="/assets/images/blog/japanese-keyword-hack-infection-kill-chain.webp" alt="Attack progression flowchart showing vulnerability exploit, backdoor drop, sitemap injection, and indexing" width="1200" height="675" loading="lazy" decoding="async" />
+  <figcaption style="margin-top: 0.75rem; text-align: center; font-size: 0.85rem; color: #a1a1aa; font-family: monospace;">Figure 1: Japanese Keyword Hack infection kill chain and search engine poisoning lifecycle.</figcaption>
+</figure>
 
 ### Core Operational Mechanisms
 
@@ -62,6 +87,11 @@ Understanding which of these patterns is active on your server dictates the fore
 
 Because attackers deliberately conceal their presence from everyday administrators, the symptoms of a Japanese Keyword Hack are often first noticed externally rather than on the website itself.
 
+<figure class="article-diagram-wrapper" style="margin: 2.5rem 0;">
+  <img src="/assets/images/blog/wordpress-japanese-hack-remediation-checklist.webp" alt="Four-step remediation flowchart showing core checksum diff, database sweep, server lock, and index flush" width="1200" height="675" loading="lazy" decoding="async" />
+  <figcaption style="margin-top: 0.75rem; text-align: center; font-size: 0.85rem; color: #a1a1aa; font-family: monospace;">Figure 2: Four-phase forensic remediation protocol for eradicating SEO spam infections.</figcaption>
+</figure>
+
 ### Observable Indicators
 
 The following indicators are commonly observed in compromised environments:
@@ -86,11 +116,21 @@ The following indicators are commonly observed in compromised environments:
 
 The most disorienting aspect of the Japanese Keyword Hack for site owners is that their live website appears pristine. When navigating through the homepage, reading blog posts, or testing navigation menus on desktop and mobile browsers, there is no visible sign of malware.
 
+<figure class="article-diagram-wrapper" style="margin: 2.5rem 0;">
+  <img src="/assets/images/blog/cloaking-user-agent-ip-gating-diagram.webp" alt="Comparison diagram showing conditional cloaking behavior between normal visitors and search engine crawlers" width="1200" height="675" loading="lazy" decoding="async" />
+  <figcaption style="margin-top: 0.75rem; text-align: center; font-size: 0.85rem; color: #a1a1aa; font-family: monospace;">Figure 3: Conditional cloaking mechanics: hiding malicious doorway pages from website owners.</figcaption>
+</figure>
+
 This occurs because attackers engineer **conditional delivery mechanisms**, commonly known in security and search engineering as **cloaking**.
 
 ### How Server-Side Cloaking Works
 
 Cloaking is the practice of delivering distinctly different content or status codes to search engine crawlers compared to standard human visitors. In a compromised WordPress environment, attackers accomplish this via PHP scripts or web server configuration rules that evaluate incoming request headers before rendering the page.
+
+<figure class="article-diagram-wrapper" style="margin: 2.5rem 0;">
+  <img src="/assets/images/blog/http-410-vs-404-deindexing-timeline.webp" alt="Timeline comparison diagram between slow HTTP 404 re-crawl cycles and accelerated HTTP 410 index purging" width="1200" height="675" loading="lazy" decoding="async" />
+  <figcaption style="margin-top: 0.75rem; text-align: center; font-size: 0.85rem; color: #a1a1aa; font-family: monospace;">Figure 4: Search engine deindexing timeline: accelerating spam removal with HTTP 410 Gone.</figcaption>
+</figure>
 
 ```
 Incoming HTTP Request

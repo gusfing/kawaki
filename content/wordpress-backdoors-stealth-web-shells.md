@@ -1,4 +1,24 @@
-# WordPress Backdoors & Stealth Web Shells: Forensic Detection, Obfuscation Decoding, and Persistent Cron Eradication
+---
+title: "WordPress backdoor removal and recovery checklist"
+seoTitle: "WordPress Backdoor Removal: Safe Recovery Checklist"
+slug: "wordpress-backdoors-stealth-web-shells"
+primaryKeyword: "WordPress backdoors, stealth web shells WordPress, detect PHP backdoors WordPress, WordPress backdoor removal, WordPress malware reinfection, decode obfuscated PHP malware, WordPress cron backdoor persistence, WordPress forensic cleanup"
+excerpt: "What to do when WordPress malware returns after cleanup: preserve backups, involve your host, review accounts and verify recovery."
+seoDescription: "What to do when WordPress malware returns after cleanup: preserve backups, involve your host, review accounts and verify recovery."
+featuredImage: "/assets/images/blog/wordpress-backdoors-stealth-web-shells-cover.jpg"
+tags: ["WordPress Security", "Malware Removal", "Forensics", "Web Shells", "System Hardening"]
+status: "published"
+author: "Kunal Sharma"
+date: "2026-09-25T10:00:00Z"
+updated: "2026-12-29T00:40:00Z"
+id: "art_wordpress_backdoors_stealth_shells_10"
+---
+
+# WordPress backdoor removal and recovery checklist
+
+If malware returns after a WordPress cleanup, stop repeating the same scan and restore cycle. Preserve a pre-cleanup copy and incident timeline, ask the host or incident responder to investigate the origin of the compromise, and identify which site accounts and integrations are affected. Only change or delete system files under an authorized, backed-up recovery plan.
+
+Before reopening the site, confirm that legitimate pages, forms and account access work; that unused or unauthorized accounts have been addressed; and that updates and backups are restored to a maintainable state. Keep a record of the clean baseline and monitor for recurrence. A completed scan or one clean-looking page is not, on its own, proof that recovery is complete. See [WordPress hardening guidance](https://developer.wordpress.org/advanced-administration/security/hardening/) and WordPress malware recovery.
 
 You discover that your WordPress website has been compromised. Spam pages are appearing in search results, visitors are intermittently redirected to deceptive destinations, or your hosting provider flags malicious outbound network traffic. You immediately install a reputable security plugin, trigger a full filesystem scan, delete the flagged files, and restore clean plugin archives. The dashboard reports clean health. Forty-eight hours later, the malicious scripts reappear, the redirects resume, and the infection cycle begins anew.
 
@@ -16,6 +36,11 @@ This forensic guide provides an engineering-level breakdown of how WordPress bac
 ## 1. The Persistence Lifecycle: Why WordPress Malware Recurs
 
 To defend against persistent server compromises, security engineers must understand the multi-stage lifecycle of modern web intrusions. Attackers treat compromised WordPress installations not as temporary targets to deface, but as persistent compute and reputation nodes within automated cybercrime networks.
+
+<figure class="article-diagram-wrapper" style="margin: 2.5rem 0;">
+  <img src="/assets/images/blog/wordpress-backdoor-persistence-lifecycle.webp" alt="Flowchart showing backdoor infiltration, multi-point filesystem anchoring, cron hooks, and execution" width="1200" height="675" loading="lazy" decoding="async" />
+  <figcaption style="margin-top: 0.75rem; text-align: center; font-size: 0.85rem; color: #a1a1aa; font-family: monospace;">Figure 1: WordPress backdoor persistence lifecycle and reinfection loop.</figcaption>
+</figure>
 
 ### The Attack Progression Lifecycle
 
@@ -53,6 +78,11 @@ Comprehensive remediation requires working backwards from Phase 5 through Phase 
 ## 2. Taxonomy of WordPress Backdoors & Web Shells
 
 Attackers employ varied backdoor architectures depending on the target server environment, security tooling, and operational objectives. Categorizing the compromise is the first step in formulating a targeted forensic strategy.
+
+<figure class="article-diagram-wrapper" style="margin: 2.5rem 0;">
+  <img src="/assets/images/blog/wordpress-forensic-eradication-pipeline.webp" alt="Layered pipeline diagram showing environment isolation, filesystem replacement, DB sweep, and file locks" width="1200" height="675" loading="lazy" decoding="async" />
+  <figcaption style="margin-top: 0.75rem; text-align: center; font-size: 0.85rem; color: #a1a1aa; font-family: monospace;">Figure 2: Comprehensive forensic eradication pipeline for permanent backdoor removal.</figcaption>
+</figure>
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -112,10 +142,20 @@ Because the disk remains clean between requests, traditional filesystem scanners
 
 Threat actors know that hosting environments and security plugins run signature-matching engines (such as ClamAV or commercial WordPress scanner plugins) looking for known strings like `eval`, `passthru`, or `base64_decode`. To circumvent these static filters, attackers employ sophisticated obfuscation pipelines.
 
+<figure class="article-diagram-wrapper" style="margin: 2.5rem 0;">
+  <img src="/assets/images/blog/wordpress-webshell-obfuscation-decoder.webp" alt="Comparison table diagram contrasting PHP webshell obfuscation techniques with AST and entropy analysis" width="1200" height="675" loading="lazy" decoding="async" />
+  <figcaption style="margin-top: 0.75rem; text-align: center; font-size: 0.85rem; color: #a1a1aa; font-family: monospace;">Figure 3: Common webshell obfuscation signatures and forensic de-obfuscation methodologies.</figcaption>
+</figure>
+
 ### Common Obfuscation Strategies
 
 #### 1. Multi-Layered Compression and Encoding
 A standard technique involves nesting encoded payloads across multiple encoding layers. The unpacker script dynamically reconstructs the original string at runtime before passing it to an execution sink:
+
+<figure class="article-diagram-wrapper" style="margin: 2.5rem 0;">
+  <img src="/assets/images/blog/wordpress-cron-database-persistence-flow.webp" alt="Flowchart diagram illustrating database option payload injection, cron scheduling, and file regeneration" width="1200" height="675" loading="lazy" decoding="async" />
+  <figcaption style="margin-top: 0.75rem; text-align: center; font-size: 0.85rem; color: #a1a1aa; font-family: monospace;">Figure 4: Covert database and WP-Cron persistence mechanism resurrecting deleted files.</figcaption>
+</figure>
 
 ```
 [Raw Malicious Payload]
