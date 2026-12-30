@@ -12,8 +12,8 @@ author: "Kunal Sharma"
 status: "published"
 scheduledFor: "2026-12-24"
 scheduledBy: "antigravity"
-date: "2026-12-23T20:41:15.247Z"
-updated: "2026-12-27T12:30:17.272Z"
+date: "2026-12-13T22:04:45.429Z"
+updated: "2026-12-30T20:08:48.889Z"
 ---
 
 Hiring a **custom software development company** commits both budget and operational momentum for months at a time. Founders and product leaders often compare agencies by looking at slide decks, polished mockups, and top-line estimates, yet most software delivery failures start in clauses nobody audited before kickoff: unclear repository custody, fragile third-party plugin stacks, vague API boundaries, and milestone definitions tied to visual screens rather than working business workflows.
@@ -38,6 +38,17 @@ Because custom builds encode core operational logic, switching vendors mid-proje
 </figure>
 
 ---
+
+## Define the first decision before comparing vendors
+
+Write a one-page brief that names the user, the work they need to complete, the current workaround, the boundary of the first release, the measure of success and the deadline. For example, replace a goal such as "build an app" with an observable result such as reducing onboarding time for a specific user group. Ask every candidate to restate the brief and identify what they would leave out. Validate the riskiest assumption with a small first milestone before expanding the scope.
+
+Choose an engagement model appropriate to the uncertainty. Fixed scope works when requirements are stable and changes have a clear approval process; milestone sprints suit evolving decisions when the buyer can inspect the result and review the next estimate; a small paid discovery can make sense when the architecture, data or integrations are not yet understood. Agree on who approves user stories, the review turnaround and the named product owner. A credible first milestone includes a working slice of the riskiest workflow, a test result, deployment to staging and a written decision log.
+
+<figure>
+  <img src="/assets/images/blog/custom-software-development-company-what-to-ask-requirements-workshop.webp" srcset="/assets/images/blog/custom-software-development-company-what-to-ask-requirements-workshop-720.webp 720w, /assets/images/blog/custom-software-development-company-what-to-ask-requirements-workshop.webp 1280w" sizes="(max-width: 760px) 100vw, 760px" alt="Two software engineers discussing a developer journey diagram on a whiteboard" width="1280" height="854" loading="lazy" decoding="async">
+  <figcaption>Give each vendor the same written product decision to evaluate. Photo by <a href="https://unsplash.com/photos/man-in-blue-dress-shirt-standing-beside-woman-in-pink-and-white-stripe-dress-shirt-xZTScJvolYk" target="_blank" rel="noopener noreferrer">ThisisEngineering on Unsplash</a> (<a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>).</figcaption>
+</figure>
 
 ## Questions about code ownership, repositories, and IP
 
@@ -109,6 +120,21 @@ Before signing with any vendor, verify these commercial points in writing:
 - **Warranty and support:** How launch defects are separated from post-launch enhancements, and what ongoing retainer or Git-milestone support looks like once real users onboard.
 
 ---
+
+## Test the security, restore and exit plan
+
+Map the data the system will handle before choosing security controls. Separate public information from personal records, payment data, sensitive business records and credentials. Agree on who can invite users, how roles are separated, where secrets live and whether staff accounts support multi-factor authentication. The vendor should explain which third-party libraries, fonts, images and other components require continuing licences and which deliverables transfer to the client.
+
+A backup is not a reliable recovery plan until a restore is tested. Ask for frequency, retention, storage location, encryption, access controls and evidence of the last successful restore. Define a recovery point objective (how much recent data you can afford to lose) and recovery time objective (how long operations can be interrupted). Include a documented incident escalation path, log retention and the engineer responsible for restoration.
+
+At handover, ask for a runbook, environment variable inventory without secret values, database schema, deployment steps, backup and restore instructions and recorded architecture decisions. Agree on transition hours, notice, repository access after termination and the return or permitted deletion of project data. Verify similar references and ask for evidence of how the supplier handled scope changes and incidents.
+
+<figure>
+  <img src="/assets/images/blog/custom-software-development-company-what-to-ask-backup-restore.webp" srcset="/assets/images/blog/custom-software-development-company-what-to-ask-backup-restore-720.webp 720w, /assets/images/blog/custom-software-development-company-what-to-ask-backup-restore.webp 1280w" sizes="(max-width: 760px) 100vw, 760px" alt="Laptop and external storage drives on an office desk" width="1280" height="854" loading="lazy" decoding="async">
+  <figcaption>Stored backup copies matter only when restoration is tested. Photo by <a href="https://www.pexels.com/photo/home-studio-equipment-data-storage-backup-27691024/" target="_blank" rel="noopener noreferrer">Jakub Zerdzicki on Pexels</a> (<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>).</figcaption>
+</figure>
+
+Compare quotes from Indian and international vendors using the same written scope and stages. Separate discovery, design, engineering, quality review, launch and continuing operations. Consider time-zone overlap, feedback cadence, contractual obligations and post-launch maintenance alongside the headline rate. Ask for the defect-warranty terms and a separate written maintenance estimate rather than relying on generalized regional price claims.
 
 ## Frequently Asked Questions
 
