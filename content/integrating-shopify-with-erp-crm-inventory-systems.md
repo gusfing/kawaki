@@ -10,7 +10,7 @@ tags: ["Shopify", "ERP Integration", "Web Applications"]
 featuredImage: "/assets/images/blog/integrating-shopify-with-erp-crm-inventory-systems-cover.jpg"
 author: "Kunal Sharma"
 date: "2026-12-30T04:32:15.040Z"
-updated: "2026-12-30T04:32:15.040Z"
+updated: "2026-12-30T20:44:46.187Z"
 status: "published"
 ---
 
@@ -114,7 +114,7 @@ Usually the ERP owns the stock ledger, and Shopify owns the storefront view. Tha
 
 ### How do we stop duplicate orders when webhooks retry?
 
-Persist each event with a unique constraint on the source system and event ID. Do the ERP write inside a transaction with the mapping record, or use an outbox row with a status. If the same event arrives again, return success without creating another order. Test this by replaying a week of events into a copy of the systems.
+Persist each event with a unique constraint on the source system and event ID. Use an outbox row with a stable status for writes across separate systems. Send the same ERP-supported idempotency key on every retry; if the ERP does not support such a key, require a unique Shopify order reference and reconcile an uncertain response against that reference before creating another order. Webhook deduplication alone cannot prevent a duplicate ERP order when the first write succeeded but its response was lost. See <a href="https://shopify.dev/docs/apps/build/webhooks/verify-deliveries">Shopify delivery verification</a> and <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS guidance on idempotent outbox consumers</a>. Test this by replaying a week of events into a copy of the systems.
 
 ### What should the budget include beyond coding?
 

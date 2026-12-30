@@ -10,7 +10,7 @@ tags: ["SEO", "Website Migration", "Technical SEO", "Next.js"]
 featuredImage: "/assets/images/blog/website-migration-seo-checklist-canonicals-redirects-cover.jpg"
 author: "Kunal Sharma"
 date: "2026-12-15T04:33:04.555Z"
-updated: "2026-12-15T04:33:04.555Z"
+updated: "2026-12-30T20:44:46.187Z"
 status: "published"
 ---
 
@@ -88,9 +88,9 @@ status: "published"
 </tr>
 </tbody></table>
 
-<p>Preserve query strings only when they change the page. Tracking parameters should not be copied into the final URL. If an old campaign URL must keep working, redirect it to the clean page and let analytics handle the campaign tag. Strip fragments; they never reach the server.</p>
+<p>Preserve query parameters that change the page or are required for attribution. For an old campaign URL, carry UTM and other required campaign parameters through the redirect, or capture the attribution before stripping them. Keep the canonical URL clean. Fragments are not sent to the server, so check relevant client-side anchor behaviour separately. See <a href="https://support.google.com/analytics/answer/14452452">Google Analytics guidance on redirect attribution</a>.</p>
 
-<p>Build a test crawl that requests every old URL and asserts four things: one hop, a 301 status, a 200 final response, and a canonical that matches the final URL. Add checks for redirect loops, mixed case duplicates, and links that point to a redirect instead of the final page. Run the same crawl after launch. A spreadsheet review is useful, but a crawl is the proof.</p>
+<p>Build a test crawl that requests every old URL and checks its assigned outcome: moved pages should reach the correct live destination through one permanent redirect (301 or 308); retained pages should return their expected final response; retired pages should return the selected 404 or 410 status. Check the self-referencing canonical on indexable destinations. Follow <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">Google's site move guidance</a>. Add checks for redirect loops, mixed case duplicates, and links that point to a redirect instead of the final page. Run the same crawl after launch. A spreadsheet review is useful, but a crawl is the proof.</p>
 
 <p>For application routes, <a href="/services/web-application-development">web application development</a> work should include the redirect map in the same repository as the router. That keeps the rules visible when someone changes a route six months later.</p>
 

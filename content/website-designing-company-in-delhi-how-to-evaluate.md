@@ -10,11 +10,11 @@ tags: ["Web Design", "Delhi", "Website Audit", "Procurement"]
 featuredImage: "/assets/images/blog/website-designing-company-in-delhi-how-to-evaluate-cover.jpg"
 author: "Kunal Sharma"
 date: "2026-12-15T10:04:31.203Z"
-updated: "2026-12-15T10:04:31.203Z"
+updated: "2026-12-30T20:44:46.187Z"
 status: "published"
 ---
 
-<p>If you are comparing a website designing company in Delhi, the first meeting can feel like a design review. It should be an evidence review. A good studio can explain how it will build, test, launch, and hand over the site, not only how it will look. The difference matters when content editors change a page, a form breaks, or you need to move hosting. Kawaki Studios is based in New Delhi and collaborates in person across Delhi NCR, with remote work for clients elsewhere. This checklist is the audit we would apply before signing. It covers the five areas where proposals usually hide risk: ownership, code, editing, security, and money.</p>
+<p>If you are comparing a website designing company in Delhi, the first meeting can feel like a design review. It should be an evidence review. A good studio can explain how it will build, test, launch, and hand over the site, not only how it will look. The difference matters when content editors change a page, a form breaks, or you need to move hosting. Kawaki Studios is based in New Delhi and collaborates directly with clients remotely across India and internationally. This checklist is the audit we would apply before signing. It covers the five areas where proposals usually hide risk: ownership, code, editing, security, and money.</p>
 
 ## Start With Ownership and Access
 
@@ -24,7 +24,7 @@ status: "published"
 
 <p>Ownership is more than source code. A contract should name what you own, what is licensed, and what leaves with the agency. Custom code, stock images, fonts, plugins, and page builder templates can have different terms. Do not accept a single sentence that says you own the website. Ask for an inventory with license type, renewal date, and who pays.</p>
 
-<p>Run a handover test before the final invoice. A new developer should be able to clone the repository, read the setup notes, and deploy to staging using documented steps. If the site uses a page builder, ask for an export and a list of what cannot be exported. In Delhi NCR, do this on a screen share or in person with the studio. The goal is not distrust. It is a clear exit path for both sides.</p>
+<p>Run a handover test before the final invoice. A new developer should be able to clone the repository, read the setup notes, and deploy to staging using documented steps. If the site uses a page builder, ask for an export and a list of what cannot be exported. Do this on a live screen share with the studio. The goal is not distrust. It is a clear exit path for both sides.</p>
 
 ## What a Website Designing Company in Delhi Should Show You
 
@@ -32,7 +32,7 @@ status: "published"
 
 <p>The review should cover artifacts, not adjectives. Request the sitemap, page templates, content model, URL map, redirect plan, QA log, and the list of third party scripts. For an ecommerce or lead generation site, test a form, a confirmation email, and a failed submission. Check the site on a mid-range Android phone over mobile data, not only on office fiber. Lab scores are a starting point; treat them as partial evidence unless the studio can show field data from real visitors.</p>
 
-<p>For website design in Delhi, the in-person advantage is a working session. Kawaki Studios is based in New Delhi and collaborates in person across Delhi NCR, so content editors, developers, and founders can review the same staging site in one room. That format exposes unclear approval paths early. It also makes training easier than a recorded walkthrough.</p>
+<p>For website design in Delhi, a live working session is useful. Kawaki Studios is based in New Delhi and works directly with clients, so content editors, developers, and founders can review the same staging site on a live call. That format exposes unclear approval paths early. It also makes training easier than a recorded walkthrough.</p>
 
 <p>Ask how the team handles SEO basics: crawlable links, unique titles, heading order, image alt text, canonical tags, and a redirect map for old URLs. None of this proves search performance. It does show whether the studio understands that design and search share the same page structure. Ask for the <a href="/delhi/web-design-company">Delhi web design service</a> scope in writing, then compare it with the <a href="/services/custom-web-development">custom web development</a> option if your workflows are unusual.</p>
 
@@ -135,7 +135,7 @@ status: "published"
 <li>Agree on the change order rate and support response expectations.</li>
 </ul>
 
-<p>When the shortlist is ready, run the same questions past every vendor. If you want a working session in Delhi NCR, review the <a href="/delhi/web-design-company">Delhi web design service</a>, check <a href="/pricing">pricing</a>, or <a href="/contact">contact</a> Kawaki Studios. The studio is based in New Delhi and collaborates in person across Delhi NCR, with remote delivery for other regions.</p>
+<p>When the shortlist is ready, run the same questions past every vendor. If you want a working session in Delhi NCR, review the <a href="/delhi/web-design-company">Delhi web design service</a>, check <a href="/pricing">pricing</a>, or <a href="/contact">contact</a> Kawaki Studios. The studio is based in New Delhi and collaborates remotely across India and internationally.</p>
 
 ## Frequently Asked Questions
 

@@ -10,7 +10,7 @@ tags: ["AI Automation", "Business Process", "Operations", "Automation Pilot"]
 featuredImage: "/assets/images/blog/which-business-processes-should-you-automate-first-cover.jpg"
 author: "Kunal Sharma"
 date: "2026-12-21T04:32:43.455Z"
-updated: "2026-12-21T04:32:43.455Z"
+updated: "2026-12-30T20:44:46.187Z"
 status: "published"
 ---
 
@@ -29,7 +29,7 @@ status: "published"
 <li>Owner capacity: whether one person can own the pilot, answer questions, and approve exceptions.</li>
 </ul>
 
-<p>Add the scores, then apply two vetoes. Do not start if failure cost is 5 and there is no review path. Do not start if the data owner cannot grant access within the pilot window.</p>
+<p>Use 5 as favorable for frequency, stability, data readiness and owner capacity; use 5 as unfavorable for failure cost and review effort. Reverse the latter two scores with 6 minus the original score, then add all six normalized scores. Apply two vetoes. Do not start if failure cost is 5 and there is no review path. Do not start if the data owner cannot grant access within the pilot window.</p>
 
 <p>High volume alone is not enough. A daily task with messy inputs can cost more to automate than a weekly task with clean structured data. The table below shows how to frame four common candidates.</p>
 
@@ -118,7 +118,7 @@ status: "published"
 
 ## Run a Four Week Pilot and Decide With Evidence
 
-<p>Scope one process, one owner, one success metric, and one stop condition. Four weeks is a planning window, not a promise. Week one maps the process and cleans the data. Week two builds the integration and approval step. Week three runs in shadow mode. Week four compares results and decides whether to expand, revise, or stop.</p>
+<p>Scope one process, one owner, one success metric, and one stop condition. Four weeks is a planning window, not a promise. Week one maps the process and cleans the data. Week two builds the integration and approval step. Weeks three and four run in shadow mode without production writes. Compare the results at the end of week four and decide whether to expand, revise, or stop.</p>
 
 <p>Baseline before build. Record cases per week, median handling time, error rate, cost per case, and number of handoffs. After the pilot, compare the same measures. Include maintenance in the decision. Who fixes a broken API? Who reviews exceptions? What happens when a model or vendor changes? Treat vendor time-savings claims as unverified until you measure your own baseline.</p>
 

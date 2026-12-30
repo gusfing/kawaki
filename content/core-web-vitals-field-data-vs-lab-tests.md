@@ -10,7 +10,7 @@ tags: ["Core Web Vitals", "Web Performance", "Technical SEO"]
 featuredImage: "/assets/images/blog/core-web-vitals-field-data-vs-lab-tests-cover.jpg"
 author: "Kunal Sharma"
 date: "2026-12-20T04:34:54.515Z"
-updated: "2026-12-20T04:34:54.515Z"
+updated: "2026-12-30T20:44:46.187Z"
 status: "published"
 ---
 
@@ -18,7 +18,7 @@ status: "published"
 
 ## Field Data and Lab Tests Answer Different Questions
 
-<p>Field data comes from real page loads. It includes the device, network, browser, cache state, geography, and third-party scripts present when a visitor arrived. The Chrome UX Report, Search Console's Core Web Vitals report, and your own real-user monitoring all use field data. The main summary is usually the 75th percentile, or p75. That number answers a simple question: what did the slower three-quarters of visits experience?</p>
+<p>Field data comes from real page loads. It includes the device, network, browser, cache state, geography, and third-party scripts present when a visitor arrived. The Chrome UX Report, Search Console's Core Web Vitals report, and your own real-user monitoring all use field data. The main summary is usually the 75th percentile, or p75. That is the value at or below which 75 percent of measured page views fall. See Google's <a href="https://web.dev/articles/crux-and-rum-differences">explanation of the CrUX field-data percentile</a>.</p>
 
 <p>Lab tests come from a controlled environment. Lighthouse, the lab section of PageSpeed Insights, and WebPageTest load a page with a fixed device profile, network throttle, and cache state. The result is repeatable enough to compare two branches or confirm that a fix changed the LCP element. It is also narrow. One lab run cannot represent every phone, network, or interaction on a checkout.</p>
 
@@ -67,7 +67,7 @@ status: "published"
 
 <p>Field data captures conditions a lab cannot fully recreate. A visitor may be on a mid-range Android phone, a congested 4G cell, a shared office Wi-Fi network, or a browser with several extensions. The page may be served from a cache, a service worker, or a cold origin. A consent banner or A/B test may add weight before the main content appears. None of that appears in a single Lighthouse run unless you build it into the test.</p>
 
-<p>INP is the clearest example. Interaction to Next Paint, which replaced First Input Delay as the responsiveness metric, measures the delay between a user input and the next visual update. A lab run can simulate a click, but it cannot reproduce the range of real taps, scrolls, form entries, and menu opens that users perform. If field INP is poor, the cause is often a long task triggered by a specific interaction, not by the initial page load.</p>
+<p>INP is the clearest example. Interaction to Next Paint, which replaced First Input Delay as the responsiveness metric, measures the delay between a user input and the next visual update. A lab run can simulate a click, but it cannot reproduce the range of real qualifying clicks, taps, keyboard input, and menu opens that users perform. Scrolling itself is not an INP interaction; see the <a href="https://web.dev/articles/inp">official INP definition</a>. If field INP is poor, the cause is often a long task triggered by a specific interaction, not by the initial page load.</p>
 
 <p>Field data also has limits. It is aggregated, so it can tell you that LCP is poor without naming the element. It may exclude low-traffic URLs. Bot filtering, consent choices, and ad blockers can bias the sample. The reporting window is usually around 28 days, so a fix does not show up immediately. Treat field data as evidence, not as a live debugging console.</p>
 
