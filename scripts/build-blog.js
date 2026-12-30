@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { execFileSync } = require('child_process');
+const crypto = require('crypto');
 const { marked } = require('marked');
 const sanitizeHtmlLib = require('sanitize-html');
 const { getDb, formatBlogRow, FALLBACK_BLOGS } = require('../lib/db-api-handler.js');
@@ -80,36 +80,6 @@ if (!fs.existsSync(blogDir)) {
   fs.mkdirSync(blogDir, { recursive: true });
 }
 
-let _gitContentDates = null;
-function getGitContentDates() {
-  if (_gitContentDates !== null) return _gitContentDates;
-  _gitContentDates = {};
-  try {
-    const out = execFileSync('git', ['log', '--format=@%aI', '--name-only', '--', 'content/'], {
-      cwd: rootDir,
-      encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024
-    });
-    let currentDate = null;
-    for (const rawLine of out.split(/\r?\n/)) {
-      const line = rawLine.trim();
-      if (!line) continue;
-      if (line.startsWith('@')) {
-        currentDate = line.slice(1).trim();
-      } else if (line.endsWith('.md') && currentDate) {
-        if (!_gitContentDates[line]) {
-          _gitContentDates[line] = { first: currentDate, last: currentDate };
-        } else {
-          _gitContentDates[line].first = currentDate;
-        }
-      }
-    }
-  } catch (e) {
-    /* Git history unavailable (e.g. shallow/non-git build); frontmatter and DB provide dates. */
-  }
-  return _gitContentDates;
-}
-
 function toIsoDate(val, fallback) {
   if (val === undefined || val === null || val === '') return fallback;
   let d;
@@ -128,6 +98,10 @@ function getPublishedArticles(options = {}) {
   const contentDirectory = options.contentDir || path.resolve(rootDir, 'content');
   const vercelPath = options.vercelFile || path.join(rootDir, 'vercel.json');
   const fallbackList = options.fallbackBlogs !== undefined ? options.fallbackBlogs : FALLBACK_BLOGS;
+  // The date ledger is based on verified prior releases, not filesystem mtime.
+  const ledgerPath = path.join(rootDir, 'data', 'blog-date-ledger.json');
+  const dateLedger = options.dateLedger !== undefined ? options.dateLedger :
+    (options.contentDir ? {} : fs.existsSync(ledgerPath) ? JSON.parse(fs.readFileSync(ledgerPath, 'utf8')) : {});
 
   // Load fallback inventory first as base
   if (Array.isArray(fallbackList)) {
@@ -183,7 +157,7 @@ function getPublishedArticles(options = {}) {
         }
         if (slug && !blockedSlugs.has(slug)) {
           const existing = articlesMap.get(slug);
-          const gitDates = getGitContentDates()[`content/${f}`] || {};
+          const knownDate = dateLedger[slug];
           let tags = ['Web Development'];
           if (meta.tags) {
             if (Array.isArray(meta.tags)) tags = meta.tags;
@@ -193,18 +167,23 @@ function getPublishedArticles(options = {}) {
             ? meta.takeaways
             : (existing ? existing.takeaways : undefined);
           const createdAt = toIsoDate(
-            meta.date || meta.publishedAt || meta.createdAt || (existing && existing.createdAt) || meta.scheduledDate || gitDates.first,
-            '2026-09-01T09:00:00.000Z'
+            (knownDate && knownDate.published) || meta.date || meta.publishedAt || meta.createdAt || (existing && existing.createdAt) || meta.scheduledDate,
+            null
           );
-          const existingUpdated = existing && existing.updatedAt ? toIsoDate(existing.updatedAt, null) : null;
-          const gitLast = gitDates.last ? toIsoDate(gitDates.last, null) : null;
-          const rawModified = meta.updated || meta.updatedAt || meta.modified || meta.lastModified ||
-            [existingUpdated, gitLast].filter(Boolean).sort().pop() ||
-            createdAt;
-          let updatedAt = toIsoDate(rawModified, createdAt);
-          if (new Date(updatedAt).getTime() < new Date(createdAt).getTime()) {
-            updatedAt = createdAt;
+          const rawModified = meta.updated || meta.updatedAt || meta.modified || meta.lastModified;
+          const explicitModified = toIsoDate(rawModified, null);
+          let updatedAt = explicitModified || createdAt;
+          if (knownDate) {
+            const bodyDigest = crypto.createHash('sha256').update(body.trim()).digest('hex');
+            const priorModified = toIsoDate(knownDate.modified, createdAt);
+            // A metadata-only timestamp bump or a repeated build must not fake new editing.
+            if (!knownDate.bodySha256 || bodyDigest === knownDate.bodySha256) updatedAt = priorModified;
+            else if (explicitModified && explicitModified > priorModified) updatedAt = explicitModified;
+            else {
+              throw new Error(`Changed article ${slug} needs a verified explicit updated date before publication`);
+            }
           }
+          if (createdAt && (!updatedAt || updatedAt < createdAt)) updatedAt = createdAt;
           publishedMdArticles.push({
             id: meta.id || (existing ? existing.id : `art_${slug.replace(/[^a-z0-9]/gi, '_')}`),
             title: meta.title || (existing ? existing.title : slug),
@@ -232,6 +211,7 @@ function getPublishedArticles(options = {}) {
           });
         }
       } catch (err) {
+        if (err.message.includes('needs a verified explicit updated date')) throw err;
         console.warn(`[Build Blog] Error reading markdown ${f}:`, err.message);
       }
     }
@@ -248,6 +228,19 @@ function getPublishedArticles(options = {}) {
   }
   for (const art of publishedMdArticles) {
     articlesMap.set(art.slug, art);
+  }
+
+  // DB/fallback records must use their recorded publication dates; never date an
+  // undated article to build time. The verified ledger also covers historical DB rows.
+  for (const [slug, art] of articlesMap.entries()) {
+    const known = dateLedger[slug];
+    const created = toIsoDate(known?.published || art.createdAt, null);
+    if (!created) throw new Error(`Published article ${slug} has no verified publication date`);
+    const modified = toIsoDate(art.updatedAt || known?.modified, created);
+    const ledgerModified = toIsoDate(known?.modified, created);
+    const selected = known && !publishedMdArticles.some(a => a.slug === slug) ? ledgerModified : modified;
+    art.createdAt = created;
+    art.updatedAt = selected >= created ? selected : created;
   }
 
   // Deterministic sort: createdAt descending, tie-break by slug

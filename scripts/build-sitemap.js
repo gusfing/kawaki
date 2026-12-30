@@ -121,7 +121,23 @@ allHtmlFiles.forEach(filePath => {
   const hash = pageHash(html);
   const known = lastmodMap[route];
   let lastmod;
-  if (known && known.hash === hash) lastmod = known.lastmod;
+  if (route.startsWith('/blog/')) {
+    // Related-card changes and new deploys must not rewrite an article's lastmod.
+    const ld = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+    let articleDate = null;
+    for (const match of ld) {
+      try {
+        const graph = JSON.parse(match[1]);
+        const entries = graph['@graph'] || [graph];
+        const post = entries.find(e => e['@type'] === 'BlogPosting');
+        if (post?.dateModified) articleDate = new Date(post.dateModified);
+      } catch (e) { /* another schema block may have the article */ }
+    }
+    if (!articleDate || Number.isNaN(articleDate.getTime())) throw new Error(`No verified blog modification date for ${route}`);
+    lastmod = articleDate.toISOString();
+    if (!known || known.hash !== hash || known.lastmod !== lastmod) lastmodChanged++;
+    lastmodMap[route] = { hash, lastmod };
+  } else if (known && known.hash === hash) lastmod = known.lastmod;
   else {
     lastmod = known ? todayIso : gitDate(rel);
     lastmodMap[route] = { hash, lastmod };
