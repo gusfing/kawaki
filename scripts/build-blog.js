@@ -92,6 +92,32 @@ function toIsoDate(val, fallback) {
   return Number.isNaN(d.getTime()) ? fallback : d.toISOString();
 }
 
+
+// Track reader-visible editorial data, not just the body or a build timestamp.
+// A real edit must update the accepted ledger in the same source commit.
+const EDITORIAL_FIELDS = ['title','seoTitle','excerpt','seoDescription','content','author',
+  'featuredImage','featuredImageAlt','featuredImageCaption','featuredImageWidth',
+  'featuredImageHeight','featuredImageSource','featuredImageLicense','tags','citations',
+  'takeaways','relatedSlugs'];
+function articleEditorialDigest(article) {
+  return crypto.createHash('sha256').update(JSON.stringify(
+    Object.fromEntries(EDITORIAL_FIELDS.map(k => [k, article[k] ?? null]))
+  )).digest('hex');
+}
+function recordEditorialUpdate(previous, article, verifiedModified, evidence) {
+  const digest = articleEditorialDigest(article);
+  const nextDate = toIsoDate(verifiedModified, null);
+  const previousDate = toIsoDate(previous?.modified, null);
+  if (!previous || !toIsoDate(previous.published, null) || !previousDate ||
+      !nextDate || nextDate <= previousDate || digest === previous.editorialSha256 ||
+      !String(evidence || '').trim()) {
+    throw new Error('A real editorial edit requires a new digest, a verified newer modification date, and evidence');
+  }
+  return { ...previous, modified: nextDate, editorialSha256: digest,
+    bodySha256: crypto.createHash('sha256').update(String(article.content || '').trim()).digest('hex'),
+    evidence: String(evidence).trim() };
+}
+
 // 1. Deterministic Article Loader (DB priority -> Fallback merge)
 function getPublishedArticles(options = {}) {
   const articlesMap = new Map();
@@ -127,6 +153,7 @@ function getPublishedArticles(options = {}) {
       }
     }
   } catch (err) {
+    if (err.message === 'Invalid persisted blog date') throw err;
     console.warn('[Build Blog] DB load note (using fallback):', err.message);
   }
 
@@ -172,18 +199,10 @@ function getPublishedArticles(options = {}) {
           );
           const rawModified = meta.updated || meta.updatedAt || meta.modified || meta.lastModified;
           const explicitModified = toIsoDate(rawModified, null);
-          let updatedAt = explicitModified || createdAt;
-          if (knownDate) {
-            const bodyDigest = crypto.createHash('sha256').update(body.trim()).digest('hex');
-            const priorModified = toIsoDate(knownDate.modified, createdAt);
-            // A metadata-only timestamp bump or a repeated build must not fake new editing.
-            if (!knownDate.bodySha256 || bodyDigest === knownDate.bodySha256) updatedAt = priorModified;
-            else if (explicitModified && explicitModified > priorModified) updatedAt = explicitModified;
-            else {
-              throw new Error(`Changed article ${slug} needs a verified explicit updated date before publication`);
-            }
+          if (rawModified && !explicitModified) {
+            throw new Error(`Date ledger validation: invalid modification date for ${slug}`);
           }
-          if (createdAt && (!updatedAt || updatedAt < createdAt)) updatedAt = createdAt;
+          const updatedAt = explicitModified || createdAt;
           publishedMdArticles.push({
             id: meta.id || (existing ? existing.id : `art_${slug.replace(/[^a-z0-9]/gi, '_')}`),
             title: meta.title || (existing ? existing.title : slug),
@@ -211,7 +230,7 @@ function getPublishedArticles(options = {}) {
           });
         }
       } catch (err) {
-        if (err.message.includes('needs a verified explicit updated date')) throw err;
+        if (err.message.startsWith('Date ledger validation:')) throw err;
         console.warn(`[Build Blog] Error reading markdown ${f}:`, err.message);
       }
     }
@@ -236,11 +255,25 @@ function getPublishedArticles(options = {}) {
     const known = dateLedger[slug];
     const created = toIsoDate(known?.published || art.createdAt, null);
     if (!created) throw new Error(`Published article ${slug} has no verified publication date`);
-    const modified = toIsoDate(art.updatedAt || known?.modified, created);
-    const ledgerModified = toIsoDate(known?.modified, created);
-    const selected = known && !publishedMdArticles.some(a => a.slug === slug) ? ledgerModified : modified;
+    if (known) {
+      const modified = toIsoDate(known.modified, null);
+      if (!modified || modified < created || !known.editorialSha256) {
+        throw new Error(`Date ledger validation: invalid or incomplete accepted record for ${slug}`);
+      }
+      if (articleEditorialDigest(art) !== known.editorialSha256) {
+        throw new Error(`Date ledger validation: changed article ${slug} needs an accepted edited digest and a verified explicit updated date before publication`);
+      }
+      // A timestamp-only change must never make an undisturbed article look newly edited.
+      art.updatedAt = modified;
+    } else {
+      const explicit = art.updatedAt == null ? created : toIsoDate(art.updatedAt, null);
+      if (!explicit || explicit < created) {
+        throw new Error(`Date ledger validation: invalid modification date for new article ${slug}`);
+      }
+      art.updatedAt = explicit;
+    }
     art.createdAt = created;
-    art.updatedAt = selected >= created ? selected : created;
+
   }
 
   // Deterministic sort: createdAt descending, tie-break by slug
@@ -563,6 +596,8 @@ if (require.main === module) {
 
 module.exports = {
   getPublishedArticles,
+  articleEditorialDigest,
+  recordEditorialUpdate,
   reconcileStaleArticles,
   renderMarkdown,
   sanitizeHtml,
