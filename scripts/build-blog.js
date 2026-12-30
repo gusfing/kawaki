@@ -109,11 +109,12 @@ function recordEditorialUpdate(previous, article, verifiedModified, evidence) {
   const nextDate = toIsoDate(verifiedModified, null);
   const previousDate = toIsoDate(previous?.modified, null);
   if (!previous || !toIsoDate(previous.published, null) || !previousDate ||
-      !nextDate || nextDate <= previousDate || digest === previous.editorialSha256 ||
+      !nextDate || nextDate <= previousDate || digest === previous.editorialSha256 || digest === previous.alternateEditorialSha256 ||
       !String(evidence || '').trim()) {
     throw new Error('A real editorial edit requires a new digest, a verified newer modification date, and evidence');
   }
-  return { ...previous, modified: nextDate, editorialSha256: digest,
+  const { alternateEditorialSha256, ...accepted } = previous;
+  return { ...accepted, modified: nextDate, editorialSha256: digest,
     bodySha256: crypto.createHash('sha256').update(String(article.content || '').trim()).digest('hex'),
     evidence: String(evidence).trim() };
 }
@@ -260,7 +261,8 @@ function getPublishedArticles(options = {}) {
       if (!modified || modified < created || !known.editorialSha256) {
         throw new Error(`Date ledger validation: invalid or incomplete accepted record for ${slug}`);
       }
-      if (articleEditorialDigest(art) !== known.editorialSha256) {
+      const editorial = articleEditorialDigest(art);
+      if (editorial !== known.editorialSha256 && editorial !== known.alternateEditorialSha256) {
         throw new Error(`Date ledger validation: changed article ${slug} needs an accepted edited digest and a verified explicit updated date before publication`);
       }
       // A timestamp-only change must never make an undisturbed article look newly edited.
