@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content="Kawaki Blog Engine" />
+    <title>Google Play App Release Checklist | Kawaki Studios</title>
+    <meta name="description" content="Release your business app on Google Play with a checklist for account ownership, App Bundle, Data safety, closed testing, QA and update recovery." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://kawaki.co.in/blog/google-play-business-app-release-checklist" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://kawaki.co.in/blog/google-play-business-app-release-checklist" />
+    <meta property="og:title" content="Google Play App Release Checklist | Kawaki Studios" />
+    <meta property="og:description" content="Release your business app on Google Play with a checklist for account ownership, App Bundle, Data safety, closed testing, QA and update recovery." />
+    <meta property="og:site_name" content="Kawaki Studios" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://kawaki.co.in/assets/images/blog/google-play-business-app-release-checklist-cover.jpg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content="Original app-release diagram tracing a signed Android bundle through testing and store readiness to launch" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@kawakistudios" />
+    <meta name="twitter:title" content="Google Play App Release Checklist | Kawaki Studios" />
+    <meta name="twitter:description" content="Release your business app on Google Play with a checklist for account ownership, App Bundle, Data safety, closed testing, QA and update recovery." />
+    <meta name="twitter:image" content="https://kawaki.co.in/assets/images/blog/google-play-business-app-release-checklist-cover.jpg" />
+    <meta name="twitter:image:alt" content="Original app-release diagram tracing a signed Android bundle through testing and store readiness to launch" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://kawaki.co.in/blog/google-play-business-app-release-checklist#article",
+          "headline": "Google Play App Release Checklist for Small Businesses",
+          "description": "Release your business app on Google Play with a checklist for account ownership, App Bundle, Data safety, closed testing, QA and update recovery.",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://kawaki.co.in/assets/images/blog/google-play-business-app-release-checklist-cover.jpg",
+            "contentUrl": "https://kawaki.co.in/assets/images/blog/google-play-business-app-release-checklist-cover.jpg",
+            "width": 1376,
+            "height": 768,
+            "caption": "Illustrative release workflow by Kawaki Studios; not Google Play Console screenshots."
+          },
+          "citation": [
+            "https://support.google.com/googleplay/android-developer/answer/14151465",
+            "https://support.google.com/googleplay/android-developer/answer/11926878",
+            "https://support.google.com/googleplay/android-developer/answer/10787469",
+            "https://support.google.com/googleplay/android-developer/answer/13327111",
+            "https://support.google.com/googleplay/android-developer/answer/6346149",
+            "https://google.play/business/guides/releasewithconfidence/"
+          ],
+          "inLanguage": "en",
+          "datePublished": "2026-12-31T15:51:16.380Z",
+          "dateModified": "2026-12-31T15:51:16.380Z",
+          "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [
+              "#page-title",
+              ".art__lede",
+              "#articleContent > p:first-of-type"
+            ]
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Kawaki Studios",
+            "worksFor": {
+              "@type": "Organization",
+              "@id": "https://kawaki.co.in/#organization",
+              "name": "Kawaki Studios"
+            }
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://kawaki.co.in/#organization",
+            "name": "Kawaki Studios",
+            "url": "https://kawaki.co.in",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://kawaki.co.in/assets/images/kawaki-logo.png",
+              "width": 192,
+              "height": 192
+            }
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://kawaki.co.in/blog/google-play-business-app-release-checklist"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kawaki.co.in/blog/google-play-business-app-release-checklist#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://kawaki.co.in"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://kawaki.co.in/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Google Play App Release Checklist",
+              "item": "https://kawaki.co.in/blog/google-play-business-app-release-checklist"
+            }
+          ]
+        },
+        {
+          "@id": "https://kawaki.co.in/blog/google-play-business-app-release-checklist#faq",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How long does it take to release an app on Google Play?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "There is no fixed timeline. The suitable account, verification, applicable closed-testing requirements, app quality, the accuracy of policy declarations and Google's review all affect the release. Allow time to correct issues and confirm approval before announcing availability."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does every business app need 12 testers for 14 days?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Google describes that specific closed-testing requirement for certain new personal developer accounts. Organisations and other account situations may follow different requirements. Check the official guidance and the actual account before planning."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can a developer upload the app using their own account?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It may be technically possible, but a business commissioning an app should agree ownership, release control, account access and handover before choosing the account. For an organisation's app, verify the appropriate account setup and official requirements rather than depending on one contractor's personal credentials."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What happens if my Data safety form is wrong?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The developer needs to correct it to reflect the actual application's data practices and applicable obligations. Review all integrations and SDKs, test the real behaviour and consult the official policy documentation. A generic privacy policy does not repair an inaccurate declaration."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I roll back an Android app update immediately?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Do not assume so. For supported staged updates, the rollout can be halted to reduce further distribution, but already-updated users may keep that version. Plan a tested corrective release and support process, and follow Google's current release controls."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is passing this checklist enough to guarantee store approval?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. This checklist improves release readiness. Google's policy review and account-specific requirements determine eligibility, and the app's implementation and submitted materials must meet the applicable conditions."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <meta name="theme-color" content="#23003F" />
+    <link rel="preload" href="/assets/fonts/bricolage-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/bricolage-text.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/site.css?v=449b4f536c" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script>(function(){try{var d=document.documentElement;if(/bot|crawl|spider|slurp|inspectiontool|headless/i.test(navigator.userAgent))return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(sessionStorage.getItem('kw_pl'))return;sessionStorage.setItem('kw_pl','1');d.classList.add('pl-on');}catch(e){}})();</script>
+    <script>
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "yyqy7vt939");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXBT5LVH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0PLHXYHXD"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-X0PLHXYHXD');
+    </script>
+</head>
+<body class="inner">
+    <div class="pl" aria-hidden="true">
+        <div class="pl__mark"><span class="pl__badge"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 6v28M8 13l24 14M8 27l24-14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span class="pl__word">Kawaki Studios</span></div>
+        <p class="pl__meta">Web engineering studio, New Delhi</p>
+    </div>
+    <script>(function(){var d=document.documentElement;if(!d.classList.contains('pl-on'))return;var t0=Date.now(),done=false;function end(){if(done)return;done=true;setTimeout(function(){d.classList.add('pl-out');try{document.dispatchEvent(new Event('kawaki:intro-done'));}catch(e){}setTimeout(function(){d.classList.remove('pl-on','pl-out');},750);},Math.max(0,900-(Date.now()-t0)));}if(document.readyState==='complete')end();else{addEventListener('load',end,{once:true});setTimeout(end,1200);}})();</script>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="pathbar" aria-hidden="true"><span></span></div>
+
+    <header class="nav-wrapper" id="globalNav">
+        <nav aria-label="Primary">
+            <a href="/" class="nav-left" aria-label="Kawaki Studios, home"><span class="logo" aria-hidden="true"></span></a>
+            <a class="nav-center draw" href="mailto:hello@kawaki.co.in">hello@kawaki.co.in</a>
+            <a class="nav-cta btn btn--sm" href="/contact">Start a project<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <button type="button" class="nav-right" id="menuToggleBtn" aria-expanded="false" aria-controls="fullscreenMenu" aria-label="Open menu">
+                <span id="menu-toggle-text">MENU</span>
+                <span id="menu-toggle-icon" aria-hidden="true"><span class="bar bar-top"></span><span class="bar bar-bottom"></span></span>
+            </button>
+        </nav>
+    </header>
+
+    <div class="fullscreen-menu" id="fullscreenMenu" style="display: none; opacity: 0; pointer-events: none;">
+        <div class="menu-overlay-layer"></div>
+        <div class="menu-overlay-layer"></div>
+        <div class="menu-content-wrapper">
+            <span class="span-menu">kawaki</span>
+            <div class="menu-layout">
+                <nav class="menu-col menu-col-left" aria-label="Site">
+                    <div class="main-menu-links" id="mainMenuPrimary">
+                        <ul>
+                            <li data-img="/assets/images/kawaki-home-preview.jpg" data-tag="Home" data-desc="Studio overview and recent work">
+                                <a href="/"><span class="menu-text">Home</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/lms-ecosystem/hero.webp" data-tag="About" data-desc="Who builds your project, and how">
+                                <a href="/about"><span class="menu-text">About</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/bazzaro/hero.webp" data-tag="Services" data-desc="Websites, web apps, Shopify, automation, security">
+                                <a href="/services" id="menuServicesTrigger" class="menu-services-trigger" aria-haspopup="true" aria-expanded="false">
+                                    <span class="menu-text">Services</span>
+                                    <span class="menu-expand-badge" aria-hidden="true">+</span>
+                                </a>
+                            </li>
+                            <li data-img="/assets/images/kawaki-home-preview.jpg" data-tag="Pricing" data-desc="Website care and growth plans">
+                                <a href="/pricing"><span class="menu-text">Pricing</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/nursepass/hero.webp" data-tag="Work" data-desc="Case studies with the full write-up">
+                                <a href="/case-studies"><span class="menu-text">Work</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Journal" data-desc="Notes on engineering, Shopify and AI">
+                                <a href="/blog" aria-current="page"><span class="menu-text">Journal</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/decor-lab/hero.webp" data-tag="Contact" data-desc="Book a 15 minute call">
+                                <a href="/contact"><span class="menu-text">Contact</span></a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="main-menu-services" id="mainMenuServices" style="display: none; opacity: 0;">
+                        <div class="menu-services-topbar">
+                            <button type="button" class="menu-services-back-btn" id="menuServicesBackBtn">
+                                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3.5M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span>Back</span>
+                            </button>
+                            <span class="menu-services-header-title">Services</span>
+                            <a href="/services" class="menu-services-hub-link">All services</a>
+                        </div>
+                        <div class="menu-services-grid">
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Web and commerce</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/kala-design/hero.webp" data-tag="Custom web development" data-desc="Hand-built company and marketing sites"><a href="/services/custom-web-development">Custom web development</a></li>
+                                    <li data-img="/assets/images/case-studies/lms-ecosystem/hero.webp" data-tag="Web applications" data-desc="Portals, dashboards and internal tools"><a href="/services/web-application-development">Web application development</a></li>
+                                    <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Shopify" data-desc="Custom themes and headless storefronts"><a href="/services/shopify-development">Shopify development</a></li>
+                                    <li data-img="/assets/images/case-studies/decor-lab/hero.webp" data-tag="WordPress" data-desc="Lean custom themes"><a href="/services/wordpress-development">WordPress development</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">AI and search</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/pixza/hero.webp" data-tag="AI automation" data-desc="n8n and Make.com workflows"><a href="/services/ai-automation">AI automation</a></li>
+                                    <li data-img="/assets/images/case-studies/kova/hero.webp" data-tag="AI search" data-desc="Being read and cited by AI search tools"><a href="/services/ai-search-optimization">AI search optimization</a></li>
+                                    <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Technical SEO" data-desc="Architecture, URLs and schema"><a href="/technical-seo">Technical SEO</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Security</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/spa-salon/hero.webp" data-tag="Malware removal" data-desc="Hacked WordPress cleanup"><a href="/services/wordpress-malware-removal">WordPress malware removal</a></li>
+                                    <li data-img="/assets/images/case-studies/nursepass/hero.webp" data-tag="Hardening" data-desc="Closing the way in"><a href="/services/website-security-hardening">Website security hardening</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Mobile</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/iptv/hero.webp" data-tag="Mobile apps" data-desc="Flutter, React Native, Swift, Kotlin"><a href="/services/mobile-app-development">Mobile app development</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+                <div class="menu-col menu-col-right">
+                    <div class="menu-preview-card" id="menuPreviewCard" aria-hidden="true">
+                        <div class="menu-preview-img-box">
+                            <img id="menuPreviewImg" src="/assets/images/kawaki-home-preview.jpg" alt="" width="800" height="500" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="menu-preview-meta">
+                            <span class="menu-preview-badge" id="menuPreviewTag">Home</span>
+                            <span class="menu-preview-desc" id="menuPreviewDesc">Studio overview and recent work</span>
+                        </div>
+                    </div>
+                    <div class="menu-info-block">
+                        <a href="/contact" class="menu-cta-button btn">Start a project<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a href="mailto:hello@kawaki.co.in" class="menu-email-link">hello@kawaki.co.in</a>
+                    </div>
+                    <div class="menu-socials-strip">
+                        <span class="socials-title">Follow</span>
+                        <a href="https://instagram.com/kawaki.agency" target="_blank" rel="noopener">Instagram</a>
+                        <a href="https://linkedin.com/company/kawaki-studios" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://twitter.com/kawakistudios" target="_blank" rel="noopener">X (Twitter)</a>
+                        <a href="https://github.com/gusfing/kawaki" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="main" tabindex="-1">
+        <article class="art" aria-labelledby="page-title">
+            <header class="art__head wrap">
+                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Google Play App Release Checklist</span></li></ol>
+                <p class="art__meta"><span class="art__cat">Mobile Development</span><span>13 min read</span><span>Published <time datetime="2026-12-31">31 Dec 2026</time></span></p>
+                <h1 class="art__title" id="page-title">Google Play App Release Checklist for Small Businesses</h1>
+                <p class="art__lede">Release your business app on Google Play with a checklist for account ownership, App Bundle, Data safety, closed testing, QA and update recovery.</p>
+                <p class="art__by">By Kawaki Studios</p>
+            </header>
+            <figure class="art__figure wrap">
+                <div class="art__frame"><img src="/assets/images/blog/google-play-business-app-release-checklist-cover.webp" srcset="/assets/images/blog/google-play-business-app-release-checklist-cover-720.webp 720w, /assets/images/blog/google-play-business-app-release-checklist-cover.webp 1376w" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px" alt="Original app-release diagram tracing a signed Android bundle through testing and store readiness to launch" width="1376" height="768" fetchpriority="high" decoding="async" /></div>
+                <figcaption class="art__meta">Illustrative release workflow by Kawaki Studios; not Google Play Console screenshots.</figcaption>
+            </figure>
+            <div class="art__layout wrap grid">
+                <aside class="art__aside" aria-label="On this page">
+                    <p class="art__label">On this page</p>
+                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-1-identify-who-owns-the-app-before-development-finishes">1. Identify who owns the app before development finishes</a></li><li class="art__toc-l2"><a href="#h-2-make-the-release-artifact-reproducible">2. Make the release artifact reproducible</a></li><li class="art__toc-l2"><a href="#h-3-audit-the-data-safety-form-against-the-real-application">3. Audit the Data safety form against the real application</a></li><li class="art__toc-l2"><a href="#h-4-plan-testing-around-the-account-and-the-launch-deadline">4. Plan testing around the account and the launch deadline</a></li><li class="art__toc-l2"><a href="#h-5-prove-the-workflows-that-produce-business-value">5. Prove the workflows that produce business value</a></li><li class="art__toc-l2"><a href="#h-6-prepare-store-assets-that-match-the-real-product">6. Prepare store assets that match the real product</a></li><li class="art__toc-l2"><a href="#h-7-release-with-a-plan-to-handle-failures">7. Release with a plan to handle failures</a></li><li class="art__toc-l2"><a href="#h-8-settle-maintenance-and-handover-before-closing-the-project">8. Settle maintenance and handover before closing the project</a></li><li class="art__toc-l2"><a href="#h-frequently-asked-questions">Frequently asked questions</a></li><li class="art__toc-l3"><a href="#h-how-long-does-it-take-to-release-an-app-on-google-play">How long does it take to release an app on Google Play?</a></li><li class="art__toc-l3"><a href="#h-does-every-business-app-need-12-testers-for-14-days">Does every business app need 12 testers for 14 days?</a></li><li class="art__toc-l3"><a href="#h-can-a-developer-upload-the-app-using-their-own-account">Can a developer upload the app using their own account?</a></li><li class="art__toc-l3"><a href="#h-what-happens-if-my-data-safety-form-is-wrong">What happens if my Data safety form is wrong?</a></li><li class="art__toc-l3"><a href="#h-can-i-roll-back-an-android-app-update-immediately">Can I roll back an Android app update immediately?</a></li><li class="art__toc-l3"><a href="#h-is-passing-this-checklist-enough-to-guarantee-store-approval">Is passing this checklist enough to guarantee store approval?</a></li><li class="art__toc-l2"><a href="#h-next-step">Next step</a></li></ol>
+                    <p class="art__label">Share</p>
+                    <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Google%20Play%20App%20Release%20Checklist%20for%20Small%20Businesses&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fgoogle-play-business-app-release-checklist" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fgoogle-play-business-app-release-checklist" target="_blank" rel="noopener">Share on LinkedIn</a></p>
+                </aside>
+                <div class="art__body prose" id="articleContent">
+                    <p>A Google Play release requires more than a working Android application. A business needs a developer account under the right ownership, a signed release artifact, accurate store and data declarations, testing that meets the account's applicable requirements, and evidence that important customer workflows work end to end. The team must also know how it will handle a defective update after launch.</p>
+<p>This checklist is for founders commissioning their first business app and for teams taking an existing Android product to Google Play. It is not a guide to automating the submission or guaranteeing approval. Google evaluates each app against its published policies and account-specific requirements.</p>
+<h2 id="h-1-identify-who-owns-the-app-before-development-finishes">1. Identify who owns the app before development finishes</h2>
+<p>A business should decide who owns the developer account, application identifier, release configuration and production service accounts before it pays for a launch. If an agency is building the app, the agreement should establish which organisation controls the repository, which person can authorize a store release and who can remove an agency member's access when the project ends.</p>
+<p>Choose the appropriate developer account type through Google Play Console. Personal and organisation accounts can have different identity, testing and verification requirements. Check the current account-specific instructions before scheduling a launch. Do not create an artificial company identity or make claims that cannot be supported with your actual registration details.</p>
+<p>Use separate developer roles instead of handing the business owner's password to everyone. Keep recovery methods with the account owner, and arrange access for the person who will maintain the application after launch.</p>
+<p>An ownership register should answer these questions:</p>
+<ul>
+<li>Which account and organisation own the store listing?</li>
+<li>What is the final application ID, and where is the source repository?</li>
+<li>Where are release signing and upload-key responsibilities documented?</li>
+<li>Who can change production API configuration or submit a new version?</li>
+<li>Who receives store correspondence and who fixes production incidents?</li>
+<li>How will an outgoing vendor lose access without interrupting customers?</li>
+</ul>
+<p>These are practical handover questions, not reasons to share signing secrets in chat or export private keys. Verify the release configuration and access assignments through the supported account tools.</p>
+<h2 id="h-2-make-the-release-artifact-reproducible">2. Make the release artifact reproducible</h2>
+<p>Ask the developer for a repeatable build process using the exact source revision, dependency versions, production environment configuration and release identifier intended for review. A debug build on a developer's phone is not evidence that the signed artifact intended for the store will behave the same way.</p>
+<p>Android App Bundles are the common publishing artifact for new apps on Google Play. The store's <a href="https://google.play/business/guides/releasewithconfidence/">release guidance</a> describes testing, release and monitoring workflows. Verify the current requirements in your own Play Console and Android developer documentation, including signing and the target API level for the app's form factor.</p>
+<p>Google's <a href="https://support.google.com/googleplay/android-developer/answer/11926878">target API policy page</a> gives the current requirements and deadlines. At the time of preparing this checklist, its policy for ordinary mobile app submissions from 31 August 2026 specifies targeting Android 16, API level 36, or later, with different thresholds for certain other devices. Requirements can change, so confirm the applicable value on submission day instead of copying a year-old tutorial.</p>
+<p>Perform at least one build that can be traced back to a recorded source revision. Confirm the package identifier, version code, target SDK, signing configuration and environment. Test the installed release build rather than relying exclusively on an emulator running debug code.</p>
+<figure>
+<img src="/assets/images/blog/google-play-business-app-release-checklist-flow.webp" srcset="/assets/images/blog/google-play-business-app-release-checklist-flow-720.webp 720w, /assets/images/blog/google-play-business-app-release-checklist-flow.webp 1376w" sizes="(max-width: 760px) 100vw, 760px" width="1376" height="768" loading="lazy" decoding="async" alt="Six-step Android release workflow from source revision and signed bundle through test track, policy forms, owner review and production support." />
+<figcaption>Original release pipeline. Test and review the exact artifact before production.</figcaption>
+</figure><p>The build record does not need to include secret keys. Record the artifact digest, build date, reviewed revision and approved release track. The release owner should be able to locate the exact artifact without guessing which file was uploaded.</p>
+<h2 id="h-3-audit-the-data-safety-form-against-the-real-application">3. Audit the Data safety form against the real application</h2>
+<p>A privacy declaration should describe what the application actually does, including relevant third-party libraries. If an app uses authentication, analytics, payments, error reporting, push notifications or other integrations, create a data inventory with the developer who configured them.</p>
+<p>For every data category, record what is collected, why, whether it leaves the device, the services involved, and how the information is protected and retained according to your actual practices. Review application requirements and relevant privacy obligations with an appropriate specialist if needed. The checklist is an engineering record, not legal advice or approval from Google.</p>
+<p>Google explains its requirements through the <a href="https://support.google.com/googleplay/android-developer/answer/10787469">Data safety form guidance</a>. Developers with published apps, including certain testing tracks, are responsible for completing accurate declarations; even an app that collects no user information can still be required to complete the form and provide a privacy policy. Do not simply copy the answers from another developer's application.</p>
+<p>If the app allows users to create accounts, review Google's <a href="https://support.google.com/googleplay/android-developer/answer/13327111">account deletion guidance</a>. Provide the required deletion request paths, and test the real lifecycle against the app backend. A button that only signs a customer out or hides their profile is not proof of account deletion.</p>
+<p>Use an approved test account rather than a real customer's identity to exercise the workflow. Verify that the privacy policy and deletion request resource, where applicable, are accessible and correspond to the actual business and product. A link that points to an unrelated template or errors on a phone will not help a user.</p>
+<h2 id="h-4-plan-testing-around-the-account-and-the-launch-deadline">4. Plan testing around the account and the launch deadline</h2>
+<p>Start with internal testing to uncover basic sign-in, navigation and configuration errors. Then choose the testing track appropriate to the account and the audience. Recruit participants who resemble real users. Ask them which tasks they completed, where they were blocked and whether they encountered confusing permission or privacy prompts.</p>
+<p>Google has specific production access requirements for certain new personal developer accounts. Its <a href="https://support.google.com/googleplay/android-developer/answer/14151465">official testing requirements</a> state that applicable accounts created after 13 November 2023 must meet closed-testing requirements, including at least 12 testers continuously opted in for the preceding 14 days when applying for production access. That is not a promise that production access is granted automatically after 14 days. Other accounts or app categories may have different requirements.</p>
+<p>Schedule backward from the actual target release date. Account verification, applicable testing requirements, policy declarations, review time and defect correction need room in the plan. If the app is not yet approved, do not promise customers a fixed store availability date.</p>
+<p>For a business app, use a test register rather than just collecting positive feedback. The register should name the device or Android version, tested app version, expected outcome, actual outcome, and the person who owns each fix. Record any repeatable failure with steps to reproduce without capturing private user data.</p>
+<h2 id="h-5-prove-the-workflows-that-produce-business-value">5. Prove the workflows that produce business value</h2>
+<p>A beautiful homepage and a crash-free first screen do not establish that a booking or ecommerce app is ready. Choose tests according to what the product actually promises. For a service booking example, verify that the user can choose a slot, see accurate availability, submit the request, receive the correct status and recover from an error. Ensure the admin side receives the same booking identifier and status.</p>
+<p>The following is a sample acceptance checklist, not a list of results from a Kawaki client:</p>
+<table>
+<thead>
+<tr>
+<th>Acceptance case</th>
+<th>Expected evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fresh install and first launch</td>
+<td>App opens to appropriate onboarding</td>
+</tr>
+<tr>
+<td>Existing user sign-in</td>
+<td>Authorized access, no unrelated account data</td>
+</tr>
+<tr>
+<td>Invalid credentials</td>
+<td>Clear error without leaking sensitive detail</td>
+</tr>
+<tr>
+<td>Core booking or order flow</td>
+<td>Matching server and user-facing status</td>
+</tr>
+<tr>
+<td>Slow or unavailable network</td>
+<td>Recoverable state without duplicate action</td>
+</tr>
+<tr>
+<td>Payments, if applicable</td>
+<td>Correct test totals, success and failure reconciliation</td>
+</tr>
+<tr>
+<td>Permission denied</td>
+<td>Relevant feature degrades without destroying other functionality</td>
+</tr>
+<tr>
+<td>Account deletion, if required</td>
+<td>Request reaches backend and required outcome is recorded</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Key controls usable with assistive tools and larger text</td>
+</tr>
+<tr>
+<td>Version upgrade</td>
+<td>Existing permitted data and key workflows tested</td>
+</tr>
+</tbody></table>
+<figure>
+<img src="/assets/images/blog/google-play-business-app-release-checklist-evidence.webp" srcset="/assets/images/blog/google-play-business-app-release-checklist-evidence-720.webp 720w, /assets/images/blog/google-play-business-app-release-checklist-evidence.webp 1376w" sizes="(max-width: 760px) 100vw, 760px" width="1376" height="768" loading="lazy" decoding="async" alt="Illustrative acceptance register showing install, booking, network interruption, account deletion when applicable and update tests marked to test." />
+<figcaption>Original test worksheet. All outcome cells are placeholders to be completed with real evidence.</figcaption>
+</figure><p>For any payments, use the relevant payment provider's test environment for routine acceptance tests and reconcile against the backend. Do not place a real payment merely to complete a checklist without the business owner's permission. For location, camera or notification permissions, test both allowed and denied states because many customers will say no.</p>
+<p>Test representative devices and screen sizes for your audience, including a low-powered device if feasible. Check reading order, contrast, font scaling, focus and touch targets. These are practical release checks; automated scans are useful but they do not replace performing the critical tasks yourself.</p>
+<p>For web-backed applications, our <a href="/blog/website-launch-qa-checklist-before-going-live">website launch QA checklist</a> contains compatible checks for links, forms, redirects and server behaviour. Use it for the website or portal the mobile app depends on.</p>
+<h2 id="h-6-prepare-store-assets-that-match-the-real-product">6. Prepare store assets that match the real product</h2>
+<p>Review the app's title, full and short descriptions, screenshots, icon, contact information, privacy policy and category. Make sure claims describe the installed version, not planned features or a polished design mockup. If sign-in is required, supply the specific review access or instructions requested through the applicable official submission workflow, without posting internal credentials publicly.</p>
+<p>For a booking product, screenshots should show a real representative journey: selecting the service, viewing details, choosing availability and checking status. Use fictional test records and remove personal or confidential information. Do not add misleading ratings, unverifiable savings or an apparent affiliation with Google.</p>
+<p>Store visibility is not guaranteed by a set of screenshots or a keyword in the title. Write the listing for the person choosing whether the app meets their need. Explain the task, the important features available now, and the next step. Measure listing performance after publication using the permitted analytics and conversion data available to the business.</p>
+<p>Check that the support email works and that someone monitors it. A first-time customer's question should not disappear into an agency member's expired mailbox. Include the ownership and support contact decisions in the handover document.</p>
+<h2 id="h-7-release-with-a-plan-to-handle-failures">7. Release with a plan to handle failures</h2>
+<p>Have one named release owner approve the exact build after the acceptance register is complete. Keep a record of open issues and why any remaining non-blocking issue was accepted. Avoid launching and changing your backend configuration at the same moment if it would make the cause of a failure harder to diagnose.</p>
+<p>For a first release, follow the appropriate production workflow and publication controls available in the account. Do not assume that all staged-rollout features apply to a first launch. For later updates, Google's <a href="https://support.google.com/googleplay/android-developer/answer/6346149">staged rollout guidance</a> explains how limited release exposure and pausing can work. If a rollout is halted, users who have already received the affected version may remain on it. A halt reduces further exposure; it does not necessarily revert devices automatically.</p>
+<p>Before launching, decide what would trigger a stop. Examples are a widespread sign-in failure, broken checkout, incorrect booking status or a crash in a frequently used path. Decide who will receive reports, who can authorize a corrected build, and how to communicate with affected users when required. Preserve appropriate technical evidence without logging unnecessary personal data.</p>
+<p>After launch, review crash reports, user feedback, core task completion and support enquiries. Compare those signals with the tested baseline. Do not interpret a small sample of first-day reviews as the final verdict on the app.</p>
+<h2 id="h-8-settle-maintenance-and-handover-before-closing-the-project">8. Settle maintenance and handover before closing the project</h2>
+<p>A release is the start of operating the app. Android versions, dependencies, API requirements, business rules and integrations can change. Plan periodic testing and maintenance rather than waiting until a store warning forces rushed work.</p>
+<p>Ask the maintainer to document where the project lives, how to create a release, which external services it depends on and how to troubleshoot common problems. The agreement should identify response responsibilities, what fixes are included, and what changes require a new quote. Our <a href="/blog/what-should-website-maintenance-agreement-include">website maintenance agreement guide</a> provides related questions that can be adapted for a mobile product.</p>
+<p>Collect the real deliverables: source repository, access permissions, build instructions, release identifier, store listing assets, relevant licence records and tested support contact. Do not transfer sensitive signing materials through ordinary messages. Use the account's supported secure practices for handling them.</p>
+<h2 id="h-frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="h-how-long-does-it-take-to-release-an-app-on-google-play">How long does it take to release an app on Google Play?</h3>
+<p>There is no fixed timeline. The suitable account, verification, applicable closed-testing requirements, app quality, the accuracy of policy declarations and Google's review all affect the release. Allow time to correct issues and confirm approval before announcing availability.</p>
+<h3 id="h-does-every-business-app-need-12-testers-for-14-days">Does every business app need 12 testers for 14 days?</h3>
+<p>No. Google describes that specific closed-testing requirement for certain new personal developer accounts. Organisations and other account situations may follow different requirements. Check the official guidance and the actual account before planning.</p>
+<h3 id="h-can-a-developer-upload-the-app-using-their-own-account">Can a developer upload the app using their own account?</h3>
+<p>It may be technically possible, but a business commissioning an app should agree ownership, release control, account access and handover before choosing the account. For an organisation's app, verify the appropriate account setup and official requirements rather than depending on one contractor's personal credentials.</p>
+<h3 id="h-what-happens-if-my-data-safety-form-is-wrong">What happens if my Data safety form is wrong?</h3>
+<p>The developer needs to correct it to reflect the actual application's data practices and applicable obligations. Review all integrations and SDKs, test the real behaviour and consult the official policy documentation. A generic privacy policy does not repair an inaccurate declaration.</p>
+<h3 id="h-can-i-roll-back-an-android-app-update-immediately">Can I roll back an Android app update immediately?</h3>
+<p>Do not assume so. For supported staged updates, the rollout can be halted to reduce further distribution, but already-updated users may keep that version. Plan a tested corrective release and support process, and follow Google's current release controls.</p>
+<h3 id="h-is-passing-this-checklist-enough-to-guarantee-store-approval">Is passing this checklist enough to guarantee store approval?</h3>
+<p>No. This checklist improves release readiness. Google's policy review and account-specific requirements determine eligibility, and the app's implementation and submitted materials must meet the applicable conditions.</p>
+<h2 id="h-next-step">Next step</h2>
+<p>If the business app is still under development, prepare its release register now instead of leaving everything to the final day. Compare the build scope, ownership and launch support with your developer. The <a href="/blog/custom-software-development-company-what-to-ask">Kawaki custom software development guide</a> outlines more procurement questions to ask before committing to a project.</p>
+
+                    <ul class="art__tags" aria-label="Topics"><li>Mobile Development</li><li>Android</li><li>Release Engineering</li><li>Business Systems</li></ul>
+                    <div class="art__author"><p class="art__label">Written by</p><p><strong>Kawaki Studios</strong> writes for Kawaki Studios, a web engineering studio in New Delhi.</p></div>
+                </div>
+            </div>
+        </article>
+
+        <section class="sec sec--line wrap related" aria-labelledby="next-title" style="margin-top: 0; padding-bottom: var(--space-sec);">
+            <div class="sec-head grid">
+                <h2 class="h2" id="next-title" data-reveal>Keep reading</h2>
+                <div class="sec-head__aside"><a class="draw" href="/blog">All articles<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+            <ul class="bcards">
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/website-launch-qa-checklist-before-going-live">
+                        <span class="bimg"><img src="/assets/images/blog/website-launch-qa-checklist-before-going-live-cover.webp" srcset="/assets/images/blog/website-launch-qa-checklist-before-going-live-cover-720.webp 720w, /assets/images/blog/website-launch-qa-checklist-before-going-live-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Web Development</span><span>10 min read</span><span>Published <time datetime="2026-11-17">17 Nov 2026</time></span><span>Edited <time datetime="2026-12-01">1 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">Website Launch QA Checklist: What to Test Before Going Live (50-Point Engineering Audit)</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/what-should-website-maintenance-agreement-include">
+                        <span class="bimg"><img src="/assets/images/blog/what-should-website-maintenance-agreement-include-cover.webp" srcset="/assets/images/blog/what-should-website-maintenance-agreement-include-cover-720.webp 720w, /assets/images/blog/what-should-website-maintenance-agreement-include-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Web Development</span><span>11 min read</span><span>Published <time datetime="2026-11-11">11 Nov 2026</time></span><span>Edited <time datetime="2026-12-28">28 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">What Should a Website Maintenance Agreement Include?</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/custom-software-development-company-what-to-ask">
+                        <span class="bimg"><img src="/assets/images/blog/custom-software-development-company-what-to-ask-cover.webp" srcset="/assets/images/blog/custom-software-development-company-what-to-ask-cover-720.webp 720w, /assets/images/blog/custom-software-development-company-what-to-ask-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Custom Software</span><span>11 min read</span><span>Published <time datetime="2026-12-14">14 Dec 2026</time></span><span>Edited <time datetime="2026-12-31">31 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">Custom Software Development Company: What to Ask</h3>
+                    </a>
+                </li>
+            </ul>
+            <ul class="rows" style="margin-top: clamp(48px, 6vw, 80px);">
+                <li><a class="row svc" href="/services/custom-web-development"><h3 class="row__name">Custom Web Development</h3><span class="svc__desc">The service behind this article</span><svg class="row__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            </ul>
+        </section>
+
+        <section class="finale" id="contact" aria-labelledby="finale-title">
+            <div class="wrap">
+                <div class="grid">
+                    <h2 class="h2 finale__title" id="finale-title">Tell us what you&rsquo;re building.</h2>
+                </div>
+                <ul class="channels">
+                    <li><a class="channel" href="https://wa.me/917678123943?text=Hi%20Kunal%2C%20I%20would%20like%20to%20discuss%20a%20web%20project%20with%20Kawaki%20Studios" target="_blank" rel="noopener"><span class="channel__label">WhatsApp</span><span class="channel__value num">+91 76781 23943</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                    <li><a class="channel" href="mailto:hello@kawaki.co.in"><span class="channel__label">Email</span><span class="channel__value">hello@kawaki.co.in</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                    <li><a class="channel" href="/contact"><span class="channel__label">Call</span><span class="channel__value">Book 15 minutes</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                </ul>
+                <p class="finale__hours">Studio hours are Monday to Sunday, 10:00 to 19:00 IST. In New Delhi it is <time id="studioTime">now</time>.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-foot wrap">
+        <div class="foot-grid grid">
+            <div class="foot-col">
+                <p class="foot-h">Studio</p>
+                <a href="/about">About</a>
+                <a href="/case-studies">Work</a>
+                <a href="/services">Services</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/locations">Locations</a>
+                <a href="/blog">Journal</a>
+                <a href="/contact">Contact</a>
+                <a href="/directory">Directory</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Contact</p>
+                <a href="mailto:hello@kawaki.co.in">hello@kawaki.co.in</a>
+                <a href="tel:+917678123943">+91 76781 23943</a>
+                <a href="https://wa.me/917678123943" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="https://maps.google.com/maps?cid=8378945977778123387" target="_blank" rel="noopener">Google Maps</a>
+                <a href="https://search.google.com/local/writereview?placeid=ChIJFV-Kjwsq6UMRezKnJfn-R3Q" target="_blank" rel="noopener">Review us on Google</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Follow</p>
+                <a href="https://instagram.com/kawaki.agency" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://linkedin.com/company/kawaki-studios" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://twitter.com/kawakistudios" target="_blank" rel="noopener">X (Twitter)</a>
+                <a href="https://github.com/gusfing/kawaki" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Studio address</p>
+                <p>Kawaki Studios<br />New Delhi, India</p>
+                <p>Serving New Delhi, Gurugram, Noida, Faridabad &amp; Ghaziabad</p>
+                <p>Monday to Sunday<br />10:00 to 19:00 IST</p>
+            </div>
+        </div>
+        <span class="foot-mark" aria-hidden="true"></span>
+        <div class="foot-bottom">
+            <p>&copy; 2026 Kawaki Studios</p>
+            <ul class="foot-legal">
+                <li><a href="/privacy-policy">Privacy policy</a></li>
+                <li><a href="/terms-of-service">Terms of service</a></li>
+                <li><a href="/sitemap.xml">Sitemap</a></li>
+                <li><a href="/llms.txt">llms.txt</a></li>
+            </ul>
+            <button type="button" class="footer-back-to-top" id="backToTop">Back to top<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13V3.5M4 7.5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+    </footer>
+
+    <script src="/assets/js/vendor/gsap-3.15.0.min.js" defer></script>
+    <script src="/assets/js/vendor/ScrollTrigger-3.15.0.min.js" defer></script>
+    <script src="/assets/js/vendor/lenis-1.3.25.min.js" defer></script>
+    <script src="/assets/js/main.js?v=20260902_luxury_v6" defer></script>
+    <script src="/assets/js/chatbot.js?v=c085e909be" data-css-v="caaf10d078" defer></script>
+    <script src="/assets/js/site.js?v=7d8e138573" defer></script>
+    <script src="/assets/js/exit-popup.js?v=29074d7c01" defer></script>
+</body>
+</html>

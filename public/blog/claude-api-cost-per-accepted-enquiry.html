@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content="Kawaki Blog Engine" />
+    <title>Claude API cost control: budget per accepted enquiry | Kawaki Studios</title>
+    <meta name="description" content="Compare two enquiry workflows using successful handoffs, failed attempts and human review time. Set a spending boundary before scaling." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://kawaki.co.in/blog/claude-api-cost-per-accepted-enquiry" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://kawaki.co.in/blog/claude-api-cost-per-accepted-enquiry" />
+    <meta property="og:title" content="Claude API cost control: budget per accepted enquiry | Kawaki Studios" />
+    <meta property="og:description" content="Compare two enquiry workflows using successful handoffs, failed attempts and human review time. Set a spending boundary before scaling." />
+    <meta property="og:site_name" content="Kawaki Studios" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://kawaki.co.in/assets/images/blog/claude-api-cost-per-accepted-enquiry-cover.jpg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content="What counts as a useful result?: Received to A new enquiry; Processed to A proposed brief; Accepted to Ready for the team" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@kawakistudios" />
+    <meta name="twitter:title" content="Claude API cost control: budget per accepted enquiry | Kawaki Studios" />
+    <meta name="twitter:description" content="Compare two enquiry workflows using successful handoffs, failed attempts and human review time. Set a spending boundary before scaling." />
+    <meta name="twitter:image" content="https://kawaki.co.in/assets/images/blog/claude-api-cost-per-accepted-enquiry-cover.jpg" />
+    <meta name="twitter:image:alt" content="What counts as a useful result?: Received to A new enquiry; Processed to A proposed brief; Accepted to Ready for the team" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://kawaki.co.in/blog/claude-api-cost-per-accepted-enquiry#article",
+          "headline": "Claude API cost control: budget per accepted enquiry",
+          "description": "Compare two enquiry workflows using successful handoffs, failed attempts and human review time. Set a spending boundary before scaling.",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://kawaki.co.in/assets/images/blog/claude-api-cost-per-accepted-enquiry-cover.jpg",
+            "contentUrl": "https://kawaki.co.in/assets/images/blog/claude-api-cost-per-accepted-enquiry-cover.jpg",
+            "width": 1376,
+            "height": 768,
+            "caption": "What counts as a useful result?. Original Kawaki Studios illustration."
+          },
+          "citation": [
+            "https://platform.claude.com/docs/en/about-claude/pricing",
+            "https://platform.claude.com/docs/en/api/rate-limits"
+          ],
+          "inLanguage": "en",
+          "datePublished": "2026-12-31T15:51:16.380Z",
+          "dateModified": "2026-12-31T15:51:16.380Z",
+          "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [
+              "#page-title",
+              ".art__lede",
+              "#articleContent > p:first-of-type"
+            ]
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Kawaki Studios",
+            "worksFor": {
+              "@type": "Organization",
+              "@id": "https://kawaki.co.in/#organization",
+              "name": "Kawaki Studios"
+            }
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://kawaki.co.in/#organization",
+            "name": "Kawaki Studios",
+            "url": "https://kawaki.co.in",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://kawaki.co.in/assets/images/kawaki-logo.png",
+              "width": 192,
+              "height": 192
+            }
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://kawaki.co.in/blog/claude-api-cost-per-accepted-enquiry"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kawaki.co.in/blog/claude-api-cost-per-accepted-enquiry#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://kawaki.co.in"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://kawaki.co.in/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Claude API cost control: budget per accepted enquiry",
+              "item": "https://kawaki.co.in/blog/claude-api-cost-per-accepted-enquiry"
+            }
+          ]
+        },
+        {
+          "@id": "https://kawaki.co.in/blog/claude-api-cost-per-accepted-enquiry#faq",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How much do 10,000 tokens cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "There is no single figure without the model, input and output split and applicable billing features. Multiply each category by its current unit rate and add separate charges."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Should I always use a smaller model?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Test it against the same acceptance rules. Compare missed details, manual correction time and cost per accepted output before switching."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What should I check first after a sudden increase?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Compare unique enquiries with total attempts. If attempts rise while enquiries stay flat, inspect retries and duplicate triggers before changing the model."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <meta name="theme-color" content="#23003F" />
+    <link rel="preload" href="/assets/fonts/bricolage-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/bricolage-text.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/site.css?v=449b4f536c" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script>(function(){try{var d=document.documentElement;if(/bot|crawl|spider|slurp|inspectiontool|headless/i.test(navigator.userAgent))return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(sessionStorage.getItem('kw_pl'))return;sessionStorage.setItem('kw_pl','1');d.classList.add('pl-on');}catch(e){}})();</script>
+    <script>
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "yyqy7vt939");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXBT5LVH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0PLHXYHXD"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-X0PLHXYHXD');
+    </script>
+</head>
+<body class="inner">
+    <div class="pl" aria-hidden="true">
+        <div class="pl__mark"><span class="pl__badge"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 6v28M8 13l24 14M8 27l24-14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span class="pl__word">Kawaki Studios</span></div>
+        <p class="pl__meta">Web engineering studio, New Delhi</p>
+    </div>
+    <script>(function(){var d=document.documentElement;if(!d.classList.contains('pl-on'))return;var t0=Date.now(),done=false;function end(){if(done)return;done=true;setTimeout(function(){d.classList.add('pl-out');try{document.dispatchEvent(new Event('kawaki:intro-done'));}catch(e){}setTimeout(function(){d.classList.remove('pl-on','pl-out');},750);},Math.max(0,900-(Date.now()-t0)));}if(document.readyState==='complete')end();else{addEventListener('load',end,{once:true});setTimeout(end,1200);}})();</script>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="pathbar" aria-hidden="true"><span></span></div>
+
+    <header class="nav-wrapper" id="globalNav">
+        <nav aria-label="Primary">
+            <a href="/" class="nav-left" aria-label="Kawaki Studios, home"><span class="logo" aria-hidden="true"></span></a>
+            <a class="nav-center draw" href="mailto:hello@kawaki.co.in">hello@kawaki.co.in</a>
+            <a class="nav-cta btn btn--sm" href="/contact">Start a project<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <button type="button" class="nav-right" id="menuToggleBtn" aria-expanded="false" aria-controls="fullscreenMenu" aria-label="Open menu">
+                <span id="menu-toggle-text">MENU</span>
+                <span id="menu-toggle-icon" aria-hidden="true"><span class="bar bar-top"></span><span class="bar bar-bottom"></span></span>
+            </button>
+        </nav>
+    </header>
+
+    <div class="fullscreen-menu" id="fullscreenMenu" style="display: none; opacity: 0; pointer-events: none;">
+        <div class="menu-overlay-layer"></div>
+        <div class="menu-overlay-layer"></div>
+        <div class="menu-content-wrapper">
+            <span class="span-menu">kawaki</span>
+            <div class="menu-layout">
+                <nav class="menu-col menu-col-left" aria-label="Site">
+                    <div class="main-menu-links" id="mainMenuPrimary">
+                        <ul>
+                            <li data-img="/assets/images/kawaki-home-preview.jpg" data-tag="Home" data-desc="Studio overview and recent work">
+                                <a href="/"><span class="menu-text">Home</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/lms-ecosystem/hero.webp" data-tag="About" data-desc="Who builds your project, and how">
+                                <a href="/about"><span class="menu-text">About</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/bazzaro/hero.webp" data-tag="Services" data-desc="Websites, web apps, Shopify, automation, security">
+                                <a href="/services" id="menuServicesTrigger" class="menu-services-trigger" aria-haspopup="true" aria-expanded="false">
+                                    <span class="menu-text">Services</span>
+                                    <span class="menu-expand-badge" aria-hidden="true">+</span>
+                                </a>
+                            </li>
+                            <li data-img="/assets/images/kawaki-home-preview.jpg" data-tag="Pricing" data-desc="Website care and growth plans">
+                                <a href="/pricing"><span class="menu-text">Pricing</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/nursepass/hero.webp" data-tag="Work" data-desc="Case studies with the full write-up">
+                                <a href="/case-studies"><span class="menu-text">Work</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Journal" data-desc="Notes on engineering, Shopify and AI">
+                                <a href="/blog" aria-current="page"><span class="menu-text">Journal</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/decor-lab/hero.webp" data-tag="Contact" data-desc="Book a 15 minute call">
+                                <a href="/contact"><span class="menu-text">Contact</span></a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="main-menu-services" id="mainMenuServices" style="display: none; opacity: 0;">
+                        <div class="menu-services-topbar">
+                            <button type="button" class="menu-services-back-btn" id="menuServicesBackBtn">
+                                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3.5M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span>Back</span>
+                            </button>
+                            <span class="menu-services-header-title">Services</span>
+                            <a href="/services" class="menu-services-hub-link">All services</a>
+                        </div>
+                        <div class="menu-services-grid">
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Web and commerce</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/kala-design/hero.webp" data-tag="Custom web development" data-desc="Hand-built company and marketing sites"><a href="/services/custom-web-development">Custom web development</a></li>
+                                    <li data-img="/assets/images/case-studies/lms-ecosystem/hero.webp" data-tag="Web applications" data-desc="Portals, dashboards and internal tools"><a href="/services/web-application-development">Web application development</a></li>
+                                    <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Shopify" data-desc="Custom themes and headless storefronts"><a href="/services/shopify-development">Shopify development</a></li>
+                                    <li data-img="/assets/images/case-studies/decor-lab/hero.webp" data-tag="WordPress" data-desc="Lean custom themes"><a href="/services/wordpress-development">WordPress development</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">AI and search</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/pixza/hero.webp" data-tag="AI automation" data-desc="n8n and Make.com workflows"><a href="/services/ai-automation">AI automation</a></li>
+                                    <li data-img="/assets/images/case-studies/kova/hero.webp" data-tag="AI search" data-desc="Being read and cited by AI search tools"><a href="/services/ai-search-optimization">AI search optimization</a></li>
+                                    <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Technical SEO" data-desc="Architecture, URLs and schema"><a href="/technical-seo">Technical SEO</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Security</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/spa-salon/hero.webp" data-tag="Malware removal" data-desc="Hacked WordPress cleanup"><a href="/services/wordpress-malware-removal">WordPress malware removal</a></li>
+                                    <li data-img="/assets/images/case-studies/nursepass/hero.webp" data-tag="Hardening" data-desc="Closing the way in"><a href="/services/website-security-hardening">Website security hardening</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Mobile</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/iptv/hero.webp" data-tag="Mobile apps" data-desc="Flutter, React Native, Swift, Kotlin"><a href="/services/mobile-app-development">Mobile app development</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+                <div class="menu-col menu-col-right">
+                    <div class="menu-preview-card" id="menuPreviewCard" aria-hidden="true">
+                        <div class="menu-preview-img-box">
+                            <img id="menuPreviewImg" src="/assets/images/kawaki-home-preview.jpg" alt="" width="800" height="500" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="menu-preview-meta">
+                            <span class="menu-preview-badge" id="menuPreviewTag">Home</span>
+                            <span class="menu-preview-desc" id="menuPreviewDesc">Studio overview and recent work</span>
+                        </div>
+                    </div>
+                    <div class="menu-info-block">
+                        <a href="/contact" class="menu-cta-button btn">Start a project<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a href="mailto:hello@kawaki.co.in" class="menu-email-link">hello@kawaki.co.in</a>
+                    </div>
+                    <div class="menu-socials-strip">
+                        <span class="socials-title">Follow</span>
+                        <a href="https://instagram.com/kawaki.agency" target="_blank" rel="noopener">Instagram</a>
+                        <a href="https://linkedin.com/company/kawaki-studios" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://twitter.com/kawakistudios" target="_blank" rel="noopener">X (Twitter)</a>
+                        <a href="https://github.com/gusfing/kawaki" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="main" tabindex="-1">
+        <article class="art" aria-labelledby="page-title">
+            <header class="art__head wrap">
+                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Claude API cost control: budget per accepted enquiry</span></li></ol>
+                <p class="art__meta"><span class="art__cat">AI operations</span><span>5 min read</span><span>Published <time datetime="2026-12-31">31 Dec 2026</time></span></p>
+                <h1 class="art__title" id="page-title">Claude API cost control: budget per accepted enquiry</h1>
+                <p class="art__lede">Compare two enquiry workflows using successful handoffs, failed attempts and human review time. Set a spending boundary before scaling.</p>
+                <p class="art__by">By Kawaki Studios</p>
+            </header>
+            <figure class="art__figure wrap">
+                <div class="art__frame"><img src="/assets/images/blog/claude-api-cost-per-accepted-enquiry-cover.webp" srcset="/assets/images/blog/claude-api-cost-per-accepted-enquiry-cover-720.webp 720w, /assets/images/blog/claude-api-cost-per-accepted-enquiry-cover.webp 1376w" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px" alt="What counts as a useful result?: Received to A new enquiry; Processed to A proposed brief; Accepted to Ready for the team" width="1376" height="768" fetchpriority="high" decoding="async" /></div>
+                <figcaption class="art__meta">What counts as a useful result?. Original Kawaki Studios illustration.</figcaption>
+            </figure>
+            <div class="art__layout wrap grid">
+                <aside class="art__aside" aria-label="On this page">
+                    <p class="art__label">On this page</p>
+                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-define-an-accepted-enquiry-before-choosing-a-model">Define an accepted enquiry before choosing a model</a></li><li class="art__toc-l2"><a href="#h-price-the-same-batch-two-ways">Price the same batch two ways</a></li><li class="art__toc-l2"><a href="#h-reconcile-the-bill-with-the-workflow">Reconcile the bill with the workflow</a></li><li class="art__toc-l2"><a href="#h-put-a-limit-where-the-work-starts">Put a limit where the work starts</a></li><li class="art__toc-l2"><a href="#h-frequently-asked-questions">Frequently asked questions</a></li><li class="art__toc-l3"><a href="#h-how-much-do-10-000-tokens-cost">How much do 10,000 tokens cost?</a></li><li class="art__toc-l3"><a href="#h-should-i-always-use-a-smaller-model">Should I always use a smaller model?</a></li><li class="art__toc-l3"><a href="#h-what-should-i-check-first-after-a-sudden-increase">What should I check first after a sudden increase?</a></li></ol>
+                    <p class="art__label">Share</p>
+                    <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Claude%20API%20cost%20control%3A%20budget%20per%20accepted%20enquiry&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fclaude-api-cost-per-accepted-enquiry" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fclaude-api-cost-per-accepted-enquiry" target="_blank" rel="noopener">Share on LinkedIn</a></p>
+                </aside>
+                <div class="art__body prose" id="articleContent">
+                    <p>Control Claude API costs by setting a spending limit and measuring the cost of each result your team accepts. For a lead desk, divide the entire workflow’s model spend, including unsuccessful attempts, by the number of usable briefs. A cheaper call can still leave you paying more per brief.</p>
+<h2 id="h-define-an-accepted-enquiry-before-choosing-a-model">Define an accepted enquiry before choosing a model</h2>
+<p>Imagine a team that receives forms and wants a short sales brief. A useful output names the requested service, retains the buyer’s deadline and flags missing details. If the buyer gives no budget, the correct value is unknown. Inventing a budget fails the review even if the rest reads well.</p>
+<p>Give every incoming enquiry a reference number. Keep attempts separate from results. Three attempts against one enquiry can create at most one accepted brief. Mark each final outcome as accepted without edits, corrected by staff, escalated or failed. Choose one definition for your comparison and do not change it between runs.</p>
+<p>In this example only unedited briefs count as accepted. A corrected brief still has value, but the time spent fixing it belongs in a separate labour calculation.</p>
+<figure>
+<img src="/assets/images/blog/claude-api-cost-per-accepted-enquiry-example.webp" srcset="/assets/images/blog/claude-api-cost-per-accepted-enquiry-example-720.webp 720w, /assets/images/blog/claude-api-cost-per-accepted-enquiry-example.webp 1376w" sizes="(max-width: 760px) 100vw, 760px" width="1376" height="768" loading="lazy" decoding="async" alt="Example: follow 100 enquiries: Incoming enquiries to 100; Usable responses to 75; Accepted briefs to 60" />
+<figcaption>Example: follow 100 enquiries. Original Kawaki Studios illustration.</figcaption>
+</figure><h2 id="h-price-the-same-batch-two-ways">Price the same batch two ways</h2>
+<p>The following numbers are invented for arithmetic, not Anthropic rates or measured client savings. Use the same 100 anonymised enquiries, including incomplete requests and messages in more than one language. Have a reviewer assess outputs without seeing the model name.</p>
+<ul>
+<li><strong>Workflow A:</strong> 100 inputs, 75 usable responses, 60 accepted without changes. Total model spend including retries is $3.60. Each accepted brief costs $0.06.</li>
+<li><strong>Workflow B:</strong> the model spend falls to $3.00, but only 40 briefs pass unchanged. The cost per accepted brief rises to $0.075.</li>
+</ul>
+<p>B costs less for the batch but 25% more for each unedited result. Whether A wins overall depends on what happens to the remaining work. If staff must review every response, measure time for accepted briefs too. Track the minutes spent on exceptions separately, then compare total staff time and model spend for the full batch.</p>
+<p>If no briefs pass, report zero accepted and the actual spend. A zero cost per success would conceal a broken workflow.</p>
+<h2 id="h-reconcile-the-bill-with-the-workflow">Reconcile the bill with the workflow</h2>
+<p>Look up the actual model and processing mode in <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic’s pricing documentation</a>. Track input, output and any applicable cache or tool charges separately. A single price per total token can mislead when the mix changes. If a feature is billed separately, include it once, not both in a reported total and again as an estimate.</p>
+<p>For each attempt record the task reference, workflow version, model, usage counts, completion state and retry reason. Do not put full enquiries or API keys in a cost spreadsheet. Compare totals over the same time zone and billing window. Separate testing from customer traffic so a developer replay does not look like new demand.</p>
+<figure>
+<img src="/assets/images/blog/claude-api-cost-per-accepted-enquiry-test.webp" srcset="/assets/images/blog/claude-api-cost-per-accepted-enquiry-test-720.webp 720w, /assets/images/blog/claude-api-cost-per-accepted-enquiry-test.webp 1376w" sizes="(max-width: 760px) 100vw, 760px" width="1376" height="768" loading="lazy" decoding="async" alt="When spend climbs: More requests to Check duplicates; Longer prompts to Trim old context; More corrections to Review the rubric" />
+<figcaption>When spend climbs. Original Kawaki Studios illustration.</figcaption>
+</figure><h2 id="h-put-a-limit-where-the-work-starts">Put a limit where the work starts</h2>
+<p>Check your organisation’s <a href="https://platform.claude.com/docs/en/api/rate-limits">Claude API limits</a>. Spend limits and request-rate limits solve different problems. A low request rate can still produce an expensive month if each request includes a long conversation. A monthly spending limit can also stop legitimate work once reached.</p>
+<p>For a small pilot, set a batch allowance below the available budget. Reserve a conservative amount for work already in progress before admitting another job. Bound attempts and response length. When the next request cannot fit, save the enquiry for staff rather than repeatedly resubmitting it. A model failure must not become a missing sales lead.</p>
+<p>Test this deliberately on a staging queue with a tiny application allowance. Submit two enquiries at once. Confirm that the second waits when necessary, that both originals are recoverable and that restarting the worker does not bill the completed task again.</p>
+<p>For <a href="/ai-automation-consulting">AI automation consulting</a>, bring an anonymised sample, your acceptance rules and an example your team rejected. Those three inputs make a pilot estimate more meaningful than a token count alone.</p>
+<h2 id="h-frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="h-how-much-do-10-000-tokens-cost">How much do 10,000 tokens cost?</h3>
+<p>There is no single figure without the model, input and output split and applicable billing features. Multiply each category by its current unit rate and add separate charges.</p>
+<h3 id="h-should-i-always-use-a-smaller-model">Should I always use a smaller model?</h3>
+<p>Test it against the same acceptance rules. Compare missed details, manual correction time and cost per accepted output before switching.</p>
+<h3 id="h-what-should-i-check-first-after-a-sudden-increase">What should I check first after a sudden increase?</h3>
+<p>Compare unique enquiries with total attempts. If attempts rise while enquiries stay flat, inspect retries and duplicate triggers before changing the model.</p>
+
+                    <ul class="art__tags" aria-label="Topics"><li>AI operations</li><li>Field Notes</li></ul>
+                    <div class="art__author"><p class="art__label">Written by</p><p><strong>Kawaki Studios</strong> writes for Kawaki Studios, a web engineering studio in New Delhi.</p></div>
+                </div>
+            </div>
+        </article>
+
+        <section class="sec sec--line wrap related" aria-labelledby="next-title" style="margin-top: 0; padding-bottom: var(--space-sec);">
+            <div class="sec-head grid">
+                <h2 class="h2" id="next-title" data-reveal>Keep reading</h2>
+                <div class="sec-head__aside"><a class="draw" href="/blog">All articles<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+            <ul class="bcards">
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/ai-agent-reliability-evaluation">
+                        <span class="bimg"><img src="/assets/images/blog/ai-agent-reliability-evaluation-cover.webp" srcset="/assets/images/blog/ai-agent-reliability-evaluation-cover-720.webp 720w, /assets/images/blog/ai-agent-reliability-evaluation-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>AI Automation</span><span>31 min read</span><span>Published <time datetime="2026-09-24">24 Sep 2026</time></span></span>
+                        <h3 class="bcard__title">AI Agent Reliability: Evaluation, Guardrails, and Failure Recovery</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/openai-api-for-business-automation">
+                        <span class="bimg"><img src="/assets/images/blog/openai-api-for-business-automation-cover.webp" srcset="/assets/images/blog/openai-api-for-business-automation-cover-720.webp 720w, /assets/images/blog/openai-api-for-business-automation-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Artificial Intelligence</span><span>11 min read</span><span>Published <time datetime="2026-12-28">28 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">OpenAI API for Business Automation: Seven Steps</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/ai-vendor-evaluation-checklist-small-business">
+                        <span class="bimg"><img src="/assets/images/blog/ai-vendor-evaluation-checklist-small-business-cover.webp" srcset="/assets/images/blog/ai-vendor-evaluation-checklist-small-business-cover-720.webp 720w, /assets/images/blog/ai-vendor-evaluation-checklist-small-business-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>AI Automation</span><span>12 min read</span><span>Published <time datetime="2026-12-31">31 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">AI Vendor Evaluation Checklist for Small Business</h3>
+                    </a>
+                </li>
+            </ul>
+            <ul class="rows" style="margin-top: clamp(48px, 6vw, 80px);">
+                <li><a class="row svc" href="/services/ai-automation"><h3 class="row__name">AI Automation</h3><span class="svc__desc">The service behind this article</span><svg class="row__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            </ul>
+        </section>
+
+        <section class="finale" id="contact" aria-labelledby="finale-title">
+            <div class="wrap">
+                <div class="grid">
+                    <h2 class="h2 finale__title" id="finale-title">Tell us what you&rsquo;re building.</h2>
+                </div>
+                <ul class="channels">
+                    <li><a class="channel" href="https://wa.me/917678123943?text=Hi%20Kunal%2C%20I%20would%20like%20to%20discuss%20a%20web%20project%20with%20Kawaki%20Studios" target="_blank" rel="noopener"><span class="channel__label">WhatsApp</span><span class="channel__value num">+91 76781 23943</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                    <li><a class="channel" href="mailto:hello@kawaki.co.in"><span class="channel__label">Email</span><span class="channel__value">hello@kawaki.co.in</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                    <li><a class="channel" href="/contact"><span class="channel__label">Call</span><span class="channel__value">Book 15 minutes</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                </ul>
+                <p class="finale__hours">Studio hours are Monday to Sunday, 10:00 to 19:00 IST. In New Delhi it is <time id="studioTime">now</time>.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-foot wrap">
+        <div class="foot-grid grid">
+            <div class="foot-col">
+                <p class="foot-h">Studio</p>
+                <a href="/about">About</a>
+                <a href="/case-studies">Work</a>
+                <a href="/services">Services</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/locations">Locations</a>
+                <a href="/blog">Journal</a>
+                <a href="/contact">Contact</a>
+                <a href="/directory">Directory</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Contact</p>
+                <a href="mailto:hello@kawaki.co.in">hello@kawaki.co.in</a>
+                <a href="tel:+917678123943">+91 76781 23943</a>
+                <a href="https://wa.me/917678123943" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="https://maps.google.com/maps?cid=8378945977778123387" target="_blank" rel="noopener">Google Maps</a>
+                <a href="https://search.google.com/local/writereview?placeid=ChIJFV-Kjwsq6UMRezKnJfn-R3Q" target="_blank" rel="noopener">Review us on Google</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Follow</p>
+                <a href="https://instagram.com/kawaki.agency" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://linkedin.com/company/kawaki-studios" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://twitter.com/kawakistudios" target="_blank" rel="noopener">X (Twitter)</a>
+                <a href="https://github.com/gusfing/kawaki" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Studio address</p>
+                <p>Kawaki Studios<br />New Delhi, India</p>
+                <p>Serving New Delhi, Gurugram, Noida, Faridabad &amp; Ghaziabad</p>
+                <p>Monday to Sunday<br />10:00 to 19:00 IST</p>
+            </div>
+        </div>
+        <span class="foot-mark" aria-hidden="true"></span>
+        <div class="foot-bottom">
+            <p>&copy; 2026 Kawaki Studios</p>
+            <ul class="foot-legal">
+                <li><a href="/privacy-policy">Privacy policy</a></li>
+                <li><a href="/terms-of-service">Terms of service</a></li>
+                <li><a href="/sitemap.xml">Sitemap</a></li>
+                <li><a href="/llms.txt">llms.txt</a></li>
+            </ul>
+            <button type="button" class="footer-back-to-top" id="backToTop">Back to top<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13V3.5M4 7.5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+    </footer>
+
+    <script src="/assets/js/vendor/gsap-3.15.0.min.js" defer></script>
+    <script src="/assets/js/vendor/ScrollTrigger-3.15.0.min.js" defer></script>
+    <script src="/assets/js/vendor/lenis-1.3.25.min.js" defer></script>
+    <script src="/assets/js/main.js?v=20260902_luxury_v6" defer></script>
+    <script src="/assets/js/chatbot.js?v=c085e909be" data-css-v="caaf10d078" defer></script>
+    <script src="/assets/js/site.js?v=7d8e138573" defer></script>
+    <script src="/assets/js/exit-popup.js?v=29074d7c01" defer></script>
+</body>
+</html>
