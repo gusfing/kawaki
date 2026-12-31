@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { execFileSync } = require('child_process');
+const crypto = require('crypto');
 const { marked } = require('marked');
 const sanitizeHtmlLib = require('sanitize-html');
 const { getDb, formatBlogRow, FALLBACK_BLOGS } = require('../lib/db-api-handler.js');
@@ -80,36 +80,6 @@ if (!fs.existsSync(blogDir)) {
   fs.mkdirSync(blogDir, { recursive: true });
 }
 
-let _gitContentDates = null;
-function getGitContentDates() {
-  if (_gitContentDates !== null) return _gitContentDates;
-  _gitContentDates = {};
-  try {
-    const out = execFileSync('git', ['log', '--format=@%aI', '--name-only', '--', 'content/'], {
-      cwd: rootDir,
-      encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024
-    });
-    let currentDate = null;
-    for (const rawLine of out.split(/\r?\n/)) {
-      const line = rawLine.trim();
-      if (!line) continue;
-      if (line.startsWith('@')) {
-        currentDate = line.slice(1).trim();
-      } else if (line.endsWith('.md') && currentDate) {
-        if (!_gitContentDates[line]) {
-          _gitContentDates[line] = { first: currentDate, last: currentDate };
-        } else {
-          _gitContentDates[line].first = currentDate;
-        }
-      }
-    }
-  } catch (e) {
-    /* Git history unavailable (e.g. shallow/non-git build); frontmatter and DB provide dates. */
-  }
-  return _gitContentDates;
-}
-
 function toIsoDate(val, fallback) {
   if (val === undefined || val === null || val === '') return fallback;
   let d;
@@ -122,12 +92,43 @@ function toIsoDate(val, fallback) {
   return Number.isNaN(d.getTime()) ? fallback : d.toISOString();
 }
 
+
+// Track reader-visible editorial data, not just the body or a build timestamp.
+// A real edit must update the accepted ledger in the same source commit.
+const EDITORIAL_FIELDS = ['title','seoTitle','excerpt','seoDescription','content','author',
+  'featuredImage','featuredImageAlt','featuredImageCaption','featuredImageWidth',
+  'featuredImageHeight','featuredImageSource','featuredImageLicense','tags','citations',
+  'takeaways','relatedSlugs'];
+function articleEditorialDigest(article) {
+  return crypto.createHash('sha256').update(JSON.stringify(
+    Object.fromEntries(EDITORIAL_FIELDS.map(k => [k, article[k] ?? null]))
+  )).digest('hex');
+}
+function recordEditorialUpdate(previous, article, verifiedModified, evidence) {
+  const digest = articleEditorialDigest(article);
+  const nextDate = toIsoDate(verifiedModified, null);
+  const previousDate = toIsoDate(previous?.modified, null);
+  if (!previous || !toIsoDate(previous.published, null) || !previousDate ||
+      !nextDate || nextDate <= previousDate || digest === previous.editorialSha256 || digest === previous.alternateEditorialSha256 ||
+      !String(evidence || '').trim()) {
+    throw new Error('A real editorial edit requires a new digest, a verified newer modification date, and evidence');
+  }
+  const { alternateEditorialSha256, ...accepted } = previous;
+  return { ...accepted, modified: nextDate, editorialSha256: digest,
+    bodySha256: crypto.createHash('sha256').update(String(article.content || '').trim()).digest('hex'),
+    evidence: String(evidence).trim() };
+}
+
 // 1. Deterministic Article Loader (DB priority -> Fallback merge)
 function getPublishedArticles(options = {}) {
   const articlesMap = new Map();
   const contentDirectory = options.contentDir || path.resolve(rootDir, 'content');
   const vercelPath = options.vercelFile || path.join(rootDir, 'vercel.json');
   const fallbackList = options.fallbackBlogs !== undefined ? options.fallbackBlogs : FALLBACK_BLOGS;
+  // The date ledger is based on verified prior releases, not filesystem mtime.
+  const ledgerPath = path.join(rootDir, 'data', 'blog-date-ledger.json');
+  const dateLedger = options.dateLedger !== undefined ? options.dateLedger :
+    (options.contentDir ? {} : fs.existsSync(ledgerPath) ? JSON.parse(fs.readFileSync(ledgerPath, 'utf8')) : {});
 
   // Load fallback inventory first as base
   if (Array.isArray(fallbackList)) {
@@ -153,6 +154,7 @@ function getPublishedArticles(options = {}) {
       }
     }
   } catch (err) {
+    if (err.message === 'Invalid persisted blog date') throw err;
     console.warn('[Build Blog] DB load note (using fallback):', err.message);
   }
 
@@ -183,7 +185,7 @@ function getPublishedArticles(options = {}) {
         }
         if (slug && !blockedSlugs.has(slug)) {
           const existing = articlesMap.get(slug);
-          const gitDates = getGitContentDates()[`content/${f}`] || {};
+          const knownDate = dateLedger[slug];
           let tags = ['Web Development'];
           if (meta.tags) {
             if (Array.isArray(meta.tags)) tags = meta.tags;
@@ -193,18 +195,15 @@ function getPublishedArticles(options = {}) {
             ? meta.takeaways
             : (existing ? existing.takeaways : undefined);
           const createdAt = toIsoDate(
-            meta.date || meta.publishedAt || meta.createdAt || (existing && existing.createdAt) || meta.scheduledDate || gitDates.first,
-            '2026-09-01T09:00:00.000Z'
+            (knownDate && knownDate.published) || meta.date || meta.publishedAt || meta.createdAt || (existing && existing.createdAt) || meta.scheduledDate,
+            null
           );
-          const existingUpdated = existing && existing.updatedAt ? toIsoDate(existing.updatedAt, null) : null;
-          const gitLast = gitDates.last ? toIsoDate(gitDates.last, null) : null;
-          const rawModified = meta.updated || meta.updatedAt || meta.modified || meta.lastModified ||
-            [existingUpdated, gitLast].filter(Boolean).sort().pop() ||
-            createdAt;
-          let updatedAt = toIsoDate(rawModified, createdAt);
-          if (new Date(updatedAt).getTime() < new Date(createdAt).getTime()) {
-            updatedAt = createdAt;
+          const rawModified = meta.updated || meta.updatedAt || meta.modified || meta.lastModified;
+          const explicitModified = toIsoDate(rawModified, null);
+          if (rawModified && !explicitModified) {
+            throw new Error(`Date ledger validation: invalid modification date for ${slug}`);
           }
+          const updatedAt = explicitModified || createdAt;
           publishedMdArticles.push({
             id: meta.id || (existing ? existing.id : `art_${slug.replace(/[^a-z0-9]/gi, '_')}`),
             title: meta.title || (existing ? existing.title : slug),
@@ -232,6 +231,7 @@ function getPublishedArticles(options = {}) {
           });
         }
       } catch (err) {
+        if (err.message.startsWith('Date ledger validation:')) throw err;
         console.warn(`[Build Blog] Error reading markdown ${f}:`, err.message);
       }
     }
@@ -248,6 +248,34 @@ function getPublishedArticles(options = {}) {
   }
   for (const art of publishedMdArticles) {
     articlesMap.set(art.slug, art);
+  }
+
+  // DB/fallback records must use their recorded publication dates; never date an
+  // undated article to build time. The verified ledger also covers historical DB rows.
+  for (const [slug, art] of articlesMap.entries()) {
+    const known = dateLedger[slug];
+    const created = toIsoDate(known?.published || art.createdAt, null);
+    if (!created) throw new Error(`Published article ${slug} has no verified publication date`);
+    if (known) {
+      const modified = toIsoDate(known.modified, null);
+      if (!modified || modified < created || !known.editorialSha256) {
+        throw new Error(`Date ledger validation: invalid or incomplete accepted record for ${slug}`);
+      }
+      const editorial = articleEditorialDigest(art);
+      if (editorial !== known.editorialSha256 && editorial !== known.alternateEditorialSha256) {
+        throw new Error(`Date ledger validation: changed article ${slug} needs an accepted edited digest and a verified explicit updated date before publication`);
+      }
+      // A timestamp-only change must never make an undisturbed article look newly edited.
+      art.updatedAt = modified;
+    } else {
+      const explicit = art.updatedAt == null ? created : toIsoDate(art.updatedAt, null);
+      if (!explicit || explicit < created) {
+        throw new Error(`Date ledger validation: invalid modification date for new article ${slug}`);
+      }
+      art.updatedAt = explicit;
+    }
+    art.createdAt = created;
+
   }
 
   // Deterministic sort: createdAt descending, tie-break by slug
@@ -570,6 +598,8 @@ if (require.main === module) {
 
 module.exports = {
   getPublishedArticles,
+  articleEditorialDigest,
+  recordEditorialUpdate,
   reconcileStaleArticles,
   renderMarkdown,
   sanitizeHtml,
