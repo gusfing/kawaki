@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content="Kawaki Blog Engine" />
+    <title>Web App Development Agency: Architecture and Scoping | Kawaki Studios</title>
+    <meta name="description" content="Scope a web app build, choose architecture that ages well, and vet an agency on security, backups, and handover. US and India context included." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://kawaki.co.in/blog/web-app-development-agency-architecture-and-scoping" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://kawaki.co.in/blog/web-app-development-agency-architecture-and-scoping" />
+    <meta property="og:title" content="Web App Development Agency: Architecture and Scoping | Kawaki Studios" />
+    <meta property="og:description" content="Scope a web app build, choose architecture that ages well, and vet an agency on security, backups, and handover. US and India context included." />
+    <meta property="og:site_name" content="Kawaki Studios" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://kawaki.co.in/assets/images/blog/web-app-development-agency-architecture-and-scoping-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@kawakistudios" />
+    <meta name="twitter:title" content="Web App Development Agency: Architecture and Scoping | Kawaki Studios" />
+    <meta name="twitter:description" content="Scope a web app build, choose architecture that ages well, and vet an agency on security, backups, and handover. US and India context included." />
+    <meta name="twitter:image" content="https://kawaki.co.in/assets/images/blog/web-app-development-agency-architecture-and-scoping-cover.jpg" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://kawaki.co.in/blog/web-app-development-agency-architecture-and-scoping#article",
+          "headline": "Web App Development Agency: Architecture and Scoping",
+          "description": "Scope a web app build, choose architecture that ages well, and vet an agency on security, backups, and handover. US and India context included.",
+          "image": "https://kawaki.co.in/assets/images/blog/web-app-development-agency-architecture-and-scoping-cover.jpg",
+          "inLanguage": "en",
+          "datePublished": "2026-12-17T04:32:44.632Z",
+          "dateModified": "2026-12-17T04:32:44.632Z",
+          "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [
+              "#page-title",
+              ".art__lede",
+              "#articleContent > p:first-of-type"
+            ]
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://kawaki.co.in/about#founder",
+            "name": "Kunal Sharma",
+            "url": "https://kawaki.co.in/about",
+            "jobTitle": "Founder",
+            "worksFor": {
+              "@type": "Organization",
+              "@id": "https://kawaki.co.in/#organization",
+              "name": "Kawaki Studios"
+            }
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://kawaki.co.in/#organization",
+            "name": "Kawaki Studios",
+            "url": "https://kawaki.co.in",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://kawaki.co.in/assets/images/kawaki-logo.png",
+              "width": 192,
+              "height": 192
+            }
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://kawaki.co.in/blog/web-app-development-agency-architecture-and-scoping"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kawaki.co.in/blog/web-app-development-agency-architecture-and-scoping#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://kawaki.co.in"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://kawaki.co.in/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Web App Development Agency: Architecture and Scoping",
+              "item": "https://kawaki.co.in/blog/web-app-development-agency-architecture-and-scoping"
+            }
+          ]
+        },
+        {
+          "@id": "https://kawaki.co.in/blog/web-app-development-agency-architecture-and-scoping#faq",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How much does a web app cost in the US versus India?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Cost follows scope, not geography alone. Roles, integrations, migration, and admin tooling drive most of the effort. US agencies usually carry higher blended rates because of local salaries and overhead. Indian studios usually quote lower blended rates, with the widest gap on long, well specified builds. Compare total cost including your own review time. Kawaki Studios publishes engagement details on the pricing page rather than quoting a fixed figure here."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Should the agency own our cloud account?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The account, domain, and billing should be in your name, with the agency added as a collaborator. You keep visibility into spend and can revoke access cleanly. If the agency insists on holding ownership, treat that as a warning sign."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do we know the architecture will not need a rewrite in a year?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Look for signals rather than promises: versioned migrations, tests on critical paths, a documented API contract, a single deployable unit, and instructions that let a new developer run the app locally. If those exist, growth usually means extending the design. If they do not, a rewrite is likely regardless of what the proposal says. Explore Kawaki Studios engineering services or discuss your architecture roadmap with our New Delhi team."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <meta name="theme-color" content="#23003F" />
+    <link rel="preload" href="/assets/fonts/bricolage-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/bricolage-text.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/site.css?v=449b4f536c" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script>(function(){try{var d=document.documentElement;if(/bot|crawl|spider|slurp|inspectiontool|headless/i.test(navigator.userAgent))return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(sessionStorage.getItem('kw_pl'))return;sessionStorage.setItem('kw_pl','1');d.classList.add('pl-on');}catch(e){}})();</script>
+    <script>
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "yyqy7vt939");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXBT5LVH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0PLHXYHXD"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-X0PLHXYHXD');
+    </script>
+</head>
+<body class="inner">
+    <div class="pl" aria-hidden="true">
+        <div class="pl__mark"><span class="pl__badge"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 6v28M8 13l24 14M8 27l24-14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span class="pl__word">Kawaki Studios</span></div>
+        <p class="pl__meta">Web engineering studio, New Delhi</p>
+    </div>
+    <script>(function(){var d=document.documentElement;if(!d.classList.contains('pl-on'))return;var t0=Date.now(),done=false;function end(){if(done)return;done=true;setTimeout(function(){d.classList.add('pl-out');try{document.dispatchEvent(new Event('kawaki:intro-done'));}catch(e){}setTimeout(function(){d.classList.remove('pl-on','pl-out');},750);},Math.max(0,900-(Date.now()-t0)));}if(document.readyState==='complete')end();else{addEventListener('load',end,{once:true});setTimeout(end,1200);}})();</script>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="pathbar" aria-hidden="true"><span></span></div>
+
+    <header class="nav-wrapper" id="globalNav">
+        <nav aria-label="Primary">
+            <a href="/" class="nav-left" aria-label="Kawaki Studios, home"><span class="logo" aria-hidden="true"></span></a>
+            <a class="nav-center draw" href="mailto:hello@kawaki.co.in">hello@kawaki.co.in</a>
+            <a class="nav-cta btn btn--sm" href="/contact">Start a project<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <button type="button" class="nav-right" id="menuToggleBtn" aria-expanded="false" aria-controls="fullscreenMenu" aria-label="Open menu">
+                <span id="menu-toggle-text">MENU</span>
+                <span id="menu-toggle-icon" aria-hidden="true"><span class="bar bar-top"></span><span class="bar bar-bottom"></span></span>
+            </button>
+        </nav>
+    </header>
+
+    <div class="fullscreen-menu" id="fullscreenMenu" style="display: none; opacity: 0; pointer-events: none;">
+        <div class="menu-overlay-layer"></div>
+        <div class="menu-overlay-layer"></div>
+        <div class="menu-content-wrapper">
+            <span class="span-menu">kawaki</span>
+            <div class="menu-layout">
+                <nav class="menu-col menu-col-left" aria-label="Site">
+                    <div class="main-menu-links" id="mainMenuPrimary">
+                        <ul>
+                            <li data-img="/assets/images/kawaki-home-preview.jpg" data-tag="Home" data-desc="Studio overview and recent work">
+                                <a href="/"><span class="menu-text">Home</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/lms-ecosystem/hero.webp" data-tag="About" data-desc="Who builds your project, and how">
+                                <a href="/about"><span class="menu-text">About</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/bazzaro/hero.webp" data-tag="Services" data-desc="Websites, web apps, Shopify, automation, security">
+                                <a href="/services" id="menuServicesTrigger" class="menu-services-trigger" aria-haspopup="true" aria-expanded="false">
+                                    <span class="menu-text">Services</span>
+                                    <span class="menu-expand-badge" aria-hidden="true">+</span>
+                                </a>
+                            </li>
+                            <li data-img="/assets/images/kawaki-home-preview.jpg" data-tag="Pricing" data-desc="Website care and growth plans">
+                                <a href="/pricing"><span class="menu-text">Pricing</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/nursepass/hero.webp" data-tag="Work" data-desc="Case studies with the full write-up">
+                                <a href="/case-studies"><span class="menu-text">Work</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Journal" data-desc="Notes on engineering, Shopify and AI">
+                                <a href="/blog" aria-current="page"><span class="menu-text">Journal</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/decor-lab/hero.webp" data-tag="Contact" data-desc="Book a 15 minute call">
+                                <a href="/contact"><span class="menu-text">Contact</span></a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="main-menu-services" id="mainMenuServices" style="display: none; opacity: 0;">
+                        <div class="menu-services-topbar">
+                            <button type="button" class="menu-services-back-btn" id="menuServicesBackBtn">
+                                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3.5M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span>Back</span>
+                            </button>
+                            <span class="menu-services-header-title">Services</span>
+                            <a href="/services" class="menu-services-hub-link">All services</a>
+                        </div>
+                        <div class="menu-services-grid">
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Web and commerce</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/kala-design/hero.webp" data-tag="Custom web development" data-desc="Hand-built company and marketing sites"><a href="/services/custom-web-development">Custom web development</a></li>
+                                    <li data-img="/assets/images/case-studies/lms-ecosystem/hero.webp" data-tag="Web applications" data-desc="Portals, dashboards and internal tools"><a href="/services/web-application-development">Web application development</a></li>
+                                    <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Shopify" data-desc="Custom themes and headless storefronts"><a href="/services/shopify-development">Shopify development</a></li>
+                                    <li data-img="/assets/images/case-studies/decor-lab/hero.webp" data-tag="WordPress" data-desc="Lean custom themes"><a href="/services/wordpress-development">WordPress development</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">AI and search</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/pixza/hero.webp" data-tag="AI automation" data-desc="n8n and Make.com workflows"><a href="/services/ai-automation">AI automation</a></li>
+                                    <li data-img="/assets/images/case-studies/kova/hero.webp" data-tag="AI search" data-desc="Being read and cited by AI search tools"><a href="/services/ai-search-optimization">AI search optimization</a></li>
+                                    <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Technical SEO" data-desc="Architecture, URLs and schema"><a href="/technical-seo">Technical SEO</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Security</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/spa-salon/hero.webp" data-tag="Malware removal" data-desc="Hacked WordPress cleanup"><a href="/services/wordpress-malware-removal">WordPress malware removal</a></li>
+                                    <li data-img="/assets/images/case-studies/nursepass/hero.webp" data-tag="Hardening" data-desc="Closing the way in"><a href="/services/website-security-hardening">Website security hardening</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Mobile</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/iptv/hero.webp" data-tag="Mobile apps" data-desc="Flutter, React Native, Swift, Kotlin"><a href="/services/mobile-app-development">Mobile app development</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+                <div class="menu-col menu-col-right">
+                    <div class="menu-preview-card" id="menuPreviewCard" aria-hidden="true">
+                        <div class="menu-preview-img-box">
+                            <img id="menuPreviewImg" src="/assets/images/kawaki-home-preview.jpg" alt="" width="800" height="500" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="menu-preview-meta">
+                            <span class="menu-preview-badge" id="menuPreviewTag">Home</span>
+                            <span class="menu-preview-desc" id="menuPreviewDesc">Studio overview and recent work</span>
+                        </div>
+                    </div>
+                    <div class="menu-info-block">
+                        <a href="/contact" class="menu-cta-button btn">Start a project<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a href="mailto:hello@kawaki.co.in" class="menu-email-link">hello@kawaki.co.in</a>
+                    </div>
+                    <div class="menu-socials-strip">
+                        <span class="socials-title">Follow</span>
+                        <a href="https://instagram.com/kawaki.agency" target="_blank" rel="noopener">Instagram</a>
+                        <a href="https://linkedin.com/company/kawaki-studios" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://twitter.com/kawakistudios" target="_blank" rel="noopener">X (Twitter)</a>
+                        <a href="https://github.com/gusfing/kawaki" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="main" tabindex="-1">
+        <article class="art" aria-labelledby="page-title">
+            <header class="art__head wrap">
+                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Web App Development Agency: Architecture and Scoping</span></li></ol>
+                <p class="art__meta"><span class="art__cat">Web Architecture</span><span>10 min read</span><span>Published <time datetime="2026-12-17">17 Dec 2026</time></span></p>
+                <h1 class="art__title" id="page-title">Web App Development Agency: Architecture and Scoping</h1>
+                <p class="art__lede">Scope a web app build, choose architecture that ages well, and vet an agency on security, backups, and handover. US and India context included.</p>
+                <p class="art__by">By <a href="/about">Kunal Sharma</a></p>
+            </header>
+            <figure class="art__figure wrap">
+                <div class="art__frame"><img src="/assets/images/blog/web-app-development-agency-architecture-and-scoping-cover.webp" srcset="/assets/images/blog/web-app-development-agency-architecture-and-scoping-cover-720.webp 720w, /assets/images/blog/web-app-development-agency-architecture-and-scoping-cover.webp 1376w" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px" alt="Web App Development Agency: Architecture and Scoping" width="1376" height="768" fetchpriority="high" decoding="async" /></div>
+                
+            </figure>
+            <div class="art__layout wrap grid">
+                <aside class="art__aside" aria-label="On this page">
+                    <p class="art__label">On this page</p>
+                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-what-a-web-app-development-agency-actually-owns">What a Web App Development Agency Actually Owns</a></li><li class="art__toc-l2"><a href="#h-scoping-decisions-that-set-the-budget">Scoping Decisions That Set the Budget</a></li><li class="art__toc-l2"><a href="#h-architecture-choices-that-survive-year-two">Architecture Choices That Survive Year Two</a></li><li class="art__toc-l2"><a href="#h-security-backups-and-handover">Security, Backups, and Handover</a></li><li class="art__toc-l2"><a href="#h-evaluation-criteria-and-launch-checklist">Evaluation Criteria and Launch Checklist</a></li><li class="art__toc-l2"><a href="#h-frequently-asked-questions">Frequently Asked Questions</a></li><li class="art__toc-l3"><a href="#h-how-much-does-a-web-app-cost-in-the-us-versus-india">How much does a web app cost in the US versus India?</a></li><li class="art__toc-l3"><a href="#h-should-the-agency-own-our-cloud-account">Should the agency own our cloud account?</a></li><li class="art__toc-l3"><a href="#h-how-do-we-know-the-architecture-will-not-need-a-rewrite-in-a-year">How do we know the architecture will not need a rewrite in a year?</a></li></ol>
+                    <p class="art__label">Share</p>
+                    <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Web%20App%20Development%20Agency%3A%20Architecture%20and%20Scoping&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fweb-app-development-agency-architecture-and-scoping" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fweb-app-development-agency-architecture-and-scoping" target="_blank" rel="noopener">Share on LinkedIn</a></p>
+                </aside>
+                <div class="art__body prose" id="articleContent">
+                    <p>A web app development agency is usually hired at the moment a founder has a validated problem and no settled build plan. That gap is where budgets quietly expand. The agency is not only writing code; it is deciding what gets built first, what gets deferred, and which technical choices will be expensive to reverse. This guide covers the scoping and architecture questions worth settling before a contract is signed, with notes for teams hiring in the US and in India.</p><h2 id="h-what-a-web-app-development-agency-actually-owns">What a Web App Development Agency Actually Owns</h2>
+<p>A web app development agency can be engaged in three broad ways, and the contract type changes who carries the risk.</p><p>Staff augmentation adds developers to your existing team. You keep architectural control and the agency supplies capacity. This works when you already have a technical lead who reviews code daily. It fails when nobody internal can judge the output, because you are paying for hours without a quality filter.</p><p>Fixed scope delivery hands the agency a defined feature list and a deadline. The agency carries estimation risk, so it prices in uncertainty. Change requests become a separate negotiation. This suits well understood products such as an internal dashboard or a booking flow with stable requirements.</p><p>Product partnership treats the agency as a standing engineering team across several milestones. Scope is set per sprint, and priorities can move. You pay for ongoing capacity rather than a fixed outcome.</p><p>Whichever model you choose, confirm what you actually receive at the end. A serious engagement leaves you with the Git repository and full commit history, separate development, staging, and production environments, database migration files, environment variable documentation, and a written runbook for deploys and rollbacks. Ask who owns the cloud account, the domain registrar, the DNS records, and the email sending service. These should be in your name from day one, with the agency added as a collaborator.</p><p>Kawaki Studios works from a centralized engineering studio in New Delhi and collaborates remotely, using milestone sprints, shared Git repositories, and staging environments. That model suits founders who want direct access to the developers writing the code rather than an account manager relaying messages.</p><p>Ownership is the first thing to verify and the easiest to forget. If the agency holds the accounts, leaving later means rebuilding access under pressure.</p><h2 id="h-scoping-decisions-that-set-the-budget">Scoping Decisions That Set the Budget</h2>
+<p>Most budget overruns start in scoping, not in coding. A feature list written as nouns, such as dashboard, notifications, or reports, hides the decisions that drive effort.</p><p>Write the scope as behaviors. For each item, state the user role, the trigger, the data touched, and the failure case. A line like admin can export orders to CSV, filtered by date range, capped at 50,000 rows, with a progress indicator, is estimable. A single word like reporting is not.</p><p>The variables that move cost most:</p><ul>
+<li>Roles and permissions. One role is simple. Five roles with per record visibility rules can double the work in every screen.</li>
+<li>Integrations. Each external API adds authentication, error handling, retry logic, and a sandbox to test against. Count them explicitly.</li>
+<li>Data migration. Moving existing records into a new schema is often underestimated. Ask for a sample of the real data and a written field mapping.</li>
+<li>Notifications. Email, SMS, and in-app messages each need templates, delivery tracking, and a way to handle failures.</li>
+<li>Admin tooling. Internal screens are rarely in the demo but always in production.</li>
+<li>Compliance and retention. If you handle health or payment data, say so before the estimate, not after.</li>
+</ul><p>Decide early between fixed price and sprint based billing. Fixed price gives budget certainty but freezes scope. Sprint billing absorbs change but requires you to manage priorities weekly. For a first release with unresolved requirements, sprint billing usually produces less friction.</p><p>Cost structure differs by market. US agencies typically carry higher blended rates because of local salaries, benefits, and sales overhead. Indian studios usually quote lower blended rates, and the gap is largest on long, well specified builds. The gap narrows when a project needs heavy real time collaboration across time zones or onsite discovery. Compare total cost including your own review time, not hourly rate alone.</p><p>Change control deserves a sentence in the contract: how a new request is estimated, who approves it, and how it lands in the next sprint.</p><figure>
+  <img src="/assets/images/blog/web-app-development-agency-architecture-and-scoping-scoping-workshop-whiteboard.webp" srcset="/assets/images/blog/web-app-development-agency-architecture-and-scoping-scoping-workshop-whiteboard-720.webp 720w, /assets/images/blog/web-app-development-agency-architecture-and-scoping-scoping-workshop-whiteboard.webp 1280w" sizes="(max-width: 760px) 100vw, 760px" alt="Two engineers sketching data flow boxes and arrows on a whiteboard during a scoping session" width="1280" height="848" loading="lazy" decoding="async" />
+  <figcaption>Scoping artifacts should be concrete enough to estimate against. Photo by <a href="https://unsplash.com/photos/a-man-standing-in-front-of-a-white-board-4wSnhAT8d9g" target="_blank" rel="noopener noreferrer">Walls.io</a> on <a href="https://unsplash.com/photos/a-man-standing-in-front-of-a-white-board-4wSnhAT8d9g" target="_blank" rel="noopener noreferrer">Unsplash</a> (Unsplash License).</figcaption>
+</figure><h2 id="h-architecture-choices-that-survive-year-two">Architecture Choices That Survive Year Two</h2>
+<p>Architecture decisions are cheap to make early and expensive to reverse. The goal is not the most advanced design; it is the simplest design that survives growth in users, data, and team size.</p><p>Start with a single deployable application. A Next.js and React front end with a Node.js or Python backend, or Next.js server routes for smaller products, covers most first releases. Split into separate services only when a specific constraint forces it: a workload that needs independent scaling, a team boundary that is already real, or a runtime that cannot share the main deploy. Premature service splits multiply deploys, logging, and failure modes.</p><p>Pick the database on data shape, not fashion. PostgreSQL handles relational data, transactions, and reporting queries well. SQLite is a reasonable choice for single server internal tools and prototypes with low write concurrency. Whatever you choose, insist on versioned migrations in the repository so any environment can be rebuilt from scratch.</p><p>Define the API contract before parallel work begins. REST endpoints with documented request and response shapes, plus webhooks for outbound events, are enough for most products. Write the contract into the repo and treat changes to it as reviewable events.</p><p>Handle background work explicitly. Email sends, file processing, and third party syncs should not run inside a request a user is waiting on. For low volume, an automation tool such as n8n or Make.com can cover scheduled jobs. For higher volume, a queue worker inside your own codebase is easier to monitor.</p><p>Add feature flags for anything risky. A flag lets you ship code without exposing it, which shortens the gap between merge and release.</p><p>Finally, decide what you will observe. Structured logs, error tracking, and one dashboard for request latency and error rate are the minimum. Without them, every incident becomes guesswork.</p><h2 id="h-security-backups-and-handover">Security, Backups, and Handover</h2>
+<p>Security work is mostly discipline, not tooling. The checks below catch the failures that appear in real projects.</p><p>Authentication. Prefer established session handling or a maintained auth library over custom token code. Store passwords with a current hashing algorithm, enforce a minimum length, and add rate limiting to login and password reset.</p><p>Authorization. Check permissions on the server for every request, not only in the interface. Hiding a button is not access control.</p><p>Secrets. Keep credentials in environment variables or a managed secret store, never in the repository. Rotate any key that has been pasted into a chat or a ticket.</p><p>Dependencies. Enable automated update alerts and patch critical issues within a defined window. An unpatched framework is a common route into a small app.</p><p>Backups. A backup you have never restored is a guess. Run a restore into a clean environment before launch, and record how long it took. Define two numbers with your agency: how much data you can afford to lose, and how long you can be offline. Test against those numbers quarterly.</p><p>Least privilege. Give each service and each developer only the access it needs. Separate production credentials from staging credentials.</p><p>Handover. Before the final invoice, require a walkthrough recorded on video, a runbook covering deploy, rollback, and common failures, transfer of all account ownership, and a list of every third party service with its purpose and cost. Confirm that a new developer can clone the repository and run the app locally using only the written instructions.</p><figure>
+  <img src="/assets/images/blog/web-app-development-agency-architecture-and-scoping-code-review-pull-request.webp" srcset="/assets/images/blog/web-app-development-agency-architecture-and-scoping-code-review-pull-request-720.webp 720w, /assets/images/blog/web-app-development-agency-architecture-and-scoping-code-review-pull-request.webp 1280w" sizes="(max-width: 760px) 100vw, 760px" alt="Developer reviewing a pull request diff on a laptop in a dim office" width="1280" height="928" loading="lazy" decoding="async" />
+  <figcaption>Handover quality shows up in commit history and review notes. Source: Crew crew via <a href="https://commons.wikimedia.org/wiki/File:Programmer_at_work_(Unsplash).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> (CC0).</figcaption>
+</figure><h2 id="h-evaluation-criteria-and-launch-checklist">Evaluation Criteria and Launch Checklist</h2>
+<p>Use the same evidence for every agency you shortlist. Portfolios show finished screens; they do not show how a team behaves when a migration fails at an awkward hour.</p><p>Ask for a code sample from a past project, with client permission, and have a senior developer review it for tests, naming, and error handling. Ask how they handle a production incident: who is paged, what the rollback path is, and how the post incident write up is shared. Ask what happens if a key developer leaves mid project. A web application development company that answers these with specifics is usually safer than one with a larger portfolio and vague answers.</p><table>
+<thead>
+<tr>
+<th>Engagement model</th>
+<th>Budget certainty</th>
+<th>Scope flexibility</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Staff augmentation</td>
+<td>Low, billed per hour</td>
+<td>High</td>
+<td>Teams with an internal technical lead</td>
+</tr>
+<tr>
+<td>Fixed scope</td>
+<td>High</td>
+<td>Low</td>
+<td>Stable requirements, defined launch</td>
+</tr>
+<tr>
+<td>Product partnership</td>
+<td>Medium, per sprint</td>
+<td>High</td>
+<td>Products still finding their shape</td>
+</tr>
+</tbody></table><p>Launch checklist:</p><ul>
+<li>Repository, environments, and cloud account in your name</li>
+<li>Written scope covering behaviors, roles, and failure cases</li>
+<li>Migration files committed and tested on a clean database</li>
+<li>Backup restore performed and timed against your targets</li>
+<li>Runbook and recorded walkthrough delivered</li>
+<li>Third party services listed with owner, purpose, and recurring cost</li>
+<li>Access handover verified by a second developer</li>
+<li>Monitoring and error tracking active before launch</li>
+</ul><p>If you want help turning a rough product idea into an estimable scope, review our web application development services at /services/web-application-development, check /pricing, or /contact to start a conversation. Founders comparing firms may find /blog/what-to-prepare-before-hiring-web-development-agency useful, and teams weighing location can read /blog/how-to-outsource-web-development-to-india.</p><h2 id="h-frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="h-how-much-does-a-web-app-cost-in-the-us-versus-india">How much does a web app cost in the US versus India?</h3>
+<p>Cost follows scope, not geography alone. Roles, integrations, migration, and admin tooling drive most of the effort. US agencies usually carry higher blended rates because of local salaries and overhead. Indian studios usually quote lower blended rates, with the widest gap on long, well specified builds. Compare total cost including your own review time. Kawaki Studios publishes engagement details on the pricing page rather than quoting a fixed figure here.</p>
+<h3 id="h-should-the-agency-own-our-cloud-account">Should the agency own our cloud account?</h3>
+<p>No. The account, domain, and billing should be in your name, with the agency added as a collaborator. You keep visibility into spend and can revoke access cleanly. If the agency insists on holding ownership, treat that as a warning sign.</p>
+<h3 id="h-how-do-we-know-the-architecture-will-not-need-a-rewrite-in-a-year">How do we know the architecture will not need a rewrite in a year?</h3>
+<p>Look for signals rather than promises: versioned migrations, tests on critical paths, a documented API contract, a single deployable unit, and instructions that let a new developer run the app locally. If those exist, growth usually means extending the design. If they do not, a rewrite is likely regardless of what the proposal says.</p>
+<p>Explore Kawaki Studios <a href="/services/web-application-development">engineering services</a> or <a href="/solutions/ai-saas-mvp-development">discuss your architecture roadmap</a> with our New Delhi team.</p>
+
+                    <ul class="art__tags" aria-label="Topics"><li>Web Architecture</li><li>Project Scoping</li><li>Agency Selection</li></ul>
+                    <div class="art__author"><p class="art__label">Written by</p><p><strong><a href="/about">Kunal Sharma</a></strong> founded Kawaki Studios in New Delhi and leads its engineering. He writes about the systems the studio designs and builds for clients.</p></div>
+                </div>
+            </div>
+        </article>
+
+        <section class="sec sec--line wrap related" aria-labelledby="next-title" style="margin-top: 0; padding-bottom: var(--space-sec);">
+            <div class="sec-head grid">
+                <h2 class="h2" id="next-title" data-reveal>Keep reading</h2>
+                <div class="sec-head__aside"><a class="draw" href="/blog">All articles<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+            <ul class="bcards">
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/shopify-apps-vs-custom-integrations-how-to-choose">
+                        <span class="bimg"><img src="/assets/images/blog/shopify-apps-vs-custom-integrations-how-to-choose-cover.webp" srcset="/assets/images/blog/shopify-apps-vs-custom-integrations-how-to-choose-cover-720.webp 720w, /assets/images/blog/shopify-apps-vs-custom-integrations-how-to-choose-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Shopify</span><span>11 min read</span><span>Published <time datetime="2026-12-31">31 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">Shopify Apps vs Custom Integrations: How to Choose</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/integrating-shopify-with-erp-crm-inventory-systems">
+                        <span class="bimg"><img src="/assets/images/blog/integrating-shopify-with-erp-crm-inventory-systems-cover.webp" srcset="/assets/images/blog/integrating-shopify-with-erp-crm-inventory-systems-cover-720.webp 720w, /assets/images/blog/integrating-shopify-with-erp-crm-inventory-systems-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Shopify</span><span>10 min read</span><span>Published <time datetime="2026-12-30">30 Dec 2026</time></span><span>Edited <time datetime="2026-12-31">31 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">Shopify ERP CRM Integration: A Practical Guide</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/ai-automation-agency-guide">
+                        <span class="bimg"><img src="/assets/images/blog/ai-automation-agency-guide-cover.webp" srcset="/assets/images/blog/ai-automation-agency-guide-cover-720.webp 720w, /assets/images/blog/ai-automation-agency-guide-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>AI Automation</span><span>12 min read</span><span>Published <time datetime="2026-12-29">29 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">AI Automation Agency: Buyer and Architecture Guide</h3>
+                    </a>
+                </li>
+            </ul>
+            <ul class="rows" style="margin-top: clamp(48px, 6vw, 80px);">
+                <li><a class="row svc" href="/services/custom-web-development"><h3 class="row__name">Custom Web Development</h3><span class="svc__desc">The service behind this article</span><svg class="row__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            </ul>
+        </section>
+
+        <section class="finale" id="contact" aria-labelledby="finale-title">
+            <div class="wrap">
+                <div class="grid">
+                    <h2 class="h2 finale__title" id="finale-title">Tell us what you&rsquo;re building.</h2>
+                </div>
+                <ul class="channels">
+                    <li><a class="channel" href="https://wa.me/917678123943?text=Hi%20Kunal%2C%20I%20would%20like%20to%20discuss%20a%20web%20project%20with%20Kawaki%20Studios" target="_blank" rel="noopener"><span class="channel__label">WhatsApp</span><span class="channel__value num">+91 76781 23943</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                    <li><a class="channel" href="mailto:hello@kawaki.co.in"><span class="channel__label">Email</span><span class="channel__value">hello@kawaki.co.in</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                    <li><a class="channel" href="/contact"><span class="channel__label">Call</span><span class="channel__value">Book 15 minutes</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                </ul>
+                <p class="finale__hours">Studio hours are Monday to Sunday, 10:00 to 19:00 IST. In New Delhi it is <time id="studioTime">now</time>.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-foot wrap">
+        <div class="foot-grid grid">
+            <div class="foot-col">
+                <p class="foot-h">Studio</p>
+                <a href="/about">About</a>
+                <a href="/case-studies">Work</a>
+                <a href="/services">Services</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/locations">Locations</a>
+                <a href="/blog">Journal</a>
+                <a href="/contact">Contact</a>
+                <a href="/directory">Directory</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Contact</p>
+                <a href="mailto:hello@kawaki.co.in">hello@kawaki.co.in</a>
+                <a href="tel:+917678123943">+91 76781 23943</a>
+                <a href="https://wa.me/917678123943" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="https://maps.google.com/maps?cid=8378945977778123387" target="_blank" rel="noopener">Google Maps</a>
+                <a href="https://search.google.com/local/writereview?placeid=ChIJFV-Kjwsq6UMRezKnJfn-R3Q" target="_blank" rel="noopener">Review us on Google</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Follow</p>
+                <a href="https://instagram.com/kawaki.agency" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://linkedin.com/company/kawaki-studios" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://twitter.com/kawakistudios" target="_blank" rel="noopener">X (Twitter)</a>
+                <a href="https://github.com/gusfing/kawaki" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Studio address</p>
+                <p>Kawaki Studios<br />New Delhi, India</p>
+                <p>Serving New Delhi, Gurugram, Noida, Faridabad &amp; Ghaziabad</p>
+                <p>Monday to Sunday<br />10:00 to 19:00 IST</p>
+            </div>
+        </div>
+        <span class="foot-mark" aria-hidden="true"></span>
+        <div class="foot-bottom">
+            <p>&copy; 2026 Kawaki Studios</p>
+            <ul class="foot-legal">
+                <li><a href="/privacy-policy">Privacy policy</a></li>
+                <li><a href="/terms-of-service">Terms of service</a></li>
+                <li><a href="/sitemap.xml">Sitemap</a></li>
+                <li><a href="/llms.txt">llms.txt</a></li>
+            </ul>
+            <button type="button" class="footer-back-to-top" id="backToTop">Back to top<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13V3.5M4 7.5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+    </footer>
+
+    <script src="/assets/js/vendor/gsap-3.15.0.min.js" defer></script>
+    <script src="/assets/js/vendor/ScrollTrigger-3.15.0.min.js" defer></script>
+    <script src="/assets/js/vendor/lenis-1.3.25.min.js" defer></script>
+    <script src="/assets/js/main.js?v=20260902_luxury_v6" defer></script>
+    <script src="/assets/js/chatbot.js?v=c085e909be" data-css-v="caaf10d078" defer></script>
+    <script src="/assets/js/site.js?v=7d8e138573" defer></script>
+    <script src="/assets/js/exit-popup.js?v=29074d7c01" defer></script>
+</body>
+</html>

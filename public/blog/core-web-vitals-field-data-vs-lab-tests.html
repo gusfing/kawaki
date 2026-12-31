@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content="Kawaki Blog Engine" />
+    <title>Core Web Vitals Field Data vs Lab Tests: What to Trust | Kawaki Studios</title>
+    <meta name="description" content="Learn when to trust Core Web Vitals field data, when lab tests are better for diagnosis, and how to set budgets that catch regressions early." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://kawaki.co.in/blog/core-web-vitals-field-data-vs-lab-tests" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://kawaki.co.in/blog/core-web-vitals-field-data-vs-lab-tests" />
+    <meta property="og:title" content="Core Web Vitals Field Data vs Lab Tests: What to Trust | Kawaki Studios" />
+    <meta property="og:description" content="Learn when to trust Core Web Vitals field data, when lab tests are better for diagnosis, and how to set budgets that catch regressions early." />
+    <meta property="og:site_name" content="Kawaki Studios" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://kawaki.co.in/assets/images/blog/core-web-vitals-field-data-vs-lab-tests-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@kawakistudios" />
+    <meta name="twitter:title" content="Core Web Vitals Field Data vs Lab Tests: What to Trust | Kawaki Studios" />
+    <meta name="twitter:description" content="Learn when to trust Core Web Vitals field data, when lab tests are better for diagnosis, and how to set budgets that catch regressions early." />
+    <meta name="twitter:image" content="https://kawaki.co.in/assets/images/blog/core-web-vitals-field-data-vs-lab-tests-cover.jpg" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://kawaki.co.in/blog/core-web-vitals-field-data-vs-lab-tests#article",
+          "headline": "Core Web Vitals Field Data vs Lab Tests: What to Trust",
+          "description": "Learn when to trust Core Web Vitals field data, when lab tests are better for diagnosis, and how to set budgets that catch regressions early.",
+          "image": "https://kawaki.co.in/assets/images/blog/core-web-vitals-field-data-vs-lab-tests-cover.jpg",
+          "inLanguage": "en",
+          "datePublished": "2026-12-20T04:34:54.515Z",
+          "dateModified": "2026-12-30T20:44:46.187Z",
+          "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [
+              "#page-title",
+              ".art__lede",
+              "#articleContent > p:first-of-type"
+            ]
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://kawaki.co.in/about#founder",
+            "name": "Kunal Sharma",
+            "url": "https://kawaki.co.in/about",
+            "jobTitle": "Founder",
+            "worksFor": {
+              "@type": "Organization",
+              "@id": "https://kawaki.co.in/#organization",
+              "name": "Kawaki Studios"
+            }
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://kawaki.co.in/#organization",
+            "name": "Kawaki Studios",
+            "url": "https://kawaki.co.in",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://kawaki.co.in/assets/images/kawaki-logo.png",
+              "width": 192,
+              "height": 192
+            }
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://kawaki.co.in/blog/core-web-vitals-field-data-vs-lab-tests"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kawaki.co.in/blog/core-web-vitals-field-data-vs-lab-tests#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://kawaki.co.in"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://kawaki.co.in/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Core Web Vitals Field Data vs Lab Tests: What to Trust",
+              "item": "https://kawaki.co.in/blog/core-web-vitals-field-data-vs-lab-tests"
+            }
+          ]
+        },
+        {
+          "@id": "https://kawaki.co.in/blog/core-web-vitals-field-data-vs-lab-tests#faq",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does Google use lab tests or field data for Core Web Vitals ranking?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Google's page experience assessment uses field data from the Chrome UX Report. A Lighthouse score is a diagnostic, not the ranking input. Search Console's Core Web Vitals report is also field data. Use lab tests to find and fix causes, then confirm the result in the field."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why is my Lighthouse score green but Search Console shows poor Core Web Vitals?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The lab run may use a faster device, a warm cache, or a single page that does not represent the template. Field data includes mid-range phones, slow networks, third parties, and real interactions. Check the mobile segment, the URL grouping, and the LCP element. Add RUM if you need faster feedback than the public report provides."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long after a fix should field data improve?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "CrUX-based reports use a rolling window, commonly around 28 days, so improvements appear gradually. Search Console can lag as well. Use RUM for an early signal, but wait for a full window before declaring success. For low-traffic pages, CrUX may not report at all, so rely on your own measurements and say so when you present the result. Kawaki Studios is based in New Delhi and works remotely with teams in India and abroad. If you need a field-data review and a lab test plan, contact the studio or review pricing."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <meta name="theme-color" content="#23003F" />
+    <link rel="preload" href="/assets/fonts/bricolage-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/bricolage-text.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/site.css?v=449b4f536c" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script>(function(){try{var d=document.documentElement;if(/bot|crawl|spider|slurp|inspectiontool|headless/i.test(navigator.userAgent))return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(sessionStorage.getItem('kw_pl'))return;sessionStorage.setItem('kw_pl','1');d.classList.add('pl-on');}catch(e){}})();</script>
+    <script>
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "yyqy7vt939");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXBT5LVH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0PLHXYHXD"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-X0PLHXYHXD');
+    </script>
+</head>
+<body class="inner">
+    <div class="pl" aria-hidden="true">
+        <div class="pl__mark"><span class="pl__badge"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 6v28M8 13l24 14M8 27l24-14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span class="pl__word">Kawaki Studios</span></div>
+        <p class="pl__meta">Web engineering studio, New Delhi</p>
+    </div>
+    <script>(function(){var d=document.documentElement;if(!d.classList.contains('pl-on'))return;var t0=Date.now(),done=false;function end(){if(done)return;done=true;setTimeout(function(){d.classList.add('pl-out');try{document.dispatchEvent(new Event('kawaki:intro-done'));}catch(e){}setTimeout(function(){d.classList.remove('pl-on','pl-out');},750);},Math.max(0,900-(Date.now()-t0)));}if(document.readyState==='complete')end();else{addEventListener('load',end,{once:true});setTimeout(end,1200);}})();</script>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="pathbar" aria-hidden="true"><span></span></div>
+
+    <header class="nav-wrapper" id="globalNav">
+        <nav aria-label="Primary">
+            <a href="/" class="nav-left" aria-label="Kawaki Studios, home"><span class="logo" aria-hidden="true"></span></a>
+            <a class="nav-center draw" href="mailto:hello@kawaki.co.in">hello@kawaki.co.in</a>
+            <a class="nav-cta btn btn--sm" href="/contact">Start a project<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <button type="button" class="nav-right" id="menuToggleBtn" aria-expanded="false" aria-controls="fullscreenMenu" aria-label="Open menu">
+                <span id="menu-toggle-text">MENU</span>
+                <span id="menu-toggle-icon" aria-hidden="true"><span class="bar bar-top"></span><span class="bar bar-bottom"></span></span>
+            </button>
+        </nav>
+    </header>
+
+    <div class="fullscreen-menu" id="fullscreenMenu" style="display: none; opacity: 0; pointer-events: none;">
+        <div class="menu-overlay-layer"></div>
+        <div class="menu-overlay-layer"></div>
+        <div class="menu-content-wrapper">
+            <span class="span-menu">kawaki</span>
+            <div class="menu-layout">
+                <nav class="menu-col menu-col-left" aria-label="Site">
+                    <div class="main-menu-links" id="mainMenuPrimary">
+                        <ul>
+                            <li data-img="/assets/images/kawaki-home-preview.jpg" data-tag="Home" data-desc="Studio overview and recent work">
+                                <a href="/"><span class="menu-text">Home</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/lms-ecosystem/hero.webp" data-tag="About" data-desc="Who builds your project, and how">
+                                <a href="/about"><span class="menu-text">About</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/bazzaro/hero.webp" data-tag="Services" data-desc="Websites, web apps, Shopify, automation, security">
+                                <a href="/services" id="menuServicesTrigger" class="menu-services-trigger" aria-haspopup="true" aria-expanded="false">
+                                    <span class="menu-text">Services</span>
+                                    <span class="menu-expand-badge" aria-hidden="true">+</span>
+                                </a>
+                            </li>
+                            <li data-img="/assets/images/kawaki-home-preview.jpg" data-tag="Pricing" data-desc="Website care and growth plans">
+                                <a href="/pricing"><span class="menu-text">Pricing</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/nursepass/hero.webp" data-tag="Work" data-desc="Case studies with the full write-up">
+                                <a href="/case-studies"><span class="menu-text">Work</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Journal" data-desc="Notes on engineering, Shopify and AI">
+                                <a href="/blog" aria-current="page"><span class="menu-text">Journal</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/decor-lab/hero.webp" data-tag="Contact" data-desc="Book a 15 minute call">
+                                <a href="/contact"><span class="menu-text">Contact</span></a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="main-menu-services" id="mainMenuServices" style="display: none; opacity: 0;">
+                        <div class="menu-services-topbar">
+                            <button type="button" class="menu-services-back-btn" id="menuServicesBackBtn">
+                                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3.5M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span>Back</span>
+                            </button>
+                            <span class="menu-services-header-title">Services</span>
+                            <a href="/services" class="menu-services-hub-link">All services</a>
+                        </div>
+                        <div class="menu-services-grid">
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Web and commerce</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/kala-design/hero.webp" data-tag="Custom web development" data-desc="Hand-built company and marketing sites"><a href="/services/custom-web-development">Custom web development</a></li>
+                                    <li data-img="/assets/images/case-studies/lms-ecosystem/hero.webp" data-tag="Web applications" data-desc="Portals, dashboards and internal tools"><a href="/services/web-application-development">Web application development</a></li>
+                                    <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Shopify" data-desc="Custom themes and headless storefronts"><a href="/services/shopify-development">Shopify development</a></li>
+                                    <li data-img="/assets/images/case-studies/decor-lab/hero.webp" data-tag="WordPress" data-desc="Lean custom themes"><a href="/services/wordpress-development">WordPress development</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">AI and search</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/pixza/hero.webp" data-tag="AI automation" data-desc="n8n and Make.com workflows"><a href="/services/ai-automation">AI automation</a></li>
+                                    <li data-img="/assets/images/case-studies/kova/hero.webp" data-tag="AI search" data-desc="Being read and cited by AI search tools"><a href="/services/ai-search-optimization">AI search optimization</a></li>
+                                    <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Technical SEO" data-desc="Architecture, URLs and schema"><a href="/technical-seo">Technical SEO</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Security</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/spa-salon/hero.webp" data-tag="Malware removal" data-desc="Hacked WordPress cleanup"><a href="/services/wordpress-malware-removal">WordPress malware removal</a></li>
+                                    <li data-img="/assets/images/case-studies/nursepass/hero.webp" data-tag="Hardening" data-desc="Closing the way in"><a href="/services/website-security-hardening">Website security hardening</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Mobile</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/iptv/hero.webp" data-tag="Mobile apps" data-desc="Flutter, React Native, Swift, Kotlin"><a href="/services/mobile-app-development">Mobile app development</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+                <div class="menu-col menu-col-right">
+                    <div class="menu-preview-card" id="menuPreviewCard" aria-hidden="true">
+                        <div class="menu-preview-img-box">
+                            <img id="menuPreviewImg" src="/assets/images/kawaki-home-preview.jpg" alt="" width="800" height="500" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="menu-preview-meta">
+                            <span class="menu-preview-badge" id="menuPreviewTag">Home</span>
+                            <span class="menu-preview-desc" id="menuPreviewDesc">Studio overview and recent work</span>
+                        </div>
+                    </div>
+                    <div class="menu-info-block">
+                        <a href="/contact" class="menu-cta-button btn">Start a project<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a href="mailto:hello@kawaki.co.in" class="menu-email-link">hello@kawaki.co.in</a>
+                    </div>
+                    <div class="menu-socials-strip">
+                        <span class="socials-title">Follow</span>
+                        <a href="https://instagram.com/kawaki.agency" target="_blank" rel="noopener">Instagram</a>
+                        <a href="https://linkedin.com/company/kawaki-studios" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://twitter.com/kawakistudios" target="_blank" rel="noopener">X (Twitter)</a>
+                        <a href="https://github.com/gusfing/kawaki" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="main" tabindex="-1">
+        <article class="art" aria-labelledby="page-title">
+            <header class="art__head wrap">
+                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Core Web Vitals Field Data vs Lab Tests: What to Trust</span></li></ol>
+                <p class="art__meta"><span class="art__cat">Core Web Vitals</span><span>12 min read</span><span>Published <time datetime="2026-12-20">20 Dec 2026</time></span><span>Edited <time datetime="2026-12-31">31 Dec 2026</time></span></p>
+                <h1 class="art__title" id="page-title">Core Web Vitals Field Data vs Lab Tests: What to Trust</h1>
+                <p class="art__lede">Learn when to trust Core Web Vitals field data, when lab tests are better for diagnosis, and how to set budgets that catch regressions early.</p>
+                <p class="art__by">By <a href="/about">Kunal Sharma</a></p>
+            </header>
+            <figure class="art__figure wrap">
+                <div class="art__frame"><img src="/assets/images/blog/core-web-vitals-field-data-vs-lab-tests-cover.webp" srcset="/assets/images/blog/core-web-vitals-field-data-vs-lab-tests-cover-720.webp 720w, /assets/images/blog/core-web-vitals-field-data-vs-lab-tests-cover.webp 1376w" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px" alt="Core Web Vitals Field Data vs Lab Tests: What to Trust" width="1376" height="768" fetchpriority="high" decoding="async" /></div>
+                
+            </figure>
+            <div class="art__layout wrap grid">
+                <aside class="art__aside" aria-label="On this page">
+                    <p class="art__label">On this page</p>
+                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-field-data-and-lab-tests-answer-different-questions">Field Data and Lab Tests Answer Different Questions</a></li><li class="art__toc-l2"><a href="#h-what-field-data-measures-that-lab-tests-miss">What Field Data Measures That Lab Tests Miss</a></li><li class="art__toc-l2"><a href="#h-when-lab-tests-are-the-better-tool">When Lab Tests Are the Better Tool</a></li><li class="art__toc-l2"><a href="#h-a-decision-framework-for-core-web-vitals-field-data-vs-lab-tests">A Decision Framework for Core Web Vitals Field Data vs Lab Tests</a></li><li class="art__toc-l2"><a href="#h-budget-india-context-and-regression-checks">Budget, India Context, and Regression Checks</a></li><li class="art__toc-l3"><a href="#h-implementation-checklist">Implementation Checklist</a></li><li class="art__toc-l2"><a href="#h-frequently-asked-questions">Frequently Asked Questions</a></li><li class="art__toc-l3"><a href="#h-does-google-use-lab-tests-or-field-data-for-core-web-vitals-ranking">Does Google use lab tests or field data for Core Web Vitals ranking?</a></li><li class="art__toc-l3"><a href="#h-why-is-my-lighthouse-score-green-but-search-console-shows-poor-core-web-vitals">Why is my Lighthouse score green but Search Console shows poor Core Web Vitals?</a></li><li class="art__toc-l3"><a href="#h-how-long-after-a-fix-should-field-data-improve">How long after a fix should field data improve?</a></li></ol>
+                    <p class="art__label">Share</p>
+                    <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Core%20Web%20Vitals%20Field%20Data%20vs%20Lab%20Tests%3A%20What%20to%20Trust&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fcore-web-vitals-field-data-vs-lab-tests" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fcore-web-vitals-field-data-vs-lab-tests" target="_blank" rel="noopener">Share on LinkedIn</a></p>
+                </aside>
+                <div class="art__body prose" id="articleContent">
+                    <p>Core Web Vitals field data vs lab tests is not a contest with one winner. Field data is a sample of what real visitors experienced on real devices and networks. Lab tests are controlled runs that help you reproduce and debug a specific problem. Teams get into trouble when they use one as a substitute for the other: a green Lighthouse score can hide a slow checkout on a mid-range Android phone, and a field report can say LCP is poor without naming the image, font, or server response responsible. This guide explains what each source can support, how to read the numbers without overreacting, and how to set a review process for a small team in India or a distributed team selling globally. For hands-on help, see Kawaki Studios <a href="/services/website-performance-optimization">website performance optimization</a>.</p><h2 id="h-field-data-and-lab-tests-answer-different-questions">Field Data and Lab Tests Answer Different Questions</h2>
+<p>Field data comes from real page loads. It includes the device, network, browser, cache state, geography, and third-party scripts present when a visitor arrived. The Chrome UX Report, Search Console's Core Web Vitals report, and your own real-user monitoring all use field data. The main summary is usually the 75th percentile, or p75. That is the value at or below which 75 percent of measured page views fall. See Google's <a href="https://web.dev/articles/crux-and-rum-differences">explanation of the CrUX field-data percentile</a>.</p><p>Lab tests come from a controlled environment. Lighthouse, the lab section of PageSpeed Insights, and WebPageTest load a page with a fixed device profile, network throttle, and cache state. The result is repeatable enough to compare two branches or confirm that a fix changed the LCP element. It is also narrow. One lab run cannot represent every phone, network, or interaction on a checkout.</p><p>Google's page experience assessment uses field data, not a single Lighthouse score. That does not make lab tests unimportant. It makes them diagnostic. Use field data to decide which template deserves work. Use lab tests to find the cause and stop a regression before it reaches users.</p><p>The published bands are simple. LCP is good at 2.5 seconds or less and poor above 4 seconds. INP is good at 200 milliseconds or less and poor above 500 milliseconds. CLS is good at 0.1 or less and poor above 0.25. Those bands are external guidance, not a Kawaki benchmark. Confirm the current values in the official documentation before you write them into a contract or dashboard, because the program can change.</p><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Field data</th>
+<th>Lab tests</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What it shows</td>
+<td>What real visitors experienced</td>
+<td>What a controlled run can reproduce</td>
+</tr>
+<tr>
+<td>Sample</td>
+<td>Many visits, summarized at p75</td>
+<td>One or more synthetic runs</td>
+</tr>
+<tr>
+<td>Best use</td>
+<td>Prioritize templates and confirm fixes</td>
+<td>Diagnose causes and catch regressions</td>
+</tr>
+<tr>
+<td>Blind spots</td>
+<td>No element-level cause; low-traffic pages may be absent</td>
+<td>Device, cache, and interaction gaps</td>
+</tr>
+<tr>
+<td>Common tools</td>
+<td>CrUX, Search Console, RUM</td>
+<td>Lighthouse, PageSpeed Insights lab, WebPageTest</td>
+</tr>
+</tbody></table><p>The practical rule is field data first for priority, lab tests second for cause, then field data again for proof.</p><h2 id="h-what-field-data-measures-that-lab-tests-miss">What Field Data Measures That Lab Tests Miss</h2>
+<p>Field data captures conditions a lab cannot fully recreate. A visitor may be on a mid-range Android phone, a congested 4G cell, a shared office Wi-Fi network, or a browser with several extensions. The page may be served from a cache, a service worker, or a cold origin. A consent banner or A/B test may add weight before the main content appears. None of that appears in a single Lighthouse run unless you build it into the test.</p><p>INP is the clearest example. Interaction to Next Paint, which replaced First Input Delay as the responsiveness metric, measures the delay between a user input and the next visual update. A lab run can simulate a click, but it cannot reproduce the range of real qualifying clicks, taps, keyboard input, and menu opens that users perform. Scrolling itself is not an INP interaction; see the <a href="https://web.dev/articles/inp">official INP definition</a>. If field INP is poor, the cause is often a long task triggered by a specific interaction, not by the initial page load.</p><p>Field data also has limits. It is aggregated, so it can tell you that LCP is poor without naming the element. It may exclude low-traffic URLs. Bot filtering, consent choices, and ad blockers can bias the sample. The reporting window is usually around 28 days, so a fix does not show up immediately. Treat field data as evidence, not as a live debugging console.</p><p>Segment before you act. A page can look healthy overall and still fail for mobile users in one country, returning users with a warm cache, or one template that carries most of the revenue. Review p75 by device type, connection type, country, and page template. If a segment has too little traffic, say so and use lab tests plus targeted RUM.</p><figure>
+  <img src="/assets/images/blog/core-web-vitals-field-data-vs-lab-tests-field-data-dashboard.webp" srcset="/assets/images/blog/core-web-vitals-field-data-vs-lab-tests-field-data-dashboard-720.webp 720w, /assets/images/blog/core-web-vitals-field-data-vs-lab-tests-field-data-dashboard.webp 1280w" sizes="(max-width: 760px) 100vw, 760px" alt="Laptop screen showing a web performance analytics dashboard with line charts" width="1280" height="788" loading="lazy" decoding="async" />
+  <figcaption>Field data is a sample of real visits, not a controlled benchmark. Source: Google via <a href="https://developers.google.com/maps/reporting-and-monitoring/reporting" target="_blank" rel="noopener noreferrer">Official Source</a> (Official brand documentation / press asset (developers.google.com)).</figcaption>
+</figure><p>For teams in India, the mobile segment deserves a close look. If analytics show a meaningful share of mid-range Android and 4G visits, test that profile on a throttled connection. For global teams, review the countries with the highest latency to your origin and the consent states that add scripts before the main content. Field data will tell you where the gap is. It will not tell you which line of code created it.</p><h2 id="h-when-lab-tests-are-the-better-tool">When Lab Tests Are the Better Tool</h2>
+<p>Lab tests are the right tool when you need a cause, a comparison, or a guardrail. If field data says LCP is poor on product pages, a lab run can identify the LCP element, show whether the image is discoverable in the initial HTML, and reveal whether a render-blocking stylesheet or a late font is delaying paint. That is diagnosis. A field dashboard is not built for that job.</p><p>Use lab tests before launch. A new page has no field history, so waiting for CrUX is not a plan. Run Lighthouse in CI against the staging build, set budgets for LCP, CLS, total JavaScript, and image weight, and fail the build when a change crosses the line. Use WebPageTest when you need a filmstrip, a multi-step flow, or a comparison across two locations. Use the lab section of PageSpeed Insights for a quick second opinion, but do not treat one score as a verdict on the whole site.</p><p>Lab tests are also useful for controlled experiments. You can test the same page with and without a third-party script, with a preloaded hero image, or with a different font strategy. Because the environment is fixed, the difference is easier to attribute. That is what you want when choosing between two fixes.</p><p>The limitation is representativeness. A fast laptop on a warm cache is not a mid-range phone on a cold 4G connection. A navigation lab run may not measure INP at all. A single page is not a template. Use lab tests to answer what changed and why, then use field data to answer whether it mattered to users. If you skip the second question, you can spend a sprint improving a score that few visitors experience.</p><p>For a broader build context, see Kawaki Studios <a href="/services/web-application-development">web application development</a>. The same discipline applies to marketing sites, storefronts, and internal tools: instrument the real experience, then use controlled tests to fix it.</p><h2 id="h-a-decision-framework-for-core-web-vitals-field-data-vs-lab-tests">A Decision Framework for Core Web Vitals Field Data vs Lab Tests</h2>
+<p>Start with the decision you need to make. If the question is which template to fix first, use field data. If the question is why a template is slow, use lab tests. If the question is whether the fix worked, use both: lab tests for a quick signal, field data for the real answer.</p><p>A practical sequence:</p><ol>
+<li>List the templates that carry the most sessions and revenue. Do not start with the worst score if almost nobody visits that page.</li>
+<li>Check field data at p75 for each template. Segment by mobile and desktop, and by the countries that matter.</li>
+<li>If field data is poor on a high-value template, open a lab run and identify the LCP element, long tasks, and layout shifts.</li>
+<li>Fix the cause, then verify in the lab that the element or task changed.</li>
+<li>Release to a small share of traffic when possible, and compare field data for the same segment before and after.</li>
+<li>Wait for a full reporting window before declaring success.</li>
+</ol><p>Use clear triggers. A regression in lab budgets should block a release. A field regression on a high-traffic template should open an incident, not a debate. A green field result with red lab tests usually means the lab profile is harsher than your real audience, or production caches differently. Investigate the mismatch instead of dismissing either source.</p><p>The reverse case matters too. If lab tests are green and field data is poor, the lab is missing a real condition: a device, a network, a third party, a consent state, or an interaction. Add that condition to the test, or use RUM to find it. If a template's field p75 stays poor after two fix cycles, consider a template rebuild or a different rendering strategy.</p><p>If you are weighing an in-house build against an external team, read <a href="/blog/how-to-outsource-web-development-to-india">how to outsource web development to India</a> for a practical view of scope, communication, and review. The performance process should be written into the engagement, not added after launch.</p><h2 id="h-budget-india-context-and-regression-checks">Budget, India Context, and Regression Checks</h2>
+<p>Performance work has a budget even when no one writes it down. The budget is engineering time, release risk, and the cost of third-party scripts. A focused engagement usually starts with three deliverables: a field-data review by template, a lab test setup that runs on every change, and a ranked fix list with expected impact. Scope depends on how many templates, markets, and third parties you have. Review <a href="/pricing">pricing</a> for current options, and keep the first phase small enough to finish.</p><p>In India, the cost of a slow page is often paid on a mid-range Android phone over a congested network. Test that profile, not only a fast desktop. Check image dimensions, font loading, hydration cost, and third-party requests. If the origin is far from the audience, measure time to first byte from the regions that matter. A fix that only works on a fast office connection is not a fix for the people who need it.</p><p>For US and global audiences, the same rules apply with different constraints. Privacy consent can change which scripts load and when. Regional latency can dominate LCP. A page that is fast in one country can be slow in another because of distance, device mix, or a third-party endpoint. Review field data by country, and do not assume a single global score describes every market.</p><p>Kawaki Studios is a centralized engineering studio in New Delhi collaborating remotely across India and internationally. The studio works through milestone sprints, Git repositories, and staging environments, so performance changes can be reviewed before they reach production.</p><h3 id="h-implementation-checklist">Implementation Checklist</h3>
+<ul>
+<li>Instrument RUM with the web-vitals library and send p75 by template, device, country, and connection type.</li>
+<li>Add Lighthouse CI budgets for LCP, CLS, total JavaScript, and image weight.</li>
+<li>Track INP on the interactions that matter: menu, search, filters, forms, and checkout.</li>
+<li>Test on a mid-range Android profile over throttled 4G, not only on a desktop.</li>
+<li>Use staging data and production-like cache rules. Do not test with customer records.</li>
+<li>Keep a rollback build and a named owner for every third-party script.</li>
+<li>Compare field data for the same segment before and after release.</li>
+<li>Wait for a full reporting window before closing the work.</li>
+</ul><p>If you want a second opinion on your current numbers, <a href="/contact">contact Kawaki Studios</a> with the templates you care about and the markets you serve.</p><h2 id="h-frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="h-does-google-use-lab-tests-or-field-data-for-core-web-vitals-ranking">Does Google use lab tests or field data for Core Web Vitals ranking?</h3>
+<p>Google's page experience assessment uses field data from the Chrome UX Report. A Lighthouse score is a diagnostic, not the ranking input. Search Console's Core Web Vitals report is also field data. Use lab tests to find and fix causes, then confirm the result in the field.</p>
+<h3 id="h-why-is-my-lighthouse-score-green-but-search-console-shows-poor-core-web-vitals">Why is my Lighthouse score green but Search Console shows poor Core Web Vitals?</h3>
+<p>The lab run may use a faster device, a warm cache, or a single page that does not represent the template. Field data includes mid-range phones, slow networks, third parties, and real interactions. Check the mobile segment, the URL grouping, and the LCP element. Add RUM if you need faster feedback than the public report provides.</p>
+<h3 id="h-how-long-after-a-fix-should-field-data-improve">How long after a fix should field data improve?</h3>
+<p>CrUX-based reports use a rolling window, commonly around 28 days, so improvements appear gradually. Search Console can lag as well. Use RUM for an early signal, but wait for a full window before declaring success. For low-traffic pages, CrUX may not report at all, so rely on your own measurements and say so when you present the result.</p>
+<p>Kawaki Studios is based in New Delhi and works remotely with teams in India and abroad. If you need a field-data review and a lab test plan, <a href="/contact">contact the studio</a> or review <a href="/pricing">pricing</a>.</p>
+
+                    <ul class="art__tags" aria-label="Topics"><li>Core Web Vitals</li><li>Web Performance</li><li>Technical SEO</li></ul>
+                    <div class="art__author"><p class="art__label">Written by</p><p><strong><a href="/about">Kunal Sharma</a></strong> founded Kawaki Studios in New Delhi and leads its engineering. He writes about the systems the studio designs and builds for clients.</p></div>
+                </div>
+            </div>
+        </article>
+
+        <section class="sec sec--line wrap related" aria-labelledby="next-title" style="margin-top: 0; padding-bottom: var(--space-sec);">
+            <div class="sec-head grid">
+                <h2 class="h2" id="next-title" data-reveal>Keep reading</h2>
+                <div class="sec-head__aside"><a class="draw" href="/blog">All articles<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+            <ul class="bcards">
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/shopify-apps-vs-custom-integrations-how-to-choose">
+                        <span class="bimg"><img src="/assets/images/blog/shopify-apps-vs-custom-integrations-how-to-choose-cover.webp" srcset="/assets/images/blog/shopify-apps-vs-custom-integrations-how-to-choose-cover-720.webp 720w, /assets/images/blog/shopify-apps-vs-custom-integrations-how-to-choose-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Shopify</span><span>11 min read</span><span>Published <time datetime="2026-12-31">31 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">Shopify Apps vs Custom Integrations: How to Choose</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/integrating-shopify-with-erp-crm-inventory-systems">
+                        <span class="bimg"><img src="/assets/images/blog/integrating-shopify-with-erp-crm-inventory-systems-cover.webp" srcset="/assets/images/blog/integrating-shopify-with-erp-crm-inventory-systems-cover-720.webp 720w, /assets/images/blog/integrating-shopify-with-erp-crm-inventory-systems-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Shopify</span><span>10 min read</span><span>Published <time datetime="2026-12-30">30 Dec 2026</time></span><span>Edited <time datetime="2026-12-31">31 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">Shopify ERP CRM Integration: A Practical Guide</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/ai-automation-agency-guide">
+                        <span class="bimg"><img src="/assets/images/blog/ai-automation-agency-guide-cover.webp" srcset="/assets/images/blog/ai-automation-agency-guide-cover-720.webp 720w, /assets/images/blog/ai-automation-agency-guide-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>AI Automation</span><span>12 min read</span><span>Published <time datetime="2026-12-29">29 Dec 2026</time></span></span>
+                        <h3 class="bcard__title">AI Automation Agency: Buyer and Architecture Guide</h3>
+                    </a>
+                </li>
+            </ul>
+            <ul class="rows" style="margin-top: clamp(48px, 6vw, 80px);">
+                <li><a class="row svc" href="/services/website-performance-optimization"><h3 class="row__name">Website Performance Optimization</h3><span class="svc__desc">The service behind this article</span><svg class="row__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            </ul>
+        </section>
+
+        <section class="finale" id="contact" aria-labelledby="finale-title">
+            <div class="wrap">
+                <div class="grid">
+                    <h2 class="h2 finale__title" id="finale-title">Tell us what you&rsquo;re building.</h2>
+                </div>
+                <ul class="channels">
+                    <li><a class="channel" href="https://wa.me/917678123943?text=Hi%20Kunal%2C%20I%20would%20like%20to%20discuss%20a%20web%20project%20with%20Kawaki%20Studios" target="_blank" rel="noopener"><span class="channel__label">WhatsApp</span><span class="channel__value num">+91 76781 23943</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                    <li><a class="channel" href="mailto:hello@kawaki.co.in"><span class="channel__label">Email</span><span class="channel__value">hello@kawaki.co.in</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                    <li><a class="channel" href="/contact"><span class="channel__label">Call</span><span class="channel__value">Book 15 minutes</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                </ul>
+                <p class="finale__hours">Studio hours are Monday to Sunday, 10:00 to 19:00 IST. In New Delhi it is <time id="studioTime">now</time>.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-foot wrap">
+        <div class="foot-grid grid">
+            <div class="foot-col">
+                <p class="foot-h">Studio</p>
+                <a href="/about">About</a>
+                <a href="/case-studies">Work</a>
+                <a href="/services">Services</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/locations">Locations</a>
+                <a href="/blog">Journal</a>
+                <a href="/contact">Contact</a>
+                <a href="/directory">Directory</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Contact</p>
+                <a href="mailto:hello@kawaki.co.in">hello@kawaki.co.in</a>
+                <a href="tel:+917678123943">+91 76781 23943</a>
+                <a href="https://wa.me/917678123943" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="https://maps.google.com/maps?cid=8378945977778123387" target="_blank" rel="noopener">Google Maps</a>
+                <a href="https://search.google.com/local/writereview?placeid=ChIJFV-Kjwsq6UMRezKnJfn-R3Q" target="_blank" rel="noopener">Review us on Google</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Follow</p>
+                <a href="https://instagram.com/kawaki.agency" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://linkedin.com/company/kawaki-studios" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://twitter.com/kawakistudios" target="_blank" rel="noopener">X (Twitter)</a>
+                <a href="https://github.com/gusfing/kawaki" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Studio address</p>
+                <p>Kawaki Studios<br />New Delhi, India</p>
+                <p>Serving New Delhi, Gurugram, Noida, Faridabad &amp; Ghaziabad</p>
+                <p>Monday to Sunday<br />10:00 to 19:00 IST</p>
+            </div>
+        </div>
+        <span class="foot-mark" aria-hidden="true"></span>
+        <div class="foot-bottom">
+            <p>&copy; 2026 Kawaki Studios</p>
+            <ul class="foot-legal">
+                <li><a href="/privacy-policy">Privacy policy</a></li>
+                <li><a href="/terms-of-service">Terms of service</a></li>
+                <li><a href="/sitemap.xml">Sitemap</a></li>
+                <li><a href="/llms.txt">llms.txt</a></li>
+            </ul>
+            <button type="button" class="footer-back-to-top" id="backToTop">Back to top<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13V3.5M4 7.5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+    </footer>
+
+    <script src="/assets/js/vendor/gsap-3.15.0.min.js" defer></script>
+    <script src="/assets/js/vendor/ScrollTrigger-3.15.0.min.js" defer></script>
+    <script src="/assets/js/vendor/lenis-1.3.25.min.js" defer></script>
+    <script src="/assets/js/main.js?v=20260902_luxury_v6" defer></script>
+    <script src="/assets/js/chatbot.js?v=c085e909be" data-css-v="caaf10d078" defer></script>
+    <script src="/assets/js/site.js?v=7d8e138573" defer></script>
+    <script src="/assets/js/exit-popup.js?v=29074d7c01" defer></script>
+</body>
+</html>
