@@ -1,4 +1,5 @@
 const fs = require('fs');
+const topics = require('./topic-links');
 const path = require('path');
 
 const rootDir = path.resolve(__dirname, '..');
@@ -118,7 +119,8 @@ allHtmlFiles.forEach(filePath => {
     changefreq = 'monthly';
   }
 
-  const hash = pageHash(html);
+  // Shared navigation is not an editorial revision, even on prebuilt static pages.
+  const hash = pageHash(topics.strip(html));
   const known = lastmodMap[route];
   let lastmod;
   if (route.startsWith('/blog/')) {
@@ -210,6 +212,8 @@ function writeSubSitemap(filename, filterFn) {
 console.log('⚡ Generating granular topic sub-sitemaps:');
 const coreRoutes = new Set(['/', '/about', '/services', '/locations', '/solutions', '/industries', '/case-studies', '/blog', '/contact', '/directory', '/pricing', '/privacy-policy', '/terms-of-service']);
 const citySlugs = ['delhi', 'bangalore', 'mumbai', 'gurgaon', 'noida', 'ghaziabad', 'faridabad', 'ahmedabad', 'pune', 'hyderabad', 'chennai', 'lucknow', 'indore', 'jaipur', 'chandigarh', 'kolkata', 'ludhiana', 'vadodara', 'dubai', 'london', 'canada'];
+// Limit the navigation to verified public canonical paths, including future posts.
+topics.publish(publicDir, includedRoutes, citySlugs);
 const isCoreRoute = r => coreRoutes.has(r);
 const isCaseStudyRoute = r => r.startsWith('/case-studies/');
 const isBlogRoute = r => r.startsWith('/blog/');
