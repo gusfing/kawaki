@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content="Kawaki Blog Engine" />
+    <title>Ecommerce Architecture for Growing Product Catalogs | Kawaki Studios</title>
+    <meta name="description" content="Practical ecommerce architecture for growing product catalogs: data models, search, caching, and migration triggers, with US and India budget notes." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://kawaki.co.in/blog/ecommerce-architecture-for-growing-product-catalogs" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://kawaki.co.in/blog/ecommerce-architecture-for-growing-product-catalogs" />
+    <meta property="og:title" content="Ecommerce Architecture for Growing Product Catalogs | Kawaki Studios" />
+    <meta property="og:description" content="Practical ecommerce architecture for growing product catalogs: data models, search, caching, and migration triggers, with US and India budget notes." />
+    <meta property="og:site_name" content="Kawaki Studios" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://kawaki.co.in/assets/images/blog/ecommerce-architecture-for-growing-product-catalogs-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@kawakistudios" />
+    <meta name="twitter:title" content="Ecommerce Architecture for Growing Product Catalogs | Kawaki Studios" />
+    <meta name="twitter:description" content="Practical ecommerce architecture for growing product catalogs: data models, search, caching, and migration triggers, with US and India budget notes." />
+    <meta name="twitter:image" content="https://kawaki.co.in/assets/images/blog/ecommerce-architecture-for-growing-product-catalogs-cover.jpg" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://kawaki.co.in/blog/ecommerce-architecture-for-growing-product-catalogs#article",
+          "headline": "Ecommerce Architecture for Growing Product Catalogs",
+          "description": "Practical ecommerce architecture for growing product catalogs: data models, search, caching, and migration triggers, with US and India budget notes.",
+          "image": "https://kawaki.co.in/assets/images/blog/ecommerce-architecture-for-growing-product-catalogs-cover.jpg",
+          "inLanguage": "en",
+          "datePublished": "2027-01-01T04:32:36.760Z",
+          "dateModified": "2027-01-01T04:32:51.035Z",
+          "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [
+              "#page-title",
+              ".art__lede",
+              "#articleContent > p:first-of-type"
+            ]
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://kawaki.co.in/about#founder",
+            "name": "Kunal Sharma",
+            "url": "https://kawaki.co.in/about",
+            "jobTitle": "Founder",
+            "worksFor": {
+              "@type": "Organization",
+              "@id": "https://kawaki.co.in/#organization",
+              "name": "Kawaki Studios"
+            }
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://kawaki.co.in/#organization",
+            "name": "Kawaki Studios",
+            "url": "https://kawaki.co.in",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://kawaki.co.in/assets/images/kawaki-logo.png",
+              "width": 192,
+              "height": 192
+            }
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://kawaki.co.in/blog/ecommerce-architecture-for-growing-product-catalogs"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kawaki.co.in/blog/ecommerce-architecture-for-growing-product-catalogs#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://kawaki.co.in"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://kawaki.co.in/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Ecommerce Architecture for Growing Product Catalogs",
+              "item": "https://kawaki.co.in/blog/ecommerce-architecture-for-growing-product-catalogs"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <meta name="theme-color" content="#23003F" />
+    <link rel="preload" href="/assets/fonts/bricolage-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/bricolage-text.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/site.css?v=449b4f536c" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script>(function(){try{var d=document.documentElement;if(/bot|crawl|spider|slurp|inspectiontool|headless/i.test(navigator.userAgent))return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(sessionStorage.getItem('kw_pl'))return;sessionStorage.setItem('kw_pl','1');d.classList.add('pl-on');}catch(e){}})();</script>
+    <script>
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "yyqy7vt939");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXBT5LVH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0PLHXYHXD"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-X0PLHXYHXD');
+    </script>
+</head>
+<body class="inner">
+    <div class="pl" aria-hidden="true">
+        <div class="pl__mark"><span class="pl__badge"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 6v28M8 13l24 14M8 27l24-14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span class="pl__word">Kawaki Studios</span></div>
+        <p class="pl__meta">Web engineering studio, New Delhi</p>
+    </div>
+    <script>(function(){var d=document.documentElement;if(!d.classList.contains('pl-on'))return;var t0=Date.now(),done=false;function end(){if(done)return;done=true;setTimeout(function(){d.classList.add('pl-out');try{document.dispatchEvent(new Event('kawaki:intro-done'));}catch(e){}setTimeout(function(){d.classList.remove('pl-on','pl-out');},750);},Math.max(0,900-(Date.now()-t0)));}if(document.readyState==='complete')end();else{addEventListener('load',end,{once:true});setTimeout(end,1200);}})();</script>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="pathbar" aria-hidden="true"><span></span></div>
+
+    <header class="nav-wrapper" id="globalNav">
+        <nav aria-label="Primary">
+            <a href="/" class="nav-left" aria-label="Kawaki Studios, home"><span class="logo" aria-hidden="true"></span></a>
+            <a class="nav-center draw" href="mailto:hello@kawaki.co.in">hello@kawaki.co.in</a>
+            <a class="nav-cta btn btn--sm" href="/contact">Start a project<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <button type="button" class="nav-right" id="menuToggleBtn" aria-expanded="false" aria-controls="fullscreenMenu" aria-label="Open menu">
+                <span id="menu-toggle-text">MENU</span>
+                <span id="menu-toggle-icon" aria-hidden="true"><span class="bar bar-top"></span><span class="bar bar-bottom"></span></span>
+            </button>
+        </nav>
+    </header>
+
+    <div class="fullscreen-menu" id="fullscreenMenu" style="display: none; opacity: 0; pointer-events: none;">
+        <div class="menu-overlay-layer"></div>
+        <div class="menu-overlay-layer"></div>
+        <div class="menu-content-wrapper">
+            <span class="span-menu">kawaki</span>
+            <div class="menu-layout">
+                <nav class="menu-col menu-col-left" aria-label="Site">
+                    <div class="main-menu-links" id="mainMenuPrimary">
+                        <ul>
+                            <li data-img="/assets/images/kawaki-home-preview.jpg" data-tag="Home" data-desc="Studio overview and recent work">
+                                <a href="/"><span class="menu-text">Home</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/lms-ecosystem/hero.webp" data-tag="About" data-desc="Who builds your project, and how">
+                                <a href="/about"><span class="menu-text">About</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/bazzaro/hero.webp" data-tag="Services" data-desc="Websites, web apps, Shopify, automation, security">
+                                <a href="/services" id="menuServicesTrigger" class="menu-services-trigger" aria-haspopup="true" aria-expanded="false">
+                                    <span class="menu-text">Services</span>
+                                    <span class="menu-expand-badge" aria-hidden="true">+</span>
+                                </a>
+                            </li>
+                            <li data-img="/assets/images/kawaki-home-preview.jpg" data-tag="Pricing" data-desc="Website care and growth plans">
+                                <a href="/pricing"><span class="menu-text">Pricing</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/nursepass/hero.webp" data-tag="Work" data-desc="Case studies with the full write-up">
+                                <a href="/case-studies"><span class="menu-text">Work</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Blog" data-desc="Notes on engineering, Shopify and AI">
+                                <a href="/blog" aria-current="page"><span class="menu-text">Blog</span></a>
+                            </li>
+                            <li data-img="/assets/images/case-studies/decor-lab/hero.webp" data-tag="Contact" data-desc="Book a 15 minute call">
+                                <a href="/contact"><span class="menu-text">Contact</span></a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="main-menu-services" id="mainMenuServices" style="display: none; opacity: 0;">
+                        <div class="menu-services-topbar">
+                            <button type="button" class="menu-services-back-btn" id="menuServicesBackBtn">
+                                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3.5M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span>Back</span>
+                            </button>
+                            <span class="menu-services-header-title">Services</span>
+                            <a href="/services" class="menu-services-hub-link">All services</a>
+                        </div>
+                        <div class="menu-services-grid">
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Web and commerce</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/kala-design/hero.webp" data-tag="Custom web development" data-desc="Hand-built company and marketing sites"><a href="/services/custom-web-development">Custom web development</a></li>
+                                    <li data-img="/assets/images/case-studies/lms-ecosystem/hero.webp" data-tag="Web applications" data-desc="Portals, dashboards and internal tools"><a href="/services/web-application-development">Web application development</a></li>
+                                    <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Shopify" data-desc="Custom themes and headless storefronts"><a href="/services/shopify-development">Shopify development</a></li>
+                                    <li data-img="/assets/images/case-studies/decor-lab/hero.webp" data-tag="WordPress" data-desc="Lean custom themes"><a href="/services/wordpress-development">WordPress development</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">AI and search</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/pixza/hero.webp" data-tag="AI automation" data-desc="n8n and Make.com workflows"><a href="/services/ai-automation">AI automation</a></li>
+                                    <li data-img="/assets/images/case-studies/kova/hero.webp" data-tag="AI search" data-desc="Being read and cited by AI search tools"><a href="/services/ai-search-optimization">AI search optimization</a></li>
+                                    <li data-img="/assets/images/case-studies/urbanland/hero.webp" data-tag="Technical SEO" data-desc="Architecture, URLs and schema"><a href="/technical-seo">Technical SEO</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Security</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/spa-salon/hero.webp" data-tag="Malware removal" data-desc="Hacked WordPress cleanup"><a href="/services/wordpress-malware-removal">WordPress malware removal</a></li>
+                                    <li data-img="/assets/images/case-studies/nursepass/hero.webp" data-tag="Hardening" data-desc="Closing the way in"><a href="/services/website-security-hardening">Website security hardening</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-services-group">
+                                <p class="menu-services-cat-title">Mobile</p>
+                                <ul class="menu-services-list">
+                                    <li data-img="/assets/images/case-studies/iptv/hero.webp" data-tag="Mobile apps" data-desc="Flutter, React Native, Swift, Kotlin"><a href="/services/mobile-app-development">Mobile app development</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+                <div class="menu-col menu-col-right">
+                    <div class="menu-preview-card" id="menuPreviewCard" aria-hidden="true">
+                        <div class="menu-preview-img-box">
+                            <img id="menuPreviewImg" src="/assets/images/kawaki-home-preview.jpg" alt="" width="800" height="500" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="menu-preview-meta">
+                            <span class="menu-preview-badge" id="menuPreviewTag">Home</span>
+                            <span class="menu-preview-desc" id="menuPreviewDesc">Studio overview and recent work</span>
+                        </div>
+                    </div>
+                    <div class="menu-info-block">
+                        <a href="/contact" class="menu-cta-button btn">Start a project<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a href="mailto:hello@kawaki.co.in" class="menu-email-link">hello@kawaki.co.in</a>
+                    </div>
+                    <div class="menu-socials-strip">
+                        <span class="socials-title">Follow</span>
+                        <a href="https://instagram.com/kawaki.agency" target="_blank" rel="noopener">Instagram</a>
+                        <a href="https://linkedin.com/company/kawaki-studios" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://twitter.com/kawakistudios" target="_blank" rel="noopener">X (Twitter)</a>
+                        <a href="https://github.com/gusfing/kawaki" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="main" tabindex="-1">
+        <article class="art" aria-labelledby="page-title">
+            <header class="art__head wrap">
+                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Ecommerce Architecture for Growing Product Catalogs</span></li></ol>
+                <p class="art__meta"><span class="art__cat">Ecommerce Architecture</span><span>11 min read</span><span>Published <time datetime="2027-01-01">1 Jan 2027</time></span></p>
+                <h1 class="art__title" id="page-title">Ecommerce Architecture for Growing Product Catalogs</h1>
+                <p class="art__lede">Practical ecommerce architecture for growing product catalogs: data models, search, caching, and migration triggers, with US and India budget notes.</p>
+                <p class="art__by">By <a href="/about">Kunal Sharma</a></p>
+            </header>
+            <figure class="art__figure wrap">
+                <div class="art__frame"><img src="/assets/images/blog/ecommerce-architecture-for-growing-product-catalogs-cover.webp" srcset="/assets/images/blog/ecommerce-architecture-for-growing-product-catalogs-cover-720.webp 720w, /assets/images/blog/ecommerce-architecture-for-growing-product-catalogs-cover.webp 1376w" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px" alt="Ecommerce Architecture for Growing Product Catalogs" width="1376" height="768" fetchpriority="high" decoding="async" /></div>
+                
+            </figure>
+            <div class="art__layout wrap grid">
+                <aside class="art__aside" aria-label="On this page">
+                    <p class="art__label">On this page</p>
+                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-why-growing-product-catalogs-break-standard-storefronts">Why Growing Product Catalogs Break Standard Storefronts</a></li><li class="art__toc-l2"><a href="#h-start-with-the-catalog-data-model">Start With the Catalog Data Model</a></li><li class="art__toc-l2"><a href="#h-ecommerce-architecture-for-growing-product-catalogs-across-search-and-rendering">Ecommerce Architecture for Growing Product Catalogs Across Search and Rendering</a></li><li class="art__toc-l2"><a href="#h-caching-images-and-hosting-budgets-in-the-us-and-india">Caching, Images, and Hosting Budgets in the US and India</a></li><li class="art__toc-l2"><a href="#h-migration-triggers-and-an-implementation-checklist">Migration Triggers and an Implementation Checklist</a></li><li class="art__toc-l3"><a href="#h-implementation-checklist">Implementation checklist</a></li><li class="art__toc-l2"><a href="#h-frequently-asked-questions">Frequently Asked Questions</a></li><li class="art__toc-l3"><a href="#h-how-many-products-before-a-store-needs-a-dedicated-search-engine">How many products before a store needs a dedicated search engine?</a></li><li class="art__toc-l3"><a href="#h-should-catalog-pages-be-statically-generated-or-rendered-on-request">Should catalog pages be statically generated or rendered on request?</a></li><li class="art__toc-l3"><a href="#h-what-is-the-minimum-backup-and-security-baseline-for-an-ecommerce-catalog">What is the minimum backup and security baseline for an ecommerce catalog?</a></li></ol>
+                    <p class="art__label">Share</p>
+                    <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Ecommerce%20Architecture%20for%20Growing%20Product%20Catalogs&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fecommerce-architecture-for-growing-product-catalogs" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fecommerce-architecture-for-growing-product-catalogs" target="_blank" rel="noopener">Share on LinkedIn</a></p>
+                </aside>
+                <div class="art__body prose" id="articleContent">
+                    <p>Most online stores do not fail at the checkout button. They slow down, break search, and become hard to change because the catalog underneath was modeled for a few hundred products and never revisited. This guide covers ecommerce architecture for growing product catalogs: what to decide early, what to postpone, and which signals show that a rebuild or migration is worth the cost.</p>
+<p>It is written for founders and product leads at small and mid-sized companies in the US, Europe, and India who want a plan their developers can implement. The focus is on data models, search and filtering, rendering, caching, backups, and realistic budget choices, not vendor marketing. Where numbers are not known, this guide says so instead of guessing.</p>
+<h2 id="h-why-growing-product-catalogs-break-standard-storefronts">Why Growing Product Catalogs Break Standard Storefronts</h2>
+<p>When a store launches with 150 products, almost any stack works. A single product table, a category page that loads everything, and a search box built on SQL LIKE feel fine. The trouble starts when the catalog grows in four directions at once: more products, more variants per product, more attributes used for filtering, and more sales channels or languages.</p>
+<p>The first thing to break is usually category filtering. If filtering happens in the browser after loading every product, a category with 4,000 items sends megabytes of JSON before the shopper sees anything, and each filter change re-sorts the whole list. The second is the admin experience: a bulk price update on 20,000 rows can time out when it saves records one at a time through application code. The third is search, because LIKE queries handle neither typos nor synonyms nor ranking, so shoppers who type partial or misspelled terms find nothing.</p>
+<p>Catalog growth also multiplies rows in ways spreadsheets hide. A shirt with six sizes and eight colors is 48 sellable units, each with its own stock, price, and image references. Add regional pricing or wholesale tiers and the count grows again. Queries that were fine on a small table now need indexes, pagination limits, and a deliberate split between what lives in the database and what lives in a search index.</p>
+<p>None of this means you should rebuild early. It means knowing which parts are cheap to change later and which become expensive once orders and stock history point at the schema. Product identifiers, variant structure, and stock storage are hard to change after launch. Page layout, theme, and filter widgets are easy. Spend the early budget on the hard parts.</p>
+<h2 id="h-start-with-the-catalog-data-model">Start With the Catalog Data Model</h2>
+<p>Before choosing a storefront framework, decide how catalog records are represented. A model that survives growth separates four things: the product concept the shopper reads and shares, the variant that is actually sold, the stock record per location, and the price record per currency or customer group.</p>
+<p>A common mistake is collapsing them into one table. If a product row holds a price and a stock count, adding sizes and colors forces either duplicate product rows, which breaks links and analytics, or columns that do not scale. Keep product and variant as separate records with stable identifiers. Store money as integer minor units with an ISO currency code. Store stock per variant and location with timestamped adjustments so you can explain why a quantity changed.</p>
+<p>Attributes need an early decision. Fixed fields such as brand, material, or capacity can be typed columns with indexes. Long-tail attributes that differ by category fit better in a normalized attribute table, or a JSON column with indexes where the database supports them. Pick one pattern and document it, because mixed patterns make filters and admin forms inconsistent.</p>
+<p>Categories and collections are different things. Categories are a navigation hierarchy. Collections are curated groups such as monsoon picks or gifts under a set price, pulling from many categories. Model collections with a join table so a product can belong to several without duplication.</p>
+<p>Plan for identifier changes. Slugs and public URLs change when titles are edited. Keep a redirect table mapping old paths to current product or variant IDs. At thousands of SKUs, missing redirects quietly cost search traffic.</p>
+<p>PostgreSQL is a reasonable default catalog store because it gives transactions, foreign keys, and usable built-in search. SQLite can work for a small store or prototype, but test concurrent admin writes alongside storefront reads before committing. If you sell through Shopify and run a custom frontend, its Storefront API exposes product, variant, and inventory data you still need to map into your own read models. Whatever you choose, keep schema migrations in version control so staging and production match.</p>
+<h2 id="h-ecommerce-architecture-for-growing-product-catalogs-across-search-and-rendering">Ecommerce Architecture for Growing Product Catalogs Across Search and Rendering</h2>
+<p>Rendering and search are where the architecture question becomes concrete: how is a category page built, and how does a filter find the right products? Treat them as separate systems joined by identifiers.</p>
+<p>For category and search pages, server-rendered HTML with filter parameters in the URL is easier to cache, easier for crawlers, and easier to debug than a page that fetches everything in the browser. Enforce pagination on the server. Filter combinations can explode into thousands of near-duplicate URLs, so choose a canonical pattern early: either one category URL with parameter filters kept out of the index, or a small set of approved landing pages that deserve indexing. If you are weighing a decoupled frontend, our plain guide to <a href="/blog/decoupled-commerce-architecture-native-middleware-headless">decoupled commerce architecture</a> covers the middleware trade-offs.</p>
+<p>Facet counts are expensive because they aggregate across the filtered set. Compute only the facets you display, cache counts per filter combination briefly, and hide counts on very broad queries. When counts must be exact at all times, expect slower responses or a search index built for it.</p>
+<p>Search options are summarised below. Move from indexed database queries to a dedicated search service when shoppers need typo tolerance and multi-attribute ranking, or when filter queries stay slow after indexing. That move is a pipeline project, not a swap: you must sync catalog changes reliably, handle deletions, and run a full reindex when attributes change.</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>When it fits</th>
+<th>What you maintain</th>
+<th>Main trade-off</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Indexed database queries</td>
+<td>Up to a few thousand variants, simple filters, one currency</td>
+<td>Indexes, query plans, pagination</td>
+<td>Typo tolerance and relevance ranking need custom work</td>
+</tr>
+<tr>
+<td>Dedicated search service</td>
+<td>Tens of thousands of variants, many filter attributes, ranked search</td>
+<td>Sync pipeline, reindexing, monitoring</td>
+<td>An extra system to run, secure, and pay for</td>
+</tr>
+<tr>
+<td>Pre-rendered category pages</td>
+<td>Stable catalogs with rare price and stock changes</td>
+<td>Build or revalidation pipeline</td>
+<td>Stock and price freshness lag, and big builds get slow</td>
+</tr>
+</tbody></table>
+<p>Product pages follow similar logic. Fetch only the data the page needs, serve images in resized modern formats, and cache price and stock separately from descriptive content so a price change does not rebuild everything.</p>
+<h2 id="h-caching-images-and-hosting-budgets-in-the-us-and-india">Caching, Images, and Hosting Budgets in the US and India</h2>
+<p>Caching and image delivery decide whether the store feels fast at scale, and they decide much of the monthly bill.</p>
+<p>Cache category and product pages at the page level, and cache fragments such as price and stock separately with shorter lifetimes. Key every cached item by the identifiers it depends on: product ID, variant ID, category ID, currency, and locale. When an admin edits a price, the pages that reference that variant should refresh, not the whole site. Add a single-flight lock so a popular page that expires does not trigger dozens of simultaneous rebuilds against the database.</p>
+<p>Images usually become the largest bandwidth line once a catalog passes a few thousand products. Generate resized variants at upload time, serve modern formats, and keep originals in object storage rather than in the database. Check how image transformations and outbound bandwidth are priced at three times and ten times your current catalog, because that curve matters more than the entry plan. On hosting, a region close to most buyers reduces latency; Indian buyers are served well from Mumbai or Singapore, while American buyers are served from US regions. Measure load times from your second market rather than assuming.</p>
+<p>Backups need a written schedule and a tested restore. For a catalog with order and stock history, daily full backups plus more frequent incremental backups or write-ahead logs are a reasonable baseline. Restore into staging at least once before launch, and keep a copy outside your primary hosting account. Staging should hold realistic row counts with customer details anonymised, so bulk imports and migrations are rehearsed at production scale.</p>
+<p>For teams in India paying hosting in US dollars, international card fees and exchange rates add overhead to every invoice. Compare managed database and search tiers at your current size and at triple the catalog, since per-record pricing changes the picture as you grow. On security, give the application only the database permissions it needs, require strong authentication on admin accounts, log every price and stock change, and patch dependencies on a schedule.</p>
+<h2 id="h-migration-triggers-and-an-implementation-checklist">Migration Triggers and an Implementation Checklist</h2>
+<p>Architecture changes are expensive, so define triggers in advance rather than reacting to a slow quarter. Reasonable triggers to consider a migration or a search rebuild include: category pages that stay slow after indexing and query review; admin tasks such as bulk price updates failing or timing out; a rising pile of typo and zero-result search reports; a product type the current schema cannot represent without hacks; a new market, currency, or sales channel the model cannot carry; and overselling caused by inventory logic that cannot reserve or reconcile stock.</p>
+<p>Set thresholds with the people who feel them. If an operations lead spends most of a working day on a price update, or a category page takes several seconds on a normal connection in your main market, that is evidence. Write the number down before migrating so you can tell afterward whether the migration helped.</p>
+<p>A catalog migration means planning identifiers, redirects, media, stock, and order history together. Export a full map of old product and variant IDs to new ones, keep old URLs redirecting, and run both systems against a copy of real data before cutover. For a large catalog, budget explicit time for media transfer and reindexing; that work often takes longer than the application code.</p>
+<h3 id="h-implementation-checklist">Implementation checklist</h3>
+<ul>
+<li>Define product, variant, stock, and price as separate records with stable IDs.</li>
+<li>Store money as integer minor units with currency codes, and timestamp every table.</li>
+<li>Decide fixed versus long-tail attributes and document the pattern once.</li>
+<li>Model collections separately from categories with a join table.</li>
+<li>Index columns used by filters and sorting, then review query plans on realistic row counts.</li>
+<li>Enforce server-side pagination and a canonical rule for filter URLs.</li>
+<li>Generate image variants at upload and keep originals in object storage.</li>
+<li>Write backup, restore, and staging procedures, and test a restore before launch.</li>
+<li>Log admin changes to price and stock, and review database permissions regularly.</li>
+<li>Keep schema migrations in version control and rehearse a bulk import at production-like scale.</li>
+</ul>
+<p>Choosing between extending the current catalog model and rebuilding it is a scoping question before it is a coding question. Kawaki Studios works from New Delhi with clients across India and internationally, building with Next.js, React, TypeScript, Node.js, and PostgreSQL through milestone sprints in shared repositories and staging environments. Bring your current schema and catalog size to a <a href="/services/custom-web-development">custom web development</a> engagement, or start with a <a href="/services/web-application-development">web application development</a> review first. Indicative engagement shapes are listed on <a href="/pricing">pricing</a>, and you can reach the studio through the <a href="/contact">contact page</a>.</p>
+<h2 id="h-frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="h-how-many-products-before-a-store-needs-a-dedicated-search-engine">How many products before a store needs a dedicated search engine?</h3>
+<p>There is no fixed number. The decision depends on filter complexity, query speed, and whether shoppers need typo tolerance and ranked results. If indexed database queries return in acceptable time at your realistic row count, a separate search service is optional. Move when filter queries stay slow after indexing, or when search quality becomes a product requirement. A dedicated service adds a sync pipeline, reindexing work, monitoring, and another bill.</p>
+<h3 id="h-should-catalog-pages-be-statically-generated-or-rendered-on-request">Should catalog pages be statically generated or rendered on request?</h3>
+<p>It depends on how often price and stock change across the catalog. Pre-rendering every product page is attractive for stable catalogs, but frequent price and stock changes make builds slow and pages stale. Server rendering with page caching and targeted invalidation usually fits growing catalogs better. Many teams combine both: cache popular category pages at the edge and render the rest on request.</p>
+<h3 id="h-what-is-the-minimum-backup-and-security-baseline-for-an-ecommerce-catalog">What is the minimum backup and security baseline for an ecommerce catalog?</h3>
+<p>Daily full backups plus more frequent incremental backups or write-ahead logs, a tested restore into staging, and one backup copy held outside the primary hosting account. For security: a least-privilege database user, strong admin authentication, an audit log for price and stock changes, dependency patching, and a staging copy with personal data anonymised.</p>
+                    <ul class="art__tags" aria-label="Topics"><li>Ecommerce Architecture</li><li>Next.js</li><li>Product Catalog</li><li>Web Performance</li></ul>
+                    <div class="art__author"><p class="art__label">Written by</p><p><strong><a href="/about">Kunal Sharma</a></strong> founded Kawaki Studios in New Delhi and leads its engineering. He writes about the systems the studio designs and builds for clients.</p></div>
+                </div>
+            </div>
+        </article>
+
+        <section class="sec sec--line wrap related" aria-labelledby="next-title" style="margin-top: 0; padding-bottom: var(--space-sec);">
+            <div class="sec-head grid">
+                <h2 class="h2" id="next-title" data-reveal>Keep reading</h2>
+                <div class="sec-head__aside"><a class="draw" href="/blog">All articles<svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            </div>
+            <ul class="bcards">
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/delhi-wedding-planner-website-enquiry-checklist">
+                        <span class="bimg"><img src="/assets/images/blog/delhi-wedding-planner-website-enquiry-checklist-cover.webp" srcset="/assets/images/blog/delhi-wedding-planner-website-enquiry-checklist-cover-720.webp 720w, /assets/images/blog/delhi-wedding-planner-website-enquiry-checklist-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Web Development</span><span>7 min read</span><span>Published <time datetime="2027-01-01">1 Jan 2027</time></span></span>
+                        <h3 class="bcard__title">Delhi Wedding Planner Website Design: A Booking Enquiry Checklist</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/new-year-post-ideas-small-business">
+                        <span class="bimg"><img src="/assets/images/blog/new-year-post-ideas-small-business-cover.webp" srcset="/assets/images/blog/new-year-post-ideas-small-business-cover-720.webp 720w, /assets/images/blog/new-year-post-ideas-small-business-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Marketing</span><span>7 min read</span><span>Published <time datetime="2027-01-01">1 Jan 2027</time></span></span>
+                        <h3 class="bcard__title">New Year Post Ideas for Small Businesses: From Greeting to Enquiry</h3>
+                    </a>
+                </li>
+                <li class="bcard">
+                    <a class="bcard__link" href="/blog/zoho-crm-webform-spam-protection">
+                        <span class="bimg"><img src="/assets/images/blog/zoho-crm-webform-spam-protection-cover.webp" srcset="/assets/images/blog/zoho-crm-webform-spam-protection-cover-720.webp 720w, /assets/images/blog/zoho-crm-webform-spam-protection-cover.webp 1376w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span>
+                        <span class="bcard__meta"><span>Automation</span><span>7 min read</span><span>Published <time datetime="2027-01-01">1 Jan 2027</time></span></span>
+                        <h3 class="bcard__title">Zoho CRM Webform Spam Protection Without Losing Real Leads</h3>
+                    </a>
+                </li>
+            </ul>
+            <ul class="rows" style="margin-top: clamp(48px, 6vw, 80px);">
+                <li><a class="row svc" href="/services/shopify-development"><h3 class="row__name">Shopify Development</h3><span class="svc__desc">The service behind this article</span><svg class="row__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            </ul>
+        </section>
+
+        <section class="finale" id="contact" aria-labelledby="finale-title">
+            <div class="wrap">
+                <div class="grid">
+                    <h2 class="h2 finale__title" id="finale-title">Tell us what you&rsquo;re building.</h2>
+                </div>
+                <ul class="channels">
+                    <li><a class="channel" href="https://wa.me/917678123943?text=Hi%20Kunal%2C%20I%20would%20like%20to%20discuss%20a%20web%20project%20with%20Kawaki%20Studios" target="_blank" rel="noopener"><span class="channel__label">WhatsApp</span><span class="channel__value num">+91 76781 23943</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                    <li><a class="channel" href="mailto:hello@kawaki.co.in"><span class="channel__label">Email</span><span class="channel__value">hello@kawaki.co.in</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                    <li><a class="channel" href="/contact"><span class="channel__label">Call</span><span class="channel__value">Book 15 minutes</span><svg class="channel__go" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+                </ul>
+                <p class="finale__hours">Studio hours are Monday to Sunday, 10:00 to 19:00 IST. In New Delhi it is <time id="studioTime">now</time>.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-foot wrap">
+        <div class="foot-grid grid">
+            <div class="foot-col">
+                <p class="foot-h">Studio</p>
+                <a href="/about">About</a>
+                <a href="/case-studies">Work</a>
+                <a href="/services">Services</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/locations">Locations</a>
+                <a href="/blog">Blog</a>
+                <a href="/contact">Contact</a>
+                <a href="/directory">Directory</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Contact</p>
+                <a href="mailto:hello@kawaki.co.in">hello@kawaki.co.in</a>
+                <a href="tel:+917678123943">+91 76781 23943</a>
+                <a href="https://wa.me/917678123943" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="https://maps.google.com/maps?cid=8378945977778123387" target="_blank" rel="noopener">Google Maps</a>
+                <a href="https://search.google.com/local/writereview?placeid=ChIJFV-Kjwsq6UMRezKnJfn-R3Q" target="_blank" rel="noopener">Review us on Google</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Follow</p>
+                <a href="https://instagram.com/kawaki.agency" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://linkedin.com/company/kawaki-studios" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://twitter.com/kawakistudios" target="_blank" rel="noopener">X (Twitter)</a>
+                <a href="https://github.com/gusfing/kawaki" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="foot-col">
+                <p class="foot-h">Studio address</p>
+                <p>Kawaki Studios<br />New Delhi, India</p>
+                <p>Serving New Delhi, Gurugram, Noida, Faridabad &amp; Ghaziabad</p>
+                <p>Monday to Sunday<br />10:00 to 19:00 IST</p>
+            </div>
+        </div>
+        <span class="foot-mark" aria-hidden="true"></span>
+        <div class="foot-bottom">
+            <p>&copy; 2026 Kawaki Studios</p>
+            <ul class="foot-legal">
+                <li><a href="/privacy-policy">Privacy policy</a></li>
+                <li><a href="/terms-of-service">Terms of service</a></li>
+                <li><a href="/sitemap.xml">Sitemap</a></li>
+                <li><a href="/llms.txt">llms.txt</a></li>
+            </ul>
+            <button type="button" class="footer-back-to-top" id="backToTop">Back to top<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13V3.5M4 7.5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+    </footer>
+
+    <script src="/assets/js/vendor/gsap-3.15.0.min.js" defer></script>
+    <script src="/assets/js/vendor/ScrollTrigger-3.15.0.min.js" defer></script>
+    <script src="/assets/js/vendor/lenis-1.3.25.min.js" defer></script>
+    <script src="/assets/js/main.js?v=20260902_luxury_v6" defer></script>
+    <script src="/assets/js/chatbot.js?v=c085e909be" data-css-v="caaf10d078" defer></script>
+    <script src="/assets/js/site.js?v=7d8e138573" defer></script>
+    <script src="/assets/js/exit-popup.js?v=29074d7c01" defer></script>
+</body>
+</html>
