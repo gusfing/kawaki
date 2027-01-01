@@ -346,6 +346,11 @@ function renderPage(entry) {
   const content = generateDifferentiatedContent(entry);
   const canonicalUrl = `https://kawaki.co.in${entry.kawakiUrl}`;
   const relatedPages = getRelatedPages(entry);
+  // Keep the short registry labels used on other pages intact.
+  if (entry.editorialH1 || entry.editorialMetaDescription) {
+    entry = { ...entry, h1: entry.editorialH1 || entry.h1,
+      metaDescription: entry.editorialMetaDescription || entry.metaDescription };
+  }
   
   // Matched real case studies
   const matchedStudies = (entry.relatedCaseStudies || ['bazzaro', 'kala-design'])
