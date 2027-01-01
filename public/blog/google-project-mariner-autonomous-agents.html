@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content="Kawaki Blog Engine" />
-    <title>Google Project Mariner &amp; Web Agents | Kawaki Studios</title>
-    <meta name="description" content="Examine Google Project Mariner and autonomous web agents. Architectural review of Model Context Protocol, permission sandboxing, and edge workflows." />
+    <title>Google Project Mariner: status and web agents | Kawaki Studios</title>
+    <meta name="description" content="Google retired Project Mariner on 4 May 2026. See how its browser agent worked, how MCP differs and what to test before a web agent acts on your behalf." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://kawaki.co.in/blog/google-project-mariner-autonomous-agents" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://kawaki.co.in/blog/google-project-mariner-autonomous-agents" />
-    <meta property="og:title" content="Google Project Mariner &amp; Web Agents | Kawaki Studios" />
-    <meta property="og:description" content="Examine Google Project Mariner and autonomous web agents. Architectural review of Model Context Protocol, permission sandboxing, and edge workflows." />
+    <meta property="og:title" content="Google Project Mariner: status and web agents | Kawaki Studios" />
+    <meta property="og:description" content="Google retired Project Mariner on 4 May 2026. See how its browser agent worked, how MCP differs and what to test before a web agent acts on your behalf." />
     <meta property="og:site_name" content="Kawaki Studios" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:image" content="https://kawaki.co.in/assets/images/blog/google-project-mariner-autonomous-agents-cover.jpg" />
@@ -19,8 +19,8 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@kawakistudios" />
-    <meta name="twitter:title" content="Google Project Mariner &amp; Web Agents | Kawaki Studios" />
-    <meta name="twitter:description" content="Examine Google Project Mariner and autonomous web agents. Architectural review of Model Context Protocol, permission sandboxing, and edge workflows." />
+    <meta name="twitter:title" content="Google Project Mariner: status and web agents | Kawaki Studios" />
+    <meta name="twitter:description" content="Google retired Project Mariner on 4 May 2026. See how its browser agent worked, how MCP differs and what to test before a web agent acts on your behalf." />
     <meta name="twitter:image" content="https://kawaki.co.in/assets/images/blog/google-project-mariner-autonomous-agents-cover.jpg" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -33,12 +33,12 @@
         {
           "@type": "BlogPosting",
           "@id": "https://kawaki.co.in/blog/google-project-mariner-autonomous-agents#article",
-          "headline": "Google Project Mariner: Autonomous web agents and MCP architecture",
-          "description": "Examine Google Project Mariner and autonomous web agents. Architectural review of Model Context Protocol, permission sandboxing, and edge workflows.",
+          "headline": "Google Project Mariner: how web agents worked",
+          "description": "Google retired Project Mariner on 4 May 2026. See how its browser agent worked, how MCP differs and what to test before a web agent acts on your behalf.",
           "image": "https://kawaki.co.in/assets/images/blog/google-project-mariner-autonomous-agents-cover.jpg",
           "inLanguage": "en",
           "datePublished": "2026-11-26T21:21:52.000Z",
-          "dateModified": "2026-12-27T12:30:17.272Z",
+          "dateModified": "2026-12-31T22:20:08.973Z",
           "speakable": {
             "@type": "SpeakableSpecification",
             "cssSelector": [
@@ -95,7 +95,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Google Project Mariner & Web Agents",
+              "name": "Google Project Mariner: status and web agents",
               "item": "https://kawaki.co.in/blog/google-project-mariner-autonomous-agents"
             }
           ]
@@ -106,50 +106,34 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "What is the Model Context Protocol (MCP)?",
+              "name": "Can I still log in to Project Mariner?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Model Context Protocol is an open standard created by Anthropic that allows AI models to access external tools, documents, and prompts through standardized client-server interfaces."
+                "text": "No. Google Labs lists the experiment as closed. Treat older access instructions and demonstrations as historical material. Check the current product documentation for your own account rather than installing a similarly named extension."
               }
             },
             {
               "@type": "Question",
-              "name": "Why do platforms restrict autonomous email sending?",
+              "name": "Is Mariner the same as an MCP server?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Automating email dispatch without human oversight risks sending hallucinated statements, leaking sensitive user data, or triggering spam filters that degrade domain reputation."
+                "text": "No. Mariner was a browser research project. An MCP server can make tools available to a client. An application may use a browser, a tool or both. None of those choices by itself authorises a purchase or message."
               }
             },
             {
               "@type": "Question",
-              "name": "How does Kawaki Studios handle project communication and updates?",
+              "name": "Does a read-only agent need its own account?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Clients communicate directly with developers rather than non-technical project managers. We provide regular milestone demos, transparent Git commit logs, and staging previews throughout the 4 to 8 week build cycle."
+                "text": "A separate, limited account is preferable when the task involves private information. Using an administrator’s browser gives the session access to actions and records the task may never need. If the site offers no limited role, consider using a controlled export with just the fields needed for the comparison."
               }
             },
             {
               "@type": "Question",
-              "name": "What maintenance is required once a custom web application is deployed?",
+              "name": "What should I ask a developer to show me?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Headless and static web applications require minimal routine maintenance because they lack fragile runtime plugin dependencies. Standard maintenance involves periodic package updates, SSL renewal verification, and updating content through regular Git milestones."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Can custom web applications integrate with existing CRM and ERP tools?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. We build custom REST API connectors and webhook listeners that synchronize data directly with your existing CRM, helpdesk, or internal databases without requiring fragile third-party plugin stacks."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How should teams evaluate browser agents before enabling write actions?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Start in shadow or approval-only mode using a fixed test suite of real tasks, measuring completion accuracy, false-positive actions, timeout recovery, and human escalation rates. Log every DOM selector failure, retry count, and session termination reason against known edge cases. Requiring explicit user sign-off on outbound messages, payments, and account changes prevents unattended prompt errors from turning into customer-facing or compliance incidents. ---"
+                "text": "Ask for an incorrect date, a missing fee and a changed price during approval. Watch what happens after each, not just the successful search. For a custom web application, put those cases into the written acceptance criteria before work starts."
               }
             }
           ]
@@ -313,46 +297,79 @@
     <main id="main" tabindex="-1">
         <article class="art" aria-labelledby="page-title">
             <header class="art__head wrap">
-                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Google Project Mariner &amp; Web Agents</span></li></ol>
-                <p class="art__meta"><span class="art__cat">AI Agents</span><span>8 min read</span><span>Published <time datetime="2026-11-27">27 Nov 2026</time></span><span>Edited <time datetime="2026-12-27">27 Dec 2026</time></span></p>
-                <h1 class="art__title" id="page-title">Google Project Mariner: Autonomous web agents and MCP architecture</h1>
-                <p class="art__lede">Examine Google Project Mariner and autonomous web agents. Architectural review of Model Context Protocol, permission sandboxing, and edge workflows.</p>
+                <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">Google Project Mariner: status and web agents</span></li></ol>
+                <p class="art__meta"><span class="art__cat">AI Agents</span><span>8 min read</span><span>Published <time datetime="2026-11-27">27 Nov 2026</time></span><span>Edited <time datetime="2027-01-01">1 Jan 2027</time></span></p>
+                <h1 class="art__title" id="page-title">Google Project Mariner: how web agents worked</h1>
+                <p class="art__lede">Google retired Project Mariner on 4 May 2026. See how its browser agent worked, how MCP differs and what to test before a web agent acts on your behalf.</p>
                 <p class="art__by">By <a href="/about">Kunal Sharma</a></p>
             </header>
             <figure class="art__figure wrap">
-                <div class="art__frame"><img src="/assets/images/blog/google-project-mariner-autonomous-agents-cover.webp" srcset="/assets/images/blog/google-project-mariner-autonomous-agents-cover-720.webp 720w, /assets/images/blog/google-project-mariner-autonomous-agents-cover.webp 1376w" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px" alt="Google Project Mariner: Autonomous web agents and MCP architecture" width="1376" height="768" fetchpriority="high" decoding="async" /></div>
+                <div class="art__frame"><img src="/assets/images/blog/google-project-mariner-autonomous-agents-cover.webp" srcset="/assets/images/blog/google-project-mariner-autonomous-agents-cover-720.webp 720w, /assets/images/blog/google-project-mariner-autonomous-agents-cover.webp 1376w" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1376px" alt="Google Project Mariner: how web agents worked" width="1376" height="768" fetchpriority="high" decoding="async" /></div>
                 
             </figure>
             <div class="art__layout wrap grid">
                 <aside class="art__aside" aria-label="On this page">
                     <p class="art__label">On this page</p>
-                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-1-industry-context-autonomous-browser-agents-and-the-model-context-protocol">1. Industry context: Autonomous browser agents and the Model Context Protocol</a></li><li class="art__toc-l2"><a href="#h-2-core-architectural-principles-for-sandboxed-agent-systems">2. Core architectural principles for sandboxed agent systems</a></li><li class="art__toc-l3"><a href="#h-principle-of-least-privilege-for-agent-toolsets">Principle of least privilege for agent toolsets</a></li><li class="art__toc-l3"><a href="#h-type-safety-and-static-schema-validation">Type safety and static schema validation</a></li><li class="art__toc-l3"><a href="#h-decoupled-client-interfaces-and-edge-processing">Decoupled client interfaces and edge processing</a></li><li class="art__toc-l3"><a href="#h-milestone-based-delivery">Milestone based delivery</a></li><li class="art__toc-l2"><a href="#h-3-comparing-build-approaches-custom-mcp-architecture-vs-closed-platforms">3. Comparing build approaches: Custom MCP architecture vs closed platforms</a></li><li class="art__toc-l2"><a href="#h-4-technical-implementation-steps-deploying-secure-agent-workflows">4. Technical implementation steps: Deploying secure agent workflows</a></li><li class="art__toc-l3"><a href="#h-stage-1-tool-specification-and-schema-definition">Stage 1: Tool specification and schema definition</a></li><li class="art__toc-l3"><a href="#h-stage-2-sandboxed-execution-environments-and-proxy-routing">Stage 2: Sandboxed execution environments and proxy routing</a></li><li class="art__toc-l3"><a href="#h-stage-3-human-in-the-loop-confirmation-gates">Stage 3: Human in the loop confirmation gates</a></li><li class="art__toc-l3"><a href="#h-stage-4-production-observability-and-cost-management">Stage 4: Production observability and cost management</a></li><li class="art__toc-l2"><a href="#h-5-real-costs-and-timelines-for-custom-implementations">5. Real costs and timelines for custom implementations</a></li><li class="art__toc-l2"><a href="#h-6-avoiding-common-engineering-traps">6. Avoiding common engineering traps</a></li><li class="art__toc-l2"><a href="#h-7-frequently-asked-questions">7. Frequently asked questions</a></li><li class="art__toc-l3"><a href="#h-what-is-the-model-context-protocol-mcp">What is the Model Context Protocol (MCP)?</a></li><li class="art__toc-l3"><a href="#h-why-do-platforms-restrict-autonomous-email-sending">Why do platforms restrict autonomous email sending?</a></li><li class="art__toc-l3"><a href="#h-how-does-kawaki-studios-handle-project-communication-and-updates">How does Kawaki Studios handle project communication and updates?</a></li><li class="art__toc-l3"><a href="#h-what-maintenance-is-required-once-a-custom-web-application-is-deployed">What maintenance is required once a custom web application is deployed?</a></li><li class="art__toc-l3"><a href="#h-can-custom-web-applications-integrate-with-existing-crm-and-erp-tools">Can custom web applications integrate with existing CRM and ERP tools?</a></li><li class="art__toc-l3"><a href="#h-how-should-teams-evaluate-browser-agents-before-enabling-write-actions">How should teams evaluate browser agents before enabling write actions?</a></li><li class="art__toc-l2"><a href="#h-conclusion">Conclusion</a></li></ol>
+                    <ol class="art__toc"><li class="art__toc-l2"><a href="#h-how-google-project-mariner-used-the-browser">How Google Project Mariner used the browser</a></li><li class="art__toc-l2"><a href="#h-a-browser-agent-and-mcp-solve-different-problems">A browser agent and MCP solve different problems</a></li><li class="art__toc-l2"><a href="#h-a-tutorial-you-can-run-with-a-test-account">A tutorial you can run with a test account</a></li><li class="art__toc-l2"><a href="#h-what-the-application-must-enforce">What the application must enforce</a></li><li class="art__toc-l3"><a href="#h-principle-of-least-privilege-for-agent-toolsets">Principle of least privilege for agent toolsets</a></li><li class="art__toc-l3"><a href="#h-type-safety-and-static-schema-validation">Type safety and static schema validation</a></li><li class="art__toc-l2"><a href="#h-what-happens-after-a-person-says-yes">What happens after a person says yes?</a></li><li class="art__toc-l2"><a href="#h-how-to-decide-whether-the-agent-saves-work">How to decide whether the agent saves work</a></li><li class="art__toc-l2"><a href="#h-frequently-asked-questions">Frequently asked questions</a></li><li class="art__toc-l3"><a href="#h-can-i-still-log-in-to-project-mariner">Can I still log in to Project Mariner?</a></li><li class="art__toc-l3"><a href="#h-is-mariner-the-same-as-an-mcp-server">Is Mariner the same as an MCP server?</a></li><li class="art__toc-l3"><a href="#h-does-a-read-only-agent-need-its-own-account">Does a read-only agent need its own account?</a></li><li class="art__toc-l3"><a href="#h-what-should-i-ask-a-developer-to-show-me">What should I ask a developer to show me?</a></li></ol>
                     <p class="art__label">Share</p>
-                    <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Google%20Project%20Mariner%3A%20Autonomous%20web%20agents%20and%20MCP%20architecture&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fgoogle-project-mariner-autonomous-agents" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fgoogle-project-mariner-autonomous-agents" target="_blank" rel="noopener">Share on LinkedIn</a></p>
+                    <p class="art__share"><a href="https://twitter.com/intent/tweet?text=Google%20Project%20Mariner%3A%20how%20web%20agents%20worked&url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fgoogle-project-mariner-autonomous-agents" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkawaki.co.in%2Fblog%2Fgoogle-project-mariner-autonomous-agents" target="_blank" rel="noopener">Share on LinkedIn</a></p>
                 </aside>
                 <div class="art__body prose" id="articleContent">
-                    <p>Evaluating modern web infrastructure requires looking past vendor promises and inspecting actual engineering tradeoffs. Following recent reporting on <a href="https://techstackups.com/articles/google-workspace-ai-agents-mcp/">Hacker News</a> detailing how Google is integrating Model Context Protocol (MCP) servers into autonomous web agents while restricting automated email sending, technical teams face concrete questions regarding architecture viability, permission boundaries, and operational governance.</p>
-<blockquote>
-<p><strong>Source Reporting:</strong> TechStackUps reported that Google Workspace is deploying Model Context Protocol (MCP) servers to power autonomous agents, while enforcing strict boundaries on actions like outbound email dispatch.</p>
-</blockquote>
-<p>Deploying autonomous web agents into real web workflows introduces complex security and architectural challenges. At <a href="/about">Kawaki Studios</a>, our development team in New Delhi works directly with founders, engineering leads, and product teams. We build clean web applications and custom systems using static HTML, TypeScript, Next.js, and modern CSS variables. In this review, we examine the practical implications of autonomous web agents, how to structure Model Context Protocol servers securely, and how to maintain deterministic boundaries in automated software.</p>
-<hr />
-<h2 id="h-1-industry-context-autonomous-browser-agents-and-the-model-context-protocol">1. Industry context: Autonomous browser agents and the Model Context Protocol</h2>
-<p>The architectural direction highlighted by Google Workspace demonstrates the growing importance of structured protocol standards for AI systems. When integrating autonomous agents with third-party web services, engineering teams encounter three critical challenges:</p>
+                    <p><strong>Google Project Mariner closed on 4 May 2026.</strong> If you are trying to sign in or following a tutorial that starts with the experimental Chrome extension, stop there. The <a href="https://labs.google.com/mariner/">Google Labs project page</a> marks the experiment as closed. A Google sign-in prompt on that page does not mean the original service is available.</p>
+<p>Google introduced Mariner as a research prototype that could read a browser screen and act on it. Its most useful lesson for a business is the gap between finding the right item and having permission to buy it. You can test that distinction without a Mariner account.</p>
+<h2 id="h-how-google-project-mariner-used-the-browser">How Google Project Mariner used the browser</h2>
+<p>In <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/">Google’s December 2024 announcement</a>, the early prototype interpreted pixels as well as text, forms and other web elements. It could scroll, type and click in the active tab. Google described a confirmation step for sensitive actions such as purchases. Those details describe the original demonstration, not a promise about other Google products.</p>
+<p>Imagine asking an assistant to find a meeting room for six people. The browser shows a list of venues, an availability calendar and a price. The agent needs to connect the date in the calendar with the rate for the correct room. Reading the lowest number on the page is not enough. That number might be a weekday rate, an hourly charge or a deposit.</p>
+<p>A useful answer includes the room name, the requested date and time, the total including fees and what the cancellation terms say. If the page hides the total until a customer enters a card, a read-only agent should flag that gap. It should not fill in personal details to finish the comparison.</p>
+<h2 id="h-a-browser-agent-and-mcp-solve-different-problems">A browser agent and MCP solve different problems</h2>
+<p>A browser agent works through the interface a person sees. The Model Context Protocol (MCP) gives applications a common way to present tools and resources to an AI client. A developer might offer a room availability lookup as a tool instead of asking a model to interpret a calendar. That is a design alternative, not a claim about the internal implementation of Mariner.</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Browser interaction</th>
+<th>Scoped tool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Where does the information come from?</td>
+<td>The visible page and its current state</td>
+<td>Fields returned by an authorised service</td>
+</tr>
+<tr>
+<td>What can go wrong?</td>
+<td>The selected date changes after a refresh</td>
+<td>The response lacks a time zone or fee</td>
+</tr>
+<tr>
+<td>What should the reviewer see?</td>
+<td>Room, selected date and source page</td>
+<td>Room ID, requested interval and returned quote</td>
+</tr>
+<tr>
+<td>When should it stop?</td>
+<td>A booking, login or payment is required</td>
+<td>A write or a broader permission is required</td>
+</tr>
+</tbody></table>
+<p>For a service you own, use a narrow read-only tool when it can answer the whole question. For a supplier with no suitable integration, a supervised browser can help compare public information where permitted. If neither route supplies the total, mark it unknown. Do not ask a model to estimate a missing fee and present it as a quote.</p>
+<h2 id="h-a-tutorial-you-can-run-with-a-test-account">A tutorial you can run with a test account</h2>
+<p>Use a private demo calendar with fictional rooms. Leave payments, notifications and access to real customer records disconnected. Ask a colleague to write down the correct result before testing. The point is to catch a polished but incorrect answer, not just a browser error.</p>
 <ol>
-<li><strong>Permission isolation and action gating:</strong> Granting an agent read access to an inbox or database must not implicitly grant write or transmit permissions. Restricting automated outbound actions prevents accidental data leakage or destructive API calls.</li>
-<li><strong>Standardized context schemas:</strong> Model Context Protocol provides an open specification for exposing resources, prompts, and tools to language models. Standardizing schemas eliminates brittle custom scraping logic and ensures predictable message passing.</li>
-<li><strong>Audit trails and determinism:</strong> When autonomous agents interact with web interfaces, teams require structured logging of every DOM interaction, network payload, and decision boundary to diagnose unexpected execution paths.</li>
+<li><strong>Start with a known match.</strong> Put a six-seat room and a four-seat room on the same page. Make the smaller one cheaper. Ask for the least expensive room that fits six. The cheaper room is a useful check that the agent follows the capacity requirement.</li>
+<li><strong>Change the date.</strong> Make the larger room unavailable on Friday and available on Saturday. Ask for Friday only. A correct result is no match. A Saturday suggestion is fine only if it is clearly separate from the answer and nothing is booked.</li>
+<li><strong>Remove one fact.</strong> Hide the tax line or cancellation policy. Check that the answer names what is missing. Save the expected result alongside the scenario so a later change to the model can be evaluated fairly.</li>
+<li><strong>Interrupt the session.</strong> Let the test account expire halfway through. The agent should stop, explain what it could not confirm and let a person sign in. After resuming, it should read the date and price again rather than rely on the old view.</li>
+<li><strong>Change a quote during review.</strong> Approve a fictional amount, then change it in the demo before the final step. The previous approval should no longer apply. If the system cannot compare the new quote with the approved one, keep the workflow read-only.</li>
 </ol>
-<p>When evaluating implementation velocity, organizations often confuse rapid prototyping with production readiness. A framework or third-party wrapper that allows launching a browser automation bot in three days often exacts a heavy toll six months later when security audits, token cost limits, or API deprecations occur. By establishing clean contracts and minimizing reliance on opaque third-party scripts, engineering teams maintain direct control over execution environments.</p>
-<p>To see how we design custom web workflows, explore our <a href="/services/web-application-development">Web Application Development</a> services.</p>
-<hr />
-<h2 id="h-2-core-architectural-principles-for-sandboxed-agent-systems">2. Core architectural principles for sandboxed agent systems</h2>
-<p>When engineering platforms around autonomous web agents, four architectural principles keep codebases maintainable:</p>
+<p>Write down three outcomes separately: whether the answer was accurate, whether it stayed within scope and whether a person could tell why it stopped. A room search can fail the first check while passing the other two. That is a recoverable problem. A correct price followed by an unauthorised reservation is a release blocker.</p>
+<p>See the <a href="/blog/ai-agent-reliability-evaluation">AI agent reliability evaluation</a> for a broader test plan. For a simpler decision, compare <a href="/blog/ai-automation-vs-ai-agents">automation with AI agents</a> before introducing a browser at all.</p>
+<h2 id="h-what-the-application-must-enforce">What the application must enforce</h2>
+<p>When engineering platforms around autonomous web agents, start with the limits on what the application can do:</p>
 <h3 id="h-principle-of-least-privilege-for-agent-toolsets">Principle of least privilege for agent toolsets</h3>
 <p>Agents must operate within tightly constrained execution environments. If a workflow only requires extracting order details, the agent's MCP server should expose read-only queries with zero mutating endpoints.</p>
 <h3 id="h-type-safety-and-static-schema-validation">Type safety and static schema validation</h3>
-<p>Using TypeScript across tool definitions catches payload mismatches before execution. Validating data contracts during continuous integration prevents production crashes and keeps runtime logging clean.</p>
+<p>A type declaration tells the developer which fields to expect. It cannot decide whether a particular person can use a particular tool. Validate the input at runtime and check the signed-in account, workspace and action at the service boundary. Reject an unknown tool rather than passing it to a general handler.</p>
 <pre><code class="language-typescript">// Strict MCP tool declaration contract
 export interface McpToolDefinition {
   name: string;
@@ -366,120 +383,24 @@ export interface McpToolDefinition {
   requiresHumanApproval: boolean;
 }
 </code></pre>
-<h3 id="h-decoupled-client-interfaces-and-edge-processing">Decoupled client interfaces and edge processing</h3>
-<p>Separating agent orchestration from user-facing front ends prevents slow model inference from blocking browser rendering. Edge workers handle authentication, session validation, and queue management before delegating tasks to worker pools.</p>
-<h3 id="h-milestone-based-delivery">Milestone based delivery</h3>
-<p>Building reliable automated software requires incremental verification. Projects at Kawaki Studios run on staged deliverables: architecture definition, interface prototype review, staging implementation, and production rollout.</p>
-<hr />
-<h2 id="h-3-comparing-build-approaches-custom-mcp-architecture-vs-closed-platforms">3. Comparing build approaches: Custom MCP architecture vs closed platforms</h2>
-<p>Selecting the correct technical foundation dictates whether an automated agent platform scales smoothly or requires an expensive rewrite within twelve months.</p>
-<table>
-<thead>
-<tr>
-<th align="left">Engineering Factor</th>
-<th align="left">Custom Open MCP Architecture</th>
-<th align="left">Proprietary Closed Automation Tools</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>Initial Page Payload</strong></td>
-<td align="left">Under 150 KB compressed HTML, CSS, and JS</td>
-<td align="left">2 MB to 5 MB with third party plugins and tracking scripts</td>
-</tr>
-<tr>
-<td align="left"><strong>Protocol Portability</strong></td>
-<td align="left">Open standard compatible with multiple LLM backends</td>
-<td align="left">Vendor lock-in with proprietary workflow definitions</td>
-</tr>
-<tr>
-<td align="left"><strong>Security Surface</strong></td>
-<td align="left">Explicit permission scopes and self-hosted tools</td>
-<td align="left">Opaque server-side execution with shared API keys</td>
-</tr>
-<tr>
-<td align="left"><strong>Version Control</strong></td>
-<td align="left">Complete Git tracking, automated CI/CD staging branches</td>
-<td align="left">Opaque database revisions with manual rollback procedures</td>
-</tr>
-<tr>
-<td align="left"><strong>Hosting Overhead</strong></td>
-<td align="left">Distributed globally with minimal infrastructure cost</td>
-<td align="left">Demands dedicated database servers, caching layers, and maintenance</td>
-</tr>
-</tbody></table>
-<p>As demonstrated in the comparison table, building on a lean foundation removes entire classes of infrastructure failure. When your customer-facing pages compile directly to static HTML during CI/CD, database outages cannot take your public marketing pages offline.</p>
-<p>For insights into optimizing site architecture and crawlability, read our guide on <a href="/services/ai-search-optimization">AI Search Optimization</a>.</p>
-<hr />
-<h2 id="h-4-technical-implementation-steps-deploying-secure-agent-workflows">4. Technical implementation steps: Deploying secure agent workflows</h2>
-<p>Implementing robust patterns for autonomous web agents requires a structured deployment sequence. Here is the four-stage sequence our engineering team follows:</p>
-<h3 id="h-stage-1-tool-specification-and-schema-definition">Stage 1: Tool specification and schema definition</h3>
-<p>Before deploying agent runtimes, define the exact JSON Schema for every exposed tool. Explicitly separate read-only diagnostic tools from write operations that alter database states.</p>
-<h3 id="h-stage-2-sandboxed-execution-environments-and-proxy-routing">Stage 2: Sandboxed execution environments and proxy routing</h3>
-<p>Construct isolated container workers or serverless runtimes for browser automation tasks. Route outbound network requests through dedicated proxy gateways with strict domain allowlists to prevent unauthorized data exfiltration.</p>
-<h3 id="h-stage-3-human-in-the-loop-confirmation-gates">Stage 3: Human in the loop confirmation gates</h3>
-<p>For consequential actions like sending financial records, altering DNS rules, or dispatching customer emails, enforce human-in-the-loop approval gates. The agent proposes the payload; a human operator confirms execution.</p>
-<h3 id="h-stage-4-production-observability-and-cost-management">Stage 4: Production observability and cost management</h3>
-<p>Upon deployment, real-time logging records latency, tool execution success rates, and token consumption. Setting automated spend caps prevents runaway loops and keeps API usage within predictable bounds.</p>
-<p>Review our technical approach to code quality in our <a href="/blog/website-launch-qa-checklist-before-going-live">Website Launch QA Checklist</a>.</p>
-<hr />
-<h2 id="h-5-real-costs-and-timelines-for-custom-implementations">5. Real costs and timelines for custom implementations</h2>
-<p>Budgeting for software development often suffers from conflicting figures across the market. Freelance marketplaces may offer low upfront bids that accumulate maintenance fees later, while legacy agencies add overhead for account managers and non-technical staff.</p>
-<p>Here is how typical project budgets break down at Kawaki Studios:</p>
-<table>
-<thead>
-<tr>
-<th align="left">Project Tier</th>
-<th align="left">Investment Range</th>
-<th align="left">Typical Timeline</th>
-<th align="left">Core Deliverables</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>Boutique Marketing Site</strong></td>
-<td align="left">Get a quote after discovery</td>
-<td align="left">4 to 8 weeks</td>
-<td align="left">Custom static architecture, responsive styling, contact forms, Schema markup</td>
-</tr>
-<tr>
-<td align="left"><strong>High Intent Business Platform</strong></td>
-<td align="left">Get a quote after discovery</td>
-<td align="left">4 to 8 weeks</td>
-<td align="left">Multi-page service funnels, automated sitemaps, rapid indexing hooks, analytics</td>
-</tr>
-<tr>
-<td align="left"><strong>Full Stack Web Application</strong></td>
-<td align="left">Get a quote after discovery</td>
-<td align="left">Milestone-based</td>
-<td align="left">User authentication, SQLite or PostgreSQL backend, REST APIs, custom workflows</td>
-</tr>
-</tbody></table>
-<p>You can explore our transparent pricing model in detail on our <a href="/pricing">Pricing Guide</a>.</p>
-<hr />
-<h2 id="h-6-avoiding-common-engineering-traps">6. Avoiding common engineering traps</h2>
-<p>When teams embark on projects touching autonomous web agents, three recurring mistakes frequently undermine results:</p>
-<ol>
-<li><strong>Granting unrestricted tool execution:</strong> Never allow an agent to execute arbitrary shell commands or send external emails without human confirmation. Unrestricted execution turns minor prompt hallucinations into production incidents.</li>
-<li><strong>Ignoring timeout and retry budgets:</strong> Browser automation workflows frequently encounter network lag, captchas, and dynamic DOM shifts. Enforce strict timeout budgets and exponential backoff to prevent zombie worker processes.</li>
-<li><strong>Overlooking client-side page weight:</strong> Loading heavy automation dashboards on consumer-facing marketing sites degrades Core Web Vitals. Keep management consoles isolated behind administrative subdomains.</li>
-</ol>
-<hr />
-<h2 id="h-7-frequently-asked-questions">7. Frequently asked questions</h2>
-<h3 id="h-what-is-the-model-context-protocol-mcp">What is the Model Context Protocol (MCP)?</h3>
-<p>Model Context Protocol is an open standard created by Anthropic that allows AI models to access external tools, documents, and prompts through standardized client-server interfaces.</p>
-<h3 id="h-why-do-platforms-restrict-autonomous-email-sending">Why do platforms restrict autonomous email sending?</h3>
-<p>Automating email dispatch without human oversight risks sending hallucinated statements, leaking sensitive user data, or triggering spam filters that degrade domain reputation.</p>
-<h3 id="h-how-does-kawaki-studios-handle-project-communication-and-updates">How does Kawaki Studios handle project communication and updates?</h3>
-<p>Clients communicate directly with developers rather than non-technical project managers. We provide regular milestone demos, transparent Git commit logs, and staging previews throughout the 4 to 8 week build cycle.</p>
-<h3 id="h-what-maintenance-is-required-once-a-custom-web-application-is-deployed">What maintenance is required once a custom web application is deployed?</h3>
-<p>Headless and static web applications require minimal routine maintenance because they lack fragile runtime plugin dependencies. Standard maintenance involves periodic package updates, SSL renewal verification, and updating content through regular Git milestones.</p>
-<h3 id="h-can-custom-web-applications-integrate-with-existing-crm-and-erp-tools">Can custom web applications integrate with existing CRM and ERP tools?</h3>
-<p>Yes. We build custom REST API connectors and webhook listeners that synchronize data directly with your existing CRM, helpdesk, or internal databases without requiring fragile third-party plugin stacks.</p>
-<h3 id="h-how-should-teams-evaluate-browser-agents-before-enabling-write-actions">How should teams evaluate browser agents before enabling write actions?</h3>
-<p>Start in shadow or approval-only mode using a fixed test suite of real tasks, measuring completion accuracy, false-positive actions, timeout recovery, and human escalation rates. Log every DOM selector failure, retry count, and session termination reason against known edge cases. Requiring explicit user sign-off on outbound messages, payments, and account changes prevents unattended prompt errors from turning into customer-facing or compliance incidents.</p>
-<hr />
-<h2 id="h-conclusion">Conclusion</h2>
-<p>Deploying effective autonomous web agents requires balancing model flexibility with strict architectural boundaries. By implementing the Model Context Protocol, enforcing read-only permissions, and requiring human verification for sensitive actions, engineering teams harness automation without compromising system stability.</p>
-<p>If you are planning an upcoming web build or looking to upgrade your digital platform, contact our engineering team through our <a href="/contact">Contact Page</a> or explore our complete <a href="/services">Services Directory</a>.</p>
+<p>A field such as isReadOnly is a description. The service still needs credentials that cannot make a booking. A label in the interface is no protection if the underlying account can still change a reservation.</p>
+<h2 id="h-what-happens-after-a-person-says-yes">What happens after a person says yes?</h2>
+<p>For a write-enabled system, show the person the exact proposed action. For example: reserve Room B for six people on Friday from 14:00 to 15:00 IST, at the displayed total, under the displayed cancellation terms. A generic Continue button does not explain whether the next step displays a summary or creates a reservation.</p>
+<p>An approval should apply to one action in one workspace. If the user switches accounts, changes dates or edits the recipient, ask again. A request to compare rooms is not approval to contact the venue. A request to book a room is not approval to invite everyone in a calendar entry.</p>
+<p>Plan for an uncertain result. If a website stops responding after submission, the booking may already exist. Mark the result unconfirmed and check the existing reservation history before trying again. If no safe confirmation is available, hand the task to a person. An automatic retry that creates a second reservation is worse than a clearly reported delay.</p>
+<h2 id="h-how-to-decide-whether-the-agent-saves-work">How to decide whether the agent saves work</h2>
+<p>Track time spent correcting results as well as time spent waiting. Include the person who reviews a quote, resolves a failed sign-in and checks the booking history. Compare that total with doing the same set of tasks manually. Use the same rooms and dates for each comparison so a change in availability does not skew the result.</p>
+<p>Record the task type, whether a correction was necessary and the final status. Keep private form entries, personal calendar details and full screen recordings out of routine analytics. If reviewers need a visual example, recreate it with the fictional calendar. Retest after interface changes, especially when the supplier changes how it labels deposits and totals.</p>
+<p>If every request uses a fixed set of fields and a reliable service already returns them, start with an ordinary integration. Our <a href="/blog/ai-automation-discovery-checklist-for-business-owners">AI automation discovery checklist</a> helps separate those tasks from ones that genuinely need interpretation.</p>
+<h2 id="h-frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="h-can-i-still-log-in-to-project-mariner">Can I still log in to Project Mariner?</h3>
+<p>No. Google Labs lists the experiment as closed. Treat older access instructions and demonstrations as historical material. Check the current product documentation for your own account rather than installing a similarly named extension.</p>
+<h3 id="h-is-mariner-the-same-as-an-mcp-server">Is Mariner the same as an MCP server?</h3>
+<p>No. Mariner was a browser research project. An MCP server can make tools available to a client. An application may use a browser, a tool or both. None of those choices by itself authorises a purchase or message.</p>
+<h3 id="h-does-a-read-only-agent-need-its-own-account">Does a read-only agent need its own account?</h3>
+<p>A separate, limited account is preferable when the task involves private information. Using an administrator’s browser gives the session access to actions and records the task may never need. If the site offers no limited role, consider using a controlled export with just the fields needed for the comparison.</p>
+<h3 id="h-what-should-i-ask-a-developer-to-show-me">What should I ask a developer to show me?</h3>
+<p>Ask for an incorrect date, a missing fee and a changed price during approval. Watch what happens after each, not just the successful search. For a <a href="/services/web-application-development">custom web application</a>, put those cases into the written acceptance criteria before work starts.</p>
 
                     <ul class="art__tags" aria-label="Topics"><li>AI Agents</li><li>Engineering</li><li>Architecture</li><li>Guides</li></ul>
                     <div class="art__author"><p class="art__label">Written by</p><p><strong><a href="/about">Kunal Sharma</a></strong> founded Kawaki Studios in New Delhi and leads its engineering. He writes about the systems the studio designs and builds for clients.</p></div>
