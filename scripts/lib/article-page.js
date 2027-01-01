@@ -244,8 +244,8 @@ function articlePage(article, allArticles, h) {
 
 function blogIndexPage(articles, h) {
   const pagePath = '/blog';
-  const title = 'Blog | Kawaki Studios';
-  const description = 'Engineering notes from Kawaki Studios on custom web development, Shopify, AI automation, AI search and website security, written by the developers.';
+  const title = 'Web Development, Shopify & AI Blog | Kawaki Studios';
+  const description = 'Compare web development proposals, plan a Shopify migration or assess an AI workflow with practical checklists from the Kawaki Studios engineering blog.';
   const [first, ...rest] = articles;
   const graph = [
     { '@type': 'Blog', '@id': S.SITE + '/blog#blog', name: 'Kawaki Studios blog', url: S.SITE + '/blog', publisher: { '@id': S.SITE + '/#organization' },
@@ -259,8 +259,8 @@ function blogIndexPage(articles, h) {
             <div class="wrap">
                 ${S.crumbsHtml([['Blog', '/blog']])}
                 <div class="phero__row grid">
-                    <h1 class="phero__title" id="page-title"><span class="hl">Blog<span class="glyph glyph--badge" aria-hidden="true">${S.ASTERISK}</span></span></h1>
-                    <div class="phero__side"><p class="phero__lede"><b>Engineering notes from the studio:</b> web builds, Shopify, automation, AI search and security, written by the developers who do the work.</p></div>
+                    <h1 class="phero__title phero__title--long" id="page-title"><span class="hl">Web development blog<span class="glyph glyph--badge" aria-hidden="true">${S.ASTERISK}</span></span></h1>
+                    <div class="phero__side"><p class="phero__lede"><b>What are you working on?</b> Start with a <a class="draw" href="/blog/how-to-evaluate-a-web-development-proposal-beyond-price">website proposal</a>, a <a class="draw" href="/blog/shopify-migration-checklist-data-urls-redirects">Shopify migration</a> or an <a class="draw" href="/blog/ai-agent-reliability-evaluation">AI agent evaluation</a>.</p></div>
                 </div>
             </div>
         </section>

@@ -115,7 +115,7 @@ function casePage(c, i) {
             <div class="wrap">
                 ${S.crumbsHtml([['Case studies', '/case-studies'], [c.name, pagePath]])}
                 <div class="phero__row grid">
-                    <h1 class="phero__title${c.name.length > 16 ? ' phero__title--long' : ''}" id="page-title">${S.esc(c.name)}<span class="glyph glyph--badge" aria-hidden="true">${S.ASTERISK}</span></h1>
+                    <h1 class="phero__title${(c.heading || c.name).length > 16 ? ' phero__title--long' : ''}" id="page-title">${S.esc(c.heading || c.name)}<span class="glyph glyph--badge" aria-hidden="true">${S.ASTERISK}</span></h1>
                     <div class="phero__side">
                         <p class="phero__lede">${S.esc(c.lede)}</p>
                         <div class="phero__actions">${actions}</div>
@@ -163,7 +163,7 @@ ${relatedServicesBlock(c.slug)}
     S.breadcrumbLd(pagePath, [['Case studies', '/case-studies'], [c.name, pagePath]])
   ];
   const v = S.versions();
-  return S.head({ title: `${c.name} Case Study | Kawaki Studios`, description: c.metaDescription, path: pagePath, ogType: 'article', ogImage: c.frame ? S.SITE + c.frame.src : null, jsonLd: { '@context': 'https://schema.org', '@graph': graph } }, v) +
+  return S.head({ title: c.metaTitle || `${c.name} Case Study | Kawaki Studios`, description: c.metaDescription, path: pagePath, ogType: 'article', ogImage: c.frame ? S.SITE + c.frame.src : null, jsonLd: { '@context': 'https://schema.org', '@graph': graph } }, v) +
     S.body({ path: pagePath, main }, v);
 }
 
